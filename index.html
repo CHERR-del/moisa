@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Services 51 – Garage automobile à Cormontreuil</title>
+<meta name="description" content="Auto Services 51 – garage automobile toutes marques à Cormontreuil (51) : entretien, réparation, diagnostic, pneus, freinage, climatisation, géométrie, achat et vente de véhicules.">
+<meta property="og:title" content="Auto Services 51 – Votre véhicule, notre passion">
+<meta property="og:description" content="Auto Services 51 – garage automobile toutes marques à Cormontreuil (51) : entretien, réparation, diagnostic, pneus, freinage, climatisation, géométrie, achat et vente de véhicules.">
+<meta property="og:image" content="assets/accueil-suv.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121419">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allison&amp;family=Anton&amp;family=Comfortaa:wght@400;500;600;700&amp;family=Marck+Script&amp;family=Oswald:wght@500;600&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121419}
+a{color:#F47B20;text-decoration:none}a:hover{color:#FF9A4D}
+.nav button:hover{color:#F47B20 !important}
+.btn:hover{filter:brightness(1.1)}
+.card:hover{border-color:#F47B20}
+.wm{background-image:url(assets/logo-filigrane.png);background-repeat:no-repeat;background-position:center;background-size:min(85%,1100px) auto;background-attachment:local}
+.wm-left{background-size:calc(min(1192px, 100vw - 48px) - 16px - min(58.5vh, 570px)) auto;background-position:left calc(max(0px, (100vw - 1240px) / 2 - 90px) + 24px) center}
+
+.navlink{color:#F5F4EE}
+.navlink.active{color:#F47B20;border-bottom-color:#F47B20 !important}
+.lang-btn{opacity:.55}
+.lang-btn.active{opacity:1}
+.lang-btn.active span{box-shadow:0 0 0 2px #F47B20 !important}
+.page[hidden]{display:none !important}
+.page{height:100%}
+</style>
+</head>
+<body>
+<div style="background: #121419; color: #F5F4EE; font-family: 'Quicksand', 'Comfortaa', system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden">
+<header style="flex: none; position: relative; z-index: 10; background: rgba(18,20,25,0.96); border-bottom: 1px solid #2A2D35; font-family: 'Quicksand', 'Comfortaa', system-ui, sans-serif; color: #F5F4EE">
+<div style="max-width: 1240px; margin: 0 auto 0 max(0px, calc((100% - 1240px) / 2 - 90px)); padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
+<button type="button" data-go="accueil" style="background: none; border: 0; cursor: pointer; font: inherit; padding: 0; display: flex; align-items: center; gap: 10px; white-space: nowrap" aria-label="Auto Services 51 – accueil">
+<img src="assets/logo.png" alt="" style="height: 28px; width: auto">
+<span style="font-family: 'Anton', 'Oswald', sans-serif; font-style: italic; font-size: 20px; letter-spacing: 0.5px; color: #F5F4EE">AUTO SERVICES <span style="color: #F47B20">51</span></span>
+</button>
+<nav class="nav" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 600; font-size: 15px">
+<button type="button" data-go="accueil" class="navlink" style="background: none; border: 0; cursor: pointer; font: inherit; padding: 10px 0; font-weight: 600; font-size: 15px; white-space: nowrap; border-bottom: 2px solid transparent; border-top: 0; border-left: 0; border-right: 0"><span data-i18n="navHome">Accueil</span></button>
+<button type="button" data-go="services" class="navlink" style="background: none; border: 0; cursor: pointer; font: inherit; padding: 10px 0; font-weight: 600; font-size: 15px; white-space: nowrap; border-bottom: 2px solid transparent; border-top: 0; border-left: 0; border-right: 0"><span data-i18n="navServices">Nos services</span></button>
+<button type="button" data-go="vehicules" class="navlink" style="background: none; border: 0; cursor: pointer; font: inherit; padding: 10px 0; font-weight: 600; font-size: 15px; white-space: nowrap; border-bottom: 2px solid transparent; border-top: 0; border-left: 0; border-right: 0"><span data-i18n="navVehicles">Véhicules</span></button>
+<button type="button" data-go="apropos" class="navlink" style="background: none; border: 0; cursor: pointer; font: inherit; padding: 10px 0; font-weight: 600; font-size: 15px; white-space: nowrap; border-bottom: 2px solid transparent; border-top: 0; border-left: 0; border-right: 0"><span data-i18n="navAbout">À propos</span></button>
+<button type="button" data-go="contact" class="navlink" style="background: none; border: 0; cursor: pointer; font: inherit; padding: 10px 0; font-weight: 600; font-size: 15px; white-space: nowrap; border-bottom: 2px solid transparent; border-top: 0; border-left: 0; border-right: 0"><span data-i18n="navContact">Contact</span></button>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 2px"><button type="button" data-lang="fr" class="lang-btn" aria-label="Français" title="Français" style="background: none; border: 0; padding: 12px 3px; cursor: pointer;  display: flex"><span style="display: block; width: 28px; height: 19px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 2px transparent"><svg width="28" height="19" viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"></rect><rect x="1" width="1" height="2" fill="#FFFFFF"></rect><rect x="2" width="1" height="2" fill="#EF4135"></rect></svg></span></button><button type="button" data-lang="en" class="lang-btn" aria-label="English" title="English" style="background: none; border: 0; padding: 12px 3px; cursor: pointer;  display: flex"><span style="display: block; width: 28px; height: 19px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 2px transparent"><svg width="28" height="19" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"></rect><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"></path><path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10"></path><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"></path></svg></span></button><button type="button" data-lang="ru" class="lang-btn" aria-label="Русский" title="Русский" style="background: none; border: 0; padding: 12px 3px; cursor: pointer;  display: flex"><span style="display: block; width: 28px; height: 19px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 2px transparent"><svg width="28" height="19" viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="1" fill="#FFFFFF"></rect><rect y="1" width="3" height="1" fill="#0039A6"></rect><rect y="2" width="3" height="1" fill="#D52B1E"></rect></svg></span></button><button type="button" data-lang="uk" class="lang-btn" aria-label="Українська" title="Українська" style="background: none; border: 0; padding: 12px 3px; cursor: pointer;  display: flex"><span style="display: block; width: 28px; height: 19px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 2px transparent"><svg width="28" height="19" viewBox="0 0 2 2" preserveAspectRatio="none" aria-hidden="true"><rect width="2" height="1" fill="#0057B7"></rect><rect y="1" width="2" height="1" fill="#FFD700"></rect></svg></span></button></div>
+<a class="btn" href="tel:+33759710476" style="background: #F47B20; color: #121419; font-weight: 700; padding: 12px 16px; border-radius: 6px; font-size: 15px; text-decoration: none; white-space: nowrap">07.59.71.04.76</a>
+</div>
+</div>
+</header>
+<main id="main" style="flex: 1 1 auto; min-height: 0; overflow-y: auto">
+<div class="page" data-page="accueil">
+<section style="position: relative; height: 100%; min-height: 100%; display: flex; align-items: center; overflow: hidden">
+<img src="assets/accueil-suv.jpg" alt="SUV noir dans l'atelier Auto Services 51" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,11,14,0.95) 0%, rgba(10,11,14,0.82) 45%, rgba(10,11,14,0.55) 100%); pointer-events: none" aria-hidden="true"></div>
+<div style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto 0 max(0px, calc((100% - 1240px) / 2 - 90px)); padding: clamp(20px, 4vh, 64px) 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(12px, 2.6vh, 28px)">
+<div style="display: inline-flex; flex-direction: column; align-items: stretch; gap: clamp(10px, 2vh, 20px); max-width: 100%">
+<img src="assets/logo.png" alt="Logo Auto Services 51" style="width: 0; min-width: 100%; height: auto; display: block">
+<h1 style="margin: 0; font-family: 'Anton', 'Oswald', sans-serif; font-style: italic; font-weight: 400; font-size: clamp(40px, min(8vw, 11vh), 112px); line-height: 0.95; letter-spacing: 1px; white-space: nowrap; color: #F5F4EE">AUTO SERVICES <span style="color: #F47B20">51</span></h1>
+</div>
+<p style="margin: 0; font-family: 'Allison', 'Marck Script', cursive; font-size: clamp(40px, min(6vw, 8vh), 80px); line-height: 1; color: #F47B20"><span data-i18n="slogan1">Votre véhicule</span> <span style="color: #F5F4EE"><span data-i18n="slogan2">notre passion</span></span></p>
+<p style="margin: 0; font-size: clamp(16px, 2.2vh, 19px); line-height: 1.6; color: #E4E3DD; max-width: 620px; white-space: pre-line"><span data-i18n="heroText">Entretien, réparation et diagnostic toutes marques à Cormontreuil.
+Un garage de proximité qui prend soin de votre voiture comme de la sienne.</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<button type="button" class="btn" data-go="contact" style="border: 0; cursor: pointer; font-family: inherit; background: #F47B20; color: #121419; font-weight: 700; padding: 15px 28px; border-radius: 6px; font-size: 17px"><span data-i18n="btnBook">Prendre rendez-vous</span></button>
+<button type="button" class="btn" data-go="services" style="background: none; cursor: pointer; font-family: inherit; border: 2px solid #F5F4EE; color: #F5F4EE; font-weight: 700; padding: 13px 26px; border-radius: 6px; font-size: 17px"><span data-i18n="btnServices">Nos prestations</span></button>
+</div>
+</div>
+</section>
+</div>
+<div class="page" data-page="services" hidden>
+<section style="max-width: 1240px; margin: 0 auto 0 max(0px, calc((100% - 1240px) / 2 - 90px)); box-sizing: border-box; padding: clamp(20px, 4vh, 56px) 24px; display: flex; flex-direction: column; gap: clamp(16px, 3vh, 32px); min-height: 100%; justify-content: center">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; color: #F47B20; font-weight: 700; letter-spacing: 3px; font-size: 13px"><span data-i18n="srvKicker">NOS PRESTATIONS</span></p>
+<h2 style="font-family: 'Anton', 'Oswald', sans-serif; font-style: italic; font-weight: 400; line-height: 1; margin: 0; font-size: clamp(32px, 5.5vh, 52px)"><span data-i18n="srvTitle">NOS SERVICES</span></h2>
+<div style="width: 80px; height: 4px; background: #F47B20; border-radius: 2px"></div>
+</div>
+<button type="button" class="btn" data-go="contact" style="border: 0; cursor: pointer; font-family: inherit; background: #F47B20; color: #121419; font-weight: 700; padding: 14px 24px; border-radius: 6px; font-size: 16px"><span data-i18n="btnQuote">Demander un devis</span></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+<div class="card" style="background: #181B21; border: 1px solid #2E323B; border-radius: 10px; padding: clamp(16px, 2.4vh, 24px); display: flex; gap: 16px; align-items: flex-start">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700"><span data-i18n="s1t">Entretien et réparations</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.5; font-size: 15px"><span data-i18n="s1d">Vidange, filtres et réparations mécaniques toutes marques.</span></p>
+</div>
+</div>
+<div class="card" style="background: #181B21; border: 1px solid #2E323B; border-radius: 10px; padding: clamp(16px, 2.4vh, 24px); display: flex; gap: 16px; align-items: flex-start">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M2 20h20"></path><path d="M6 11h3l1.5-3 2 5 1.5-2H18"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700"><span data-i18n="s2t">Diagnostics électriques</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.5; font-size: 15px"><span data-i18n="s2d">Lecture des codes défaut, voyants allumés et recherche de pannes électroniques.</span></p>
+</div>
+</div>
+<div class="card" style="background: #181B21; border: 1px solid #2E323B; border-radius: 10px; padding: clamp(16px, 2.4vh, 24px); display: flex; gap: 16px; align-items: flex-start">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700"><span data-i18n="s3t">Pneumatiques</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.5; font-size: 15px"><span data-i18n="s3d">Montage, équilibrage et remplacement de vos pneus.</span></p>
+</div>
+</div>
+<div class="card" style="background: #181B21; border: 1px solid #2E323B; border-radius: 10px; padding: clamp(16px, 2.4vh, 24px); display: flex; gap: 16px; align-items: flex-start">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.5"></circle><circle cx="12" cy="12" r="1.5"></circle><path d="M2 12h3.5M18.5 12H22M12 2v3.5M12 18.5V22"></path><path d="M4 10l-2 2 2 2M20 10l2 2-2 2"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700"><span data-i18n="s9t">Géométrie</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.5; font-size: 15px"><span data-i18n="s9d">Contrôle et réglage du parallélisme, pour une conduite stable et une usure régulière des pneus.</span></p>
+</div>
+</div>
+<div class="card" style="background: #181B21; border: 1px solid #2E323B; border-radius: 10px; padding: clamp(16px, 2.4vh, 24px); display: flex; gap: 16px; align-items: flex-start">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"></circle><path d="M12 9v3.5M12 15h.01"></path><path d="M4.5 6a10 10 0 0 0 0 12M19.5 6a10 10 0 0 1 0 12"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700"><span data-i18n="s4t">Freinage</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.5; font-size: 15px"><span data-i18n="s4d">Plaquettes, disques, liquide de frein : votre sécurité avant tout.</span></p>
+</div>
+</div>
+<div class="card" style="background: #181B21; border: 1px solid #2E323B; border-radius: 10px; padding: clamp(16px, 2.4vh, 24px); display: flex; gap: 16px; align-items: flex-start">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"></path><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700"><span data-i18n="s5t">Climatisation</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.5; font-size: 15px"><span data-i18n="s5d">Recharge, contrôle d'étanchéité et entretien du circuit de climatisation.</span></p>
+</div>
+</div>
+<div class="card" style="background: #181B21; border: 1px solid #2E323B; border-radius: 10px; padding: clamp(16px, 2.4vh, 24px); display: flex; gap: 16px; align-items: flex-start">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path><circle cx="12" cy="12" r="6.5"></circle></svg>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700"><span data-i18n="s6t">Distribution et embrayage</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.5; font-size: 15px"><span data-i18n="s6d">Remplacement du kit de distribution, de l'embrayage et du volant moteur.</span></p>
+</div>
+</div>
+<div class="card" style="background: #181B21; border: 1px solid #2E323B; border-radius: 10px; padding: clamp(16px, 2.4vh, 24px); display: flex; gap: 16px; align-items: flex-start">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.6 5 9.5a5 5 0 0 1-10 0C7 9.6 9 7 12 3z"></path><path d="M10 14a2 2 0 0 0 2 2"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700"><span data-i18n="s7t">Vidange et entretien</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.5; font-size: 15px"><span data-i18n="s7d">Vidange moteur, remplacement des filtres et révision selon le carnet d'entretien, pour garder votre garantie.</span></p>
+</div>
+</div>
+<div class="card" style="background: #181B21; border: 1px solid #2E323B; border-radius: 10px; padding: clamp(16px, 2.4vh, 24px); display: flex; gap: 16px; align-items: flex-start">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 16"></path><rect x="3" y="16" width="18" height="4" rx="1"></rect><path d="M9 4h6M13 2l2 2-2 2"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700"><span data-i18n="s8t">Achat / vente de véhicules</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.5; font-size: 15px"><span data-i18n="s8d">Nous rachetons votre véhicule et vendons des occasions contrôlées par notre atelier.</span></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="page" data-page="vehicules" hidden>
+<section style="max-width: 1240px; margin: 0 auto 0 max(0px, calc((100% - 1240px) / 2 - 90px)); box-sizing: border-box; padding: clamp(20px, 4vh, 56px) 24px; display: flex; flex-direction: column; gap: clamp(16px, 3vh, 32px); min-height: 100%; justify-content: center">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; color: #F47B20; font-weight: 700; letter-spacing: 3px; font-size: 13px"><span data-i18n="vehKicker">ACHAT · VENTE</span></p>
+<h2 style="font-family: 'Anton', 'Oswald', sans-serif; font-style: italic; font-weight: 400; line-height: 1; margin: 0; font-size: clamp(32px, 5.5vh, 52px)"><span data-i18n="vehTitle">NOS VÉHICULES</span></h2>
+<div style="width: 80px; height: 4px; background: #F47B20; border-radius: 2px"></div>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #E4E3DD; white-space: pre-line"><span data-i18n="vehIntro">Vous voulez vendre votre voiture ou en trouver une de confiance ?
+Chez Auto Services 51, on achète et on vend des véhicules, avec le même sérieux que pour l'entretien.</span></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<div style="background: #181B21; border: 1px solid #2E323B; border-radius: 12px; padding: clamp(20px, 3vh, 32px); display: flex; flex-direction: column; gap: 12px">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700"><span data-i18n="buyT">Nous rachetons votre véhicule</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.6; font-size: 16px; white-space: pre-line"><span data-i18n="buyD">Vous souhaitez vendre votre voiture ?
+Nous vous faisons une offre rapide et honnête, après inspection par notre atelier.
+Paiement comptant.
+Pas d'annonces à gérer, pas de visites d'inconnus : on s'occupe de tout.</span></p>
+</div>
+<div style="background: #181B21; border: 1px solid #2E323B; border-radius: 12px; padding: clamp(20px, 3vh, 32px); display: flex; flex-direction: column; gap: 12px">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 16"></path><rect x="3" y="16" width="18" height="4" rx="1"></rect><circle cx="7.5" cy="20" r="1"></circle><circle cx="16.5" cy="20" r="1"></circle></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700"><span data-i18n="usedT">Véhicules d'occasion</span></h3>
+<p style="margin: 0; color: #B9B8B2; line-height: 1.6; font-size: 16px; white-space: pre-line"><span data-i18n="usedD">Nous proposons aussi à la vente des véhicules d'occasion, entièrement révisés et préparés dans notre atelier avant d'être remis sur la route.
+Demandez-nous les véhicules disponibles du moment.</span></p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
+<button type="button" class="btn" data-go="contact" style="border: 0; cursor: pointer; font-family: inherit; background: #F47B20; color: #121419; font-weight: 700; padding: 15px 28px; border-radius: 6px; font-size: 17px"><span data-i18n="btnContactUs">Nous contacter</span></button>
+<p style="margin: 0; color: #B9B8B2; font-size: 16px"><span data-i18n="callPre">N'hésitez pas à nous appeler au</span> <a href="tel:+33759710476" style="color: #F5F4EE; font-weight: 700">07.59.71.04.76</a> <span data-i18n="callPost">pour une estimation ou un renseignement.</span></p>
+</div>
+</section>
+</div>
+<div class="page" data-page="apropos" hidden>
+<section style="max-width: 1240px; margin: 0 auto 0 max(0px, calc((100% - 1240px) / 2 - 90px)); box-sizing: border-box; padding: clamp(20px, 4vh, 56px) 24px; display: flex; flex-direction: column; gap: clamp(16px, 3vh, 32px); min-height: 100%; justify-content: center">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; color: #F47B20; font-weight: 700; letter-spacing: 3px; font-size: 13px"><span data-i18n="aboutKicker">QUI SOMMES-NOUS</span></p>
+<h2 style="font-family: 'Anton', 'Oswald', sans-serif; font-style: italic; font-weight: 400; line-height: 1; margin: 0; font-size: clamp(32px, 5.5vh, 52px)"><span data-i18n="aboutTitle">À PROPOS</span></h2>
+<div style="width: 80px; height: 4px; background: #F47B20; border-radius: 2px"></div>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #F5F4EE; font-weight: 600"><span data-i18n="about1">Auto Services 51 a été fondé en novembre 2026 par Sébastien CHERRIERE, mécanicien passionné. Une entreprise récente, avec plus de 20 ans de savoir-faire en mécanique automobile.</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9C8C2"><span data-i18n="about2">Autour de lui, une équipe passionnée par l'automobile met son savoir-faire au service de chaque client, de la simple vidange à la réparation la plus complexe.</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9C8C2"><span data-i18n="about3">« Votre véhicule, notre passion » : ce n'est pas qu'un slogan. Chaque voiture qui entre à l'atelier est traitée avec le même soin que si c'était la nôtre : un diagnostic précis, des explications claires, des pièces de qualité et un travail fait dans les règles de l'art. Votre confiance est notre plus belle récompense.</span></p>
+<div><button type="button" class="btn" data-go="contact" style="border: 0; cursor: pointer; font-family: inherit; background: #F47B20; color: #121419; font-weight: 700; padding: 14px 24px; border-radius: 6px; font-size: 16px"><span data-i18n="btnQuote">Demander un devis</span></button></div>
+</div>
+<div style="flex: 0 1 auto; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; margin-left: auto; margin-right: -24px">
+<div aria-hidden="true" style="position: absolute; left: 8%; right: 8%; top: 6%; bottom: 14%; border-radius: 50%; background: radial-gradient(ellipse at 50% 42%, rgba(244,123,32,0.35) 0%, rgba(244,123,32,0.12) 45%, transparent 70%); filter: blur(24px); pointer-events: none"></div>
+<img src="assets/sebastien.webp" alt="Sébastien CHERRIERE, fondateur d'Auto Services 51" style="display: block; height: min(78vh, 760px); width: auto; max-width: 100%; aspect-ratio: 1086 / 1448; object-fit: cover; position: relative; opacity: 0.68; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%)">
+<p style="position: absolute; left: 0; right: 0; bottom: 1.5%; z-index: 1; margin: 0; text-align: center; font-weight: 700; font-size: 13px">Sébastien CHERRIERE <span style="color: #B9B8B2; font-weight: 500"><span data-i18n="founderRole">· Fondateur et mécanicien</span></span></p>
+</div>
+</div>
+</section>
+</div>
+<div class="page" data-page="contact" hidden>
+<section style="max-width: 1240px; margin: 0 auto 0 max(0px, calc((100% - 1240px) / 2 - 90px)); box-sizing: border-box; padding: clamp(20px, 4vh, 56px) 24px; display: flex; flex-direction: column; gap: clamp(16px, 3vh, 32px); min-height: 100%; justify-content: center">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; color: #F47B20; font-weight: 700; letter-spacing: 3px; font-size: 13px"><span data-i18n="contactKicker">PRENEZ RENDEZ-VOUS</span></p>
+<h2 style="font-family: 'Anton', 'Oswald', sans-serif; font-style: italic; font-weight: 400; line-height: 1; margin: 0; font-size: clamp(32px, 5.5vh, 52px)"><span data-i18n="contactTitle">CONTACT</span></h2>
+<div style="width: 80px; height: 4px; background: #F47B20; border-radius: 2px"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 17px">
+<a href="tel:+33759710476" style="display: flex; align-items: center; gap: 16px; color: #F5F4EE">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #F47B20; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121419" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span>
+07.59.71.04.76</a>
+<a href="mailto:autoservices51pro@gmail.com" style="display: flex; align-items: center; gap: 16px; color: #F5F4EE; overflow-wrap: anywhere">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #F47B20; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121419" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M3 6l9 7 9-7"></path></svg></span>
+autoservices51pro@gmail.com</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=7+rue+de+l%27Industrie+51350+Cormontreuil" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 16px; color: #F5F4EE">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #F47B20; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121419" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
+7, rue de l'Industrie, 51350 Cormontreuil</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px 20px">
+<a href="https://www.instagram.com/auto.services51" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; color: #F5F4EE; font-weight: 600; font-size: 16px"><img src="assets/instagram.png" alt="Instagram" style="width: 44px; height: 44px; display: block">auto.services51</a>
+<a href="https://wa.me/33759710476" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; color: #F5F4EE; font-weight: 600; font-size: 16px"><img src="assets/whatsapp.png" alt="WhatsApp" style="width: 44px; height: 44px; display: block">07.59.71.04.76</a>
+<a href="https://www.facebook.com/profile.php?id=61596402134594" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; color: #F5F4EE; font-weight: 600; font-size: 16px"><img src="assets/facebook.png" alt="Facebook" style="width: 44px; height: 44px; display: block">Auto&nbsp;Services&nbsp;51</a>
+<a href="https://www.snapchat.com/add/autoservices51" target="_blank" rel="noopener" aria-label="Snapchat" style="display: flex; align-items: center; gap: 12px; color: #F5F4EE; font-weight: 600; font-size: 16px"><img src="assets/snapchat.png" alt="" style="width: 44px; height: 44px; display: block">autoservices51</a>
+</div>
+<div style="border-left: 0; border-top: 1px solid #2A2D35; padding-top: 14px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-weight: 700; font-size: 17px"><span data-i18n="hoursTitle">Horaires</span></p>
+<p style="margin: 0; color: #B9B8B2; font-size: 16px; line-height: 1.6; white-space: pre-line"><span data-i18n="hoursText">Du lundi au vendredi : 09h00 – 18h00
+Samedi : sur rendez-vous</span></p>
+</div>
+</div>
+<form action="https://formsubmit.co/autoservices51pro@gmail.com" method="POST" style="flex: 1 1 440px; min-width: 0; background: #181B21; border: 1px solid #2E323B; border-radius: 12px; padding: clamp(18px, 3vh, 28px); display: flex; flex-direction: column; gap: 12px">
+<input type="hidden" name="_subject" value="Nouvelle demande de devis – site Auto Services 51">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p style="margin: 0; font-family: 'Anton', 'Oswald', sans-serif; font-style: italic; font-size: 26px"><span data-i18n="formTitle">DEMANDE DE DEVIS</span></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fName">Nom</span><input type="text" name="Nom" required="" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fPhone">Téléphone</span><input type="tel" name="Téléphone" required="" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500"></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fEmail">E-mail</span><input type="email" name="email" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fVehicle">Véhicule (marque, modèle)</span><input type="text" name="Véhicule" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fNeed">Votre besoin</span><textarea name="Message" rows="3" required="" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
+<button type="submit" class="btn" style="background: #F47B20; color: #121419; border: 0; border-radius: 6px; padding: 13px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer"><span data-i18n="fSend">Envoyer la demande</span></button>
+</form>
+</div>
+</section>
+</div>
+</main>
+<footer style="flex: none; background: #0E1014; border-top: 1px solid #2A2D35; color: #8E8D88">
+<div style="max-width: 1240px; margin: 0 auto 0 max(0px, calc((100% - 1240px) / 2 - 90px)); padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: 12px">
+<p style="margin: 0"><span data-i18n="copyright">Copyright © 2026 Auto Services 51 – Tous droits réservés.</span></p>
+<p style="margin: 0">7, rue de l'Industrie, 51350 Cormontreuil · 07.59.71.04.76</p>
+</div>
+</footer>
+</div>
+<script>
+(function () {
+  var TR = {"fr": {"navHome": "Accueil", "navServices": "Nos services", "navVehicles": "Véhicules", "navAbout": "À propos", "navContact": "Contact", "heroText": "Entretien, réparation et diagnostic toutes marques à Cormontreuil.\nUn garage de proximité qui prend soin de votre voiture comme de la sienne.", "btnBook": "Prendre rendez-vous", "btnServices": "Nos prestations", "srvKicker": "NOS PRESTATIONS", "srvTitle": "NOS SERVICES", "btnQuote": "Demander un devis", "s1t": "Entretien et réparations", "s1d": "Vidange, filtres et réparations mécaniques toutes marques.", "s2t": "Diagnostics électriques", "s2d": "Lecture des codes défaut, voyants allumés et recherche de pannes électroniques.", "s3t": "Pneumatiques", "s3d": "Montage, équilibrage et remplacement de vos pneus.", "s4t": "Freinage", "s4d": "Plaquettes, disques, liquide de frein : votre sécurité avant tout.", "s5t": "Climatisation", "s5d": "Recharge, contrôle d'étanchéité et entretien du circuit de climatisation.", "s6t": "Distribution et embrayage", "s6d": "Remplacement du kit de distribution, de l'embrayage et du volant moteur.", "s7t": "Vidange et entretien", "s7d": "Vidange moteur, remplacement des filtres et révision selon le carnet d'entretien, pour garder votre garantie.", "s8t": "Achat / vente de véhicules", "s8d": "Nous rachetons votre véhicule et vendons des occasions contrôlées par notre atelier.", "vehKicker": "ACHAT · VENTE", "vehTitle": "NOS VÉHICULES", "vehIntro": "Vous voulez vendre votre voiture ou en trouver une de confiance ?\nChez Auto Services 51, on achète et on vend des véhicules, avec le même sérieux que pour l'entretien.", "buyT": "Nous rachetons votre véhicule", "buyD": "Vous souhaitez vendre votre voiture ?\nNous vous faisons une offre rapide et honnête, après inspection par notre atelier.\nPaiement comptant.\nPas d'annonces à gérer, pas de visites d'inconnus : on s'occupe de tout.", "usedT": "Véhicules d'occasion", "usedD": "Nous proposons aussi à la vente des véhicules d'occasion, entièrement révisés et préparés dans notre atelier avant d'être remis sur la route.\nDemandez-nous les véhicules disponibles du moment.", "btnContactUs": "Nous contacter", "aboutKicker": "QUI SOMMES-NOUS", "aboutTitle": "À PROPOS", "about1": "Auto Services 51 a été fondé en novembre 2026 par Sébastien CHERRIERE, mécanicien passionné. Une entreprise récente, avec plus de 20 ans de savoir-faire en mécanique automobile.", "about2": "Autour de lui, une équipe passionnée par l'automobile met son savoir-faire au service de chaque client, de la simple vidange à la réparation la plus complexe.", "about3": "« Votre véhicule, notre passion » : ce n'est pas qu'un slogan. Chaque voiture qui entre à l'atelier est traitée avec le même soin que si c'était la nôtre : un diagnostic précis, des explications claires, des pièces de qualité et un travail fait dans les règles de l'art. Votre confiance est notre plus belle récompense.", "f1t": "Depuis 2006", "f1d": "Près de 20 ans de mécanique en atelier", "f2t": "CAP & BEP", "f2d": "Formé au CFA de Châlons-en-Champagne", "f3t": "VL · PL · TP", "f3d": "Voitures, poids lourds et engins de chantier", "f4t": "Diagnostic", "f4d": "Systèmes électroniques et pannes complexes", "contactKicker": "PRENEZ RENDEZ-VOUS", "contactTitle": "CONTACT", "hoursTitle": "Horaires", "hoursText": "Du lundi au vendredi : 09h00 – 18h00\nSamedi : sur rendez-vous", "formTitle": "DEMANDE DE DEVIS", "fSend": "Envoyer la demande", "copyright": "Copyright © 2026 Auto Services 51 – Tous droits réservés.", "slogan1": "Votre véhicule", "slogan2": "notre passion", "callPre": "N'hésitez pas à nous appeler au", "callPost": "pour une estimation ou un renseignement.", "founderRole": "· Fondateur et mécanicien", "fName": "Nom", "fPhone": "Téléphone", "fEmail": "E-mail", "fVehicle": "Véhicule (marque, modèle)", "fNeed": "Votre besoin", "s9t": "Géométrie", "s9d": "Contrôle et réglage du parallélisme, pour une conduite stable et une usure régulière des pneus."}, "en": {"navHome": "Home", "navServices": "Our services", "navVehicles": "Vehicles", "navAbout": "About us", "navContact": "Contact", "slogan1": "Your vehicle", "slogan2": "our passion", "heroText": "Servicing, repairs and diagnostics for all makes in Cormontreuil.\nA local garage that looks after your car as if it were its own.", "btnBook": "Book an appointment", "btnServices": "Our services", "srvKicker": "WHAT WE DO", "srvTitle": "OUR SERVICES", "btnQuote": "Request a quote", "s1t": "Servicing and repairs", "s1d": "Oil changes, filters and mechanical repairs on all makes.", "s2t": "Electrical diagnostics", "s2d": "Fault code reading, warning lights and electronic fault finding.", "s3t": "Tyres", "s3d": "Fitting, balancing and replacement of your tyres.", "s4t": "Brakes", "s4d": "Pads, discs, brake fluid: your safety comes first.", "s5t": "Air conditioning", "s5d": "Recharging, leak testing and servicing of the air-conditioning system.", "s6t": "Timing belt and clutch", "s6d": "Replacement of the timing kit, clutch and flywheel.", "s7t": "Oil change and servicing", "s7d": "Engine oil change, filter replacement and servicing according to the maintenance schedule, to keep your warranty.", "s8t": "Buying / selling vehicles", "s8d": "We buy your vehicle and sell used cars inspected by our workshop.", "vehKicker": "BUY · SELL", "vehTitle": "OUR VEHICLES", "vehIntro": "Want to sell your car or find one you can trust?\nAt Auto Services 51, we buy and sell vehicles with the same care we put into servicing.", "buyT": "We buy your vehicle", "buyD": "Want to sell your car?\nWe'll make you a quick, fair offer after an inspection by our workshop.\nImmediate payment in full.\nNo ads to manage, no strangers visiting: we handle everything.", "usedT": "Used vehicles", "usedD": "We also sell used vehicles, fully serviced and prepared in our workshop before going back on the road.\nAsk us which vehicles are currently available.", "btnContactUs": "Contact us", "callPre": "Feel free to call us on", "callPost": "for a valuation or any information.", "aboutKicker": "WHO WE ARE", "aboutTitle": "ABOUT US", "about1": "Auto Services 51 was founded in November 2026 by Sébastien CHERRIERE, a passionate mechanic. A recent company, with more than 20 years of know-how in automotive mechanics.", "about2": "Around him, a team passionate about cars puts its know-how at the service of every customer, from a simple oil change to the most complex repair.", "about3": "“Your vehicle, our passion” is more than a slogan. Every car that comes into the workshop is treated with the same care as if it were our own: accurate diagnostics, clear explanations, quality parts and work done properly. Your trust is our best reward.", "founderRole": "· Founder and mechanic", "f1t": "Since 2006", "f1d": "Nearly 20 years of workshop experience", "f2t": "CAP & BEP", "f2d": "Trained at the CFA in Châlons-en-Champagne", "f3t": "All vehicle types", "f3d": "Cars, trucks and construction machinery", "f4t": "Diagnostics", "f4d": "Electronic systems and complex faults", "contactKicker": "BOOK AN APPOINTMENT", "contactTitle": "CONTACT", "hoursTitle": "Opening hours", "hoursText": "Monday to Friday: 9:00 am – 6:00 pm\nSaturday: by appointment", "formTitle": "REQUEST A QUOTE", "fName": "Name", "fPhone": "Phone", "fEmail": "Email", "fVehicle": "Vehicle (make, model)", "fNeed": "What do you need?", "fSend": "Send request", "copyright": "Copyright © 2026 Auto Services 51 – All rights reserved.", "s9t": "Wheel alignment", "s9d": "Alignment check and adjustment, for stable handling and even tyre wear."}, "ru": {"navHome": "Главная", "navServices": "Наши услуги", "navVehicles": "Автомобили", "navAbout": "О нас", "navContact": "Контакты", "slogan1": "Ваш автомобиль", "slogan2": "наша страсть", "heroText": "Техобслуживание, ремонт и диагностика автомобилей всех марок в Cormontreuil.\nМестный автосервис, который заботится о вашей машине как о своей.", "btnBook": "Записаться", "btnServices": "Наши услуги", "srvKicker": "ЧТО МЫ ДЕЛАЕМ", "srvTitle": "НАШИ УСЛУГИ", "btnQuote": "Запросить смету", "s1t": "Обслуживание и ремонт", "s1d": "Замена масла, фильтры и механический ремонт автомобилей всех марок.", "s2t": "Электродиагностика", "s2d": "Считывание кодов ошибок, горящие индикаторы и поиск электронных неисправностей.", "s3t": "Шины", "s3d": "Монтаж, балансировка и замена шин.", "s4t": "Тормоза", "s4d": "Колодки, диски, тормозная жидкость: ваша безопасность прежде всего.", "s5t": "Кондиционер", "s5d": "Заправка, проверка герметичности и обслуживание системы кондиционирования.", "s6t": "ГРМ и сцепление", "s6d": "Замена комплекта ГРМ, сцепления и маховика.", "s7t": "Замена масла и ТО", "s7d": "Замена моторного масла и фильтров, ТО по сервисной книжке с сохранением гарантии.", "s8t": "Покупка / продажа авто", "s8d": "Мы выкупаем ваш автомобиль и продаём подержанные машины, проверенные в нашей мастерской.", "vehKicker": "ПОКУПКА · ПРОДАЖА", "vehTitle": "НАШИ АВТОМОБИЛИ", "vehIntro": "Хотите продать машину или найти надёжную?\nВ Auto Services 51 мы покупаем и продаём автомобили с той же ответственностью, с которой их обслуживаем.", "buyT": "Выкупим ваш автомобиль", "buyD": "Хотите продать машину?\nМы сделаем быстрое и честное предложение после осмотра в нашей мастерской.\nОплата сразу и полностью.\nНикаких объявлений и визитов незнакомцев: мы всё берём на себя.", "usedT": "Подержанные автомобили", "usedD": "Мы также продаём подержанные автомобили, полностью обслуженные и подготовленные в нашей мастерской.\nСпросите нас, какие машины есть в наличии сейчас.", "btnContactUs": "Связаться с нами", "callPre": "Звоните нам по номеру", "callPost": "— оценим автомобиль или ответим на вопросы.", "aboutKicker": "КТО МЫ", "aboutTitle": "О НАС", "about1": "Auto Services 51 основал в ноябре 2026 года Sébastien CHERRIERE — механик, влюблённый в своё дело. Молодая компания, с более чем 20-летним опытом в автомобильной механике.", "about2": "Вместе с ним работает команда, увлечённая автомобилями, которая применяет свой опыт для каждого клиента — от простой замены масла до самого сложного ремонта.", "about3": "«Ваш автомобиль — наша страсть» — это не просто слоган. Каждая машина в нашей мастерской получает такое же внимание, как если бы она была нашей: точная диагностика, понятные объяснения, качественные запчасти и работа по всем правилам. Ваше доверие — наша лучшая награда.", "founderRole": "· Основатель и механик", "f1t": "С 2006 года", "f1d": "Почти 20 лет работы в мастерской", "f2t": "CAP и BEP", "f2d": "Обучение в CFA Châlons-en-Champagne", "f3t": "Любая техника", "f3d": "Легковые, грузовые автомобили и спецтехника", "f4t": "Диагностика", "f4d": "Электронные системы и сложные неисправности", "contactKicker": "ЗАПИСЬ НА СЕРВИС", "contactTitle": "КОНТАКТЫ", "hoursTitle": "Часы работы", "hoursText": "С понедельника по пятницу: 09:00 – 18:00\nСуббота: по записи", "formTitle": "ЗАПРОС СМЕТЫ", "fName": "Имя", "fPhone": "Телефон", "fEmail": "Эл. почта", "fVehicle": "Автомобиль (марка, модель)", "fNeed": "Что нужно сделать?", "fSend": "Отправить запрос", "copyright": "Copyright © 2026 Auto Services 51 – Все права защищены.", "s9t": "Развал-схождение", "s9d": "Проверка и регулировка развала-схождения для стабильной управляемости и равномерного износа шин."}, "uk": {"navHome": "Головна", "navServices": "Наші послуги", "navVehicles": "Автомобілі", "navAbout": "Про нас", "navContact": "Контакти", "slogan1": "Ваш автомобіль", "slogan2": "наша пристрасть", "heroText": "Техобслуговування, ремонт і діагностика автомобілів усіх марок у Cormontreuil.\nМісцевий автосервіс, який дбає про ваше авто як про своє.", "btnBook": "Записатися", "btnServices": "Наші послуги", "srvKicker": "ЩО МИ РОБИМО", "srvTitle": "НАШІ ПОСЛУГИ", "btnQuote": "Запитати кошторис", "s1t": "Обслуговування та ремонт", "s1d": "Заміна мастила, фільтри та механічний ремонт автомобілів усіх марок.", "s2t": "Електродіагностика", "s2d": "Зчитування кодів помилок, індикатори на панелі та пошук електронних несправностей.", "s3t": "Шини", "s3d": "Монтаж, балансування та заміна шин.", "s4t": "Гальма", "s4d": "Колодки, диски, гальмівна рідина: ваша безпека понад усе.", "s5t": "Кондиціонер", "s5d": "Заправка, перевірка герметичності та обслуговування системи кондиціонування.", "s6t": "ГРМ і зчеплення", "s6d": "Заміна комплекту ГРМ, зчеплення та маховика.", "s7t": "Заміна мастила та ТО", "s7d": "Заміна моторного мастила й фільтрів, ТО за сервісною книжкою зі збереженням гарантії.", "s8t": "Купівля / продаж авто", "s8d": "Ми викуповуємо ваш автомобіль і продаємо вживані авто, перевірені в нашій майстерні.", "vehKicker": "КУПІВЛЯ · ПРОДАЖ", "vehTitle": "НАШІ АВТОМОБІЛІ", "vehIntro": "Хочете продати авто або знайти надійне?\nВ Auto Services 51 ми купуємо та продаємо автомобілі так само сумлінно, як і обслуговуємо їх.", "buyT": "Викупимо ваш автомобіль", "buyD": "Хочете продати авто?\nМи зробимо швидку й чесну пропозицію після огляду в нашій майстерні.\nОплата одразу й повністю.\nЖодних оголошень і візитів незнайомців: ми все беремо на себе.", "usedT": "Вживані автомобілі", "usedD": "Ми також продаємо вживані автомобілі, повністю обслуговані та підготовлені в нашій майстерні.\nЗапитайте нас, які авто є в наявності зараз.", "btnContactUs": "Зв'язатися з нами", "callPre": "Телефонуйте нам за номером", "callPost": "— оцінимо авто або відповімо на запитання.", "aboutKicker": "ХТО МИ", "aboutTitle": "ПРО НАС", "about1": "Auto Services 51 заснував у листопаді 2026 року Sébastien CHERRIERE — механік, закоханий у свою справу. Молода компанія, з понад 20-річним досвідом в автомобільній механіці.", "about2": "Разом із ним працює команда, захоплена автомобілями, яка застосовує свій досвід для кожного клієнта — від простої заміни мастила до найскладнішого ремонту.", "about3": "«Ваш автомобіль — наша пристрасть» — це не просто слоган. Кожне авто в нашій майстерні отримує таку ж увагу, ніби воно наше: точна діагностика, зрозумілі пояснення, якісні запчастини та робота за всіма правилами. Ваша довіра — наша найкраща нагорода.", "founderRole": "· Засновник і механік", "f1t": "З 2006 року", "f1d": "Майже 20 років роботи в майстерні", "f2t": "CAP і BEP", "f2d": "Навчання в CFA Châlons-en-Champagne", "f3t": "Будь-яка техніка", "f3d": "Легкові, вантажні автомобілі та спецтехніка", "f4t": "Діагностика", "f4d": "Електронні системи та складні несправності", "contactKicker": "ЗАПИС НА СЕРВІС", "contactTitle": "КОНТАКТИ", "hoursTitle": "Години роботи", "hoursText": "З понеділка по п'ятницю: 09:00 – 18:00\nСубота: за записом", "formTitle": "ЗАПИТ КОШТОРИСУ", "fName": "Ім'я", "fPhone": "Телефон", "fEmail": "Ел. пошта", "fVehicle": "Автомобіль (марка, модель)", "fNeed": "Що потрібно зробити?", "fSend": "Надіслати запит", "copyright": "Copyright © 2026 Auto Services 51 – Усі права захищено.", "s9t": "Розвал-сходження", "s9d": "Перевірка та регулювання розвалу-сходження для стабільної керованості та рівномірного зносу шин."}};
+  var PAGES = ['accueil', 'services', 'vehicules', 'apropos', 'contact'];
+  var main = document.getElementById('main');
+  var lang = 'fr';
+  try { var saved = localStorage.getItem('as51-lang'); if (TR[saved]) lang = saved; } catch (e) {}
+
+  function setLang(l) {
+    if (!TR[l]) return;
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = TR[l][el.getAttribute('data-i18n')];
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-lang') === l);
+    });
+    try { localStorage.setItem('as51-lang', l); } catch (e) {}
+  }
+
+  function go(p, push) {
+    if (PAGES.indexOf(p) < 0) p = 'accueil';
+    document.querySelectorAll('.page').forEach(function (el) {
+      el.hidden = el.getAttribute('data-page') !== p;
+    });
+    document.querySelectorAll('.navlink').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-go') === p);
+    });
+    main.className = p === 'accueil' ? '' : (p === 'apropos' ? 'wm wm-left' : 'wm');
+    main.scrollTop = 0;
+    if (push) history.pushState(null, '', p === 'accueil' ? location.pathname : '#' + p);
+  }
+
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) { e.preventDefault(); go(g.getAttribute('data-go'), true); return; }
+    var l = e.target.closest('[data-lang]');
+    if (l) { e.preventDefault(); setLang(l.getAttribute('data-lang')); }
+  });
+  window.addEventListener('popstate', function () { go(location.hash.slice(1), false); });
+
+  setLang(lang);
+  go(location.hash.slice(1), false);
+})();
+</script>
+</body>
+</html>
