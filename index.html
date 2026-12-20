@@ -733,7 +733,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     ac:{f:'part-ac.glb', s:0.07, p:[-0.34,0.3,0.58]},
     brakes:{f:'part-brake.glb', s:0.085, list:[[0.74,0.16,0.58],[-0.74,0.16,0.58],[0.74,0.16,-0.60],[-0.74,0.16,-0.60]], r:[0,1.57,0]},
     wheel:{f:'part-wheel.glb', s:0.13, wheels:true},
-    suspension:{f:'part-suspension.glb', s:0.1, p:[0.62,0.3,0.6]},
+    suspension:{f:'part-suspension.glb', s:0.12, list:[[0.72,0.3,0.58],[-0.72,0.3,0.58],[0.72,0.3,-0.6],[-0.72,0.3,-0.6]]},
     steeringrack:{f:'part-steeringrack.glb', s:0.22, p:[0,0.26,0.64]},
     gearbox:{f:'part-gearbox.glb', s:0.1, p:[0,0.24,0.28]},
     clutch:{f:'part-clutch.glb', s:0.06, p:[0,0.3,0.42]},
@@ -745,9 +745,9 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     console:{f:'part-console.glb', s:0.09, p:[0,0.36,0.0], r:[0,3.14,0]},
     steering:{f:'part-steering.glb', s:0.08, p:[-0.26,0.46,0.34], r:[1.1,0,0]}
   };
-  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel'],brakes:['brakes'],ac:['ac','radiator'],belt:['belt','gearbox','clutch','driveshaft'],full:[]};
+  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel','axle'],brakes:['brakes'],ac:['ac','radiator'],belt:['belt','gearbox','clutch','driveshaft'],full:[]};
   var MINIKEY={engine:'engine',battery:'battery',belt:'gearbox',brakes:'brakes',wheels:'wheel',geometry:'suspension',ac:'ac'};
-  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt'};
+  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry'};
   var FOCUS={engine:[0.6,1.02,1.0,[0,0.5,0.5]],battery:[0.95,1.02,0.95,[0.4,0.55,0.45]],belt:[0.5,1.05,0.85,[0,0.5,0.7]],
              brakes:[1.15,1.2,1.0,[0,0.22,0.3]],wheels:[1.2,1.2,1.2,[0,0.3,0]],geometry:[1.25,1.25,1.3,[0.3,0.32,0.4]],
              ac:[-0.5,1.02,0.95,[-0.35,0.45,0.45]],cabin:[-0.55,1.0,1.0,[0,0.5,0.1]],full:[0.7,1.1,1.35,[0,0.5,0]]};
@@ -886,14 +886,24 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     function placeWorld(fx,fy,fz){ return new THREE.Vector3(fx*MB.max.x, MB.min.y+fy*(MB.max.y-MB.min.y), fz*MB.max.z); }
     function fit(obj,targetLen){ var bb=new THREE.Box3().setFromObject(obj); var sz=bb.getSize(new THREE.Vector3()); var s=targetLen/Math.max(sz.x,sz.y,sz.z); obj.scale.setScalar(s); }
     function recolorKey(key){ var strong=!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0); var hex=strong?0xF47B20:0x5fd3d0; (loaded[key]||[]).forEach(function(o){colorPart(o,hex,strong);}); }
-    function applyWheelVis(zone){ if(loaded['wheel'])loaded['wheel'].forEach(function(o){o.visible=(zone==='wheels'||zone==='geometry');}); }
+    function applyWheelVis(zone){ if(loaded['wheel'])loaded['wheel'].forEach(function(o){o.visible=true;}); }
     function loadPart(key){
       var cfg=P[key]; if(!cfg||loaded[key])return; loaded[key]=[];
       loader.load((window.CAR_ASSETS_BASE||'')+cfg.f, function(g){
         var L=(MB.max.z-MB.min.z);
         if(cfg.wheels||cfg.list){
           var pos=cfg.wheels?[[0.86,0.16,0.58],[-0.86,0.16,0.58],[0.86,0.16,-0.60],[-0.86,0.16,-0.60]]:cfg.list;
-          pos.forEach(function(pp){var o=g.scene.clone(true);fit(o,L*cfg.s);applyHolo(o,false,0x5fd3d0);var w=placeWorld(pp[0],pp[1],pp[2]);o.position.copy(w);if(cfg.wheels){o.rotation.y=Math.PI/2;o.visible=false;}else if(cfg.r)o.rotation.set(cfg.r[0],cfg.r[1],cfg.r[2]);o.userData.base=w.clone();o.userData.dir=new THREE.Vector3(w.x,0,w.z).normalize();o.userData.partKey=key;CAR.add(o);loaded[key].push(o);});
+          pos.forEach(function(pp){var o=g.scene.clone(true);fit(o,L*cfg.s);
+            if(cfg.wheels)o.scale.z*=1.4; // élargit le pneu
+            applyHolo(o,false,0x5fd3d0);
+            // centre le modèle sur son centre géométrique (origine des GLB = bas de la pièce)
+            var bb=new THREE.Box3().setFromObject(o); var c=bb.getCenter(new THREE.Vector3()); o.position.set(-c.x,-c.y,-c.z);
+            var piv=new THREE.Group(); piv.add(o);
+            var w=placeWorld(pp[0],pp[1],pp[2]); piv.position.copy(w);
+            if(cfg.wheels){piv.rotation.y=Math.PI/2;}else if(cfg.r)piv.rotation.set(cfg.r[0],cfg.r[1],cfg.r[2]);
+            piv.userData.hmats=o.userData.hmats; piv.userData.lmats=o.userData.lmats;
+            piv.userData.base=w.clone();piv.userData.dir=new THREE.Vector3(w.x,0,w.z).normalize();piv.userData.partKey=key;
+            CAR.add(piv);loaded[key].push(piv);});
         } else {
           var o=g.scene; fit(o,L*cfg.s); applyHolo(o,false,0x5fd3d0);
           var w=placeWorld(cfg.p[0],cfg.p[1],cfg.p[2]); o.position.copy(w);
@@ -905,7 +915,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
         if(miniReady && key===miniWantKey){ buildMini(g, cfg); }
       }, undefined, function(e){console.warn('part',key,e);});
     }
-    function loadAll(){ Object.keys(P).forEach(loadPart); }
+    function loadAll(){ Object.keys(P).forEach(function(k){ if(P[k].wheels)return; loadPart(k); }); }
     function buildExtra(){ var L=(MB.max.z-MB.min.z);
       function door(sign,z0,z1){ var x=sign*MB.max.x*0.99; var y0=MB.min.y+0.33*(MB.max.y-MB.min.y),y1=MB.min.y+0.66*(MB.max.y-MB.min.y);
         var zz0=z0*MB.max.z,zz1=z1*MB.max.z; var pts=[[x,y0,zz0],[x,y1,zz0],[x,y1,zz1],[x,y0,zz1]]; var arr=[];
@@ -1020,11 +1030,26 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       var s=3.6/Math.max(sz.x,sz.y,sz.z); m.scale.setScalar(s);
       var b1=new THREE.Box3().setFromObject(m); var c1=b1.getCenter(new THREE.Vector3());
       m.position.x-=c1.x;m.position.z-=c1.z;m.position.y-=b1.min.y;
-      applyHolo(m,false,0x5fd3d0); CAR.add(m);
+      CAR.add(m);
+      // sépare la carrosserie et les 4 roues intégrées (modèle détaillé)
+      var bw=m.getObjectByName('BODYWORK'); if(bw){applyHolo(bw,false,0x5fd3d0);} else {applyHolo(m,false,0x5fd3d0);}
+      loaded['wheel']=[];
+      ['WHEEL_FL','WHEEL_FR','WHEEL_RL','WHEEL_RR'].forEach(function(nmw){var wn=m.getObjectByName(nmw);if(!wn)return;
+        applyHolo(wn,false,0x5fd3d0); wn.userData.partKey='wheel'; wn.userData.base=null;
+        var cc=new THREE.Box3().setFromObject(wn).getCenter(new THREE.Vector3()); wn.userData.dir=new THREE.Vector3(cc.x,0,cc.z).normalize();
+        loaded['wheel'].push(wn);});
       MB=new THREE.Box3().setFromObject(m);
       baseDist=Math.max(MB.max.x-MB.min.x,MB.max.z-MB.min.z)*1.1; distT=baseDist*1.35; dist=baseDist*1.8;
       target.set(0,(MB.min.y+(MB.max.y-MB.min.y)*0.5),0); tgtT.copy(target);
-      buildStudio(); loadAll(); buildExtra();
+      // essieu arrière reliant les deux roues arrière (pas de direction à l'arrière)
+      var rl=m.getObjectByName('WHEEL_RL'),rr=m.getObjectByName('WHEEL_RR');
+      if(rl&&rr){var a=new THREE.Box3().setFromObject(rl).getCenter(new THREE.Vector3());var b=new THREE.Box3().setFromObject(rr).getCenter(new THREE.Vector3());
+        CAR.worldToLocal(a);CAR.worldToLocal(b);var len=a.distanceTo(b);
+        var ax=new THREE.Mesh(new THREE.CylinderGeometry(len*0.028,len*0.028,len*0.96,14),holoMat(THREE,false,0x5fd3d0));
+        ax.userData.hmats=[ax.material];ax.userData.lmats=[];ax.position.copy(a).lerp(b,0.5);ax.rotation.z=Math.PI/2;
+        ax.userData.partKey='axle';ax.userData.base=ax.position.clone();ax.userData.dir=new THREE.Vector3(0,0,-1);
+        CAR.add(ax);loaded['axle']=[ax];}
+      buildStudio(); loadAll(); buildExtra(); recolorKey('wheel'); if(loaded['axle'])recolorKey('axle');
       onReady&&onReady();
     }, undefined, function(e){console.error('body load',e);onErr&&onErr();});
   }
