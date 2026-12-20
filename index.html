@@ -911,11 +911,15 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
             piv.userData.base=w.clone();piv.userData.dir=new THREE.Vector3(w.x,0,w.z).normalize();piv.userData.partKey=key;
             CAR.add(piv);loaded[key].push(piv);});
         } else {
-          var o=g.scene; fit(o,L*cfg.s); applyHolo(o,false,0x5fd3d0);
-          var w=placeWorld(cfg.p[0],cfg.p[1],cfg.p[2]); o.position.copy(w);
-          if(cfg.r)o.rotation.set(cfg.r[0],cfg.r[1],cfg.r[2]);
-          o.userData.base=w.clone(); o.userData.dir=new THREE.Vector3(w.x,(w.y-(MB.min.y+(MB.max.y-MB.min.y)*0.5))*0.5,w.z).normalize(); o.userData.partKey=key;
-          CAR.add(o); loaded[key].push(o);
+          var o=g.scene; fit(o,L*cfg.s); if(cfg.sz)o.scale.set(o.scale.x*(cfg.sz[0]||1),o.scale.y*(cfg.sz[1]||1),o.scale.z*(cfg.sz[2]||1)); applyHolo(o,false,0x5fd3d0);
+          // centre la pièce sur son centre géométrique (origine des GLB souvent décalée)
+          var bb2=new THREE.Box3().setFromObject(o); var cc2=bb2.getCenter(new THREE.Vector3()); o.position.set(-cc2.x,-cc2.y,-cc2.z);
+          var piv=new THREE.Group(); piv.add(o);
+          var w=placeWorld(cfg.p[0],cfg.p[1],cfg.p[2]); piv.position.copy(w);
+          if(cfg.r)piv.rotation.set(cfg.r[0],cfg.r[1],cfg.r[2]);
+          piv.userData.hmats=o.userData.hmats; piv.userData.lmats=o.userData.lmats;
+          piv.userData.base=w.clone(); piv.userData.dir=new THREE.Vector3(w.x,(w.y-(MB.min.y+(MB.max.y-MB.min.y)*0.5))*0.5,w.z).normalize(); piv.userData.partKey=key;
+          CAR.add(piv); loaded[key].push(piv);
         }
         recolorKey(key); applyWheelVis(curZone);
         if(miniReady && key===miniWantKey){ buildMini(g, cfg); }
