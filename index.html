@@ -807,7 +807,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     if(threeState===3){selectZone(zone);return;}
     loadEl.classList.add('on');pending=zone;
     if(threeState===0){threeState=1;
-      if(!window.WebGLRenderingContext){onFail();return;}
+      if(!window.WebGLRenderingContext && !window.WebGL2RenderingContext){onFail();return;}
       function go(){ try{buildScene(function(){threeState=2;loadEl.classList.remove('on');S.start();S.intro();selectZone(pending);},onFail);}catch(e){console.error(e);onFail();} }
       // Essentiel d'abord : three.js + GLTFLoader. Le bloom est optionnel (best-effort).
       seq([B+'build/three.min.js', B+'examples/js/loaders/GLTFLoader.js'], function(){
@@ -841,8 +841,9 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
 
   function buildScene(onReady,onErr){
     var THREE=window.THREE;
-    var tc=document.createElement('canvas'); if(!(tc.getContext('webgl')||tc.getContext('experimental-webgl')))throw new Error('no webgl');
-    var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
+    var renderer;
+    try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false}); }
+    catch(e1){ try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false}); }catch(e2){ throw new Error('no webgl'); } }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)?1.3:2));
     renderer.setClearColor(0x05070a,1); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
     var scene=new THREE.Scene(); scene.background=new THREE.Color(0x05070a);
