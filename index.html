@@ -435,14 +435,19 @@ Samedi : sur rendez-vous</span></p>
 </style>
 <script>
 (function(){
-  var running=false, raf=0, timers=[], ac=null, nodes=null, app=null, ov=null, reduced=false;
+  var running=false, raf=0, timers=[], ac=null, nodes=null, app=null, ov=null, reduced=false, prevOX='';
   try{reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  var silentEl=null;
+  function makeSilent(){ if(silentEl) return silentEl; try{ silentEl=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='); silentEl.loop=true; silentEl.setAttribute('playsinline',''); silentEl.preload='auto'; silentEl.volume=0.02; }catch(e){} return silentEl; }
+  function ensureCtx(){ try{ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; if(!ac) ac=new AC(); if(ac.state==='suspended'){ ac.resume(); } return ac; }catch(e){ return null; } }
+  function prime(){ ensureCtx(); try{ var s=makeSilent(); if(s){ var p=s.play(); if(p&&p.catch) p.catch(function(){}); } }catch(e){} }
+  ['pointerdown','touchstart','click'].forEach(function(ev){ window.addEventListener(ev, prime, {once:true, passive:true}); });
   function T(fn,ms){var id=setTimeout(fn,ms);timers.push(id);return id;}
 
   function startAudio(){
     try{
-      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
-      var ctx=new AC(); if(ctx.state==='suspended'){ctx.resume();}
+      var ctx=ensureCtx(); if(!ctx) return null;
+      try{ var su=makeSilent(); if(su){ su.currentTime=0; var pp=su.play(); if(pp&&pp.catch) pp.catch(function(){}); } }catch(e){}
       var master=ctx.createGain(); master.gain.value=0.0; master.connect(ctx.destination);
       var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=900; lp.connect(master);
       var o1=ctx.createOscillator(); o1.type='sawtooth'; o1.frequency.value=55;
@@ -466,9 +471,10 @@ Samedi : sur rendez-vous</span></p>
     }catch(e){}
   }
   function stopAudio(){
+    try{ if(silentEl){ silentEl.pause(); } }catch(e){}
     if(!nodes) return; var n=nodes; nodes=null;
     try{var t=n.ctx.currentTime; n.master.gain.cancelScheduledValues(t); n.master.gain.setTargetAtTime(0,t,0.15);
-      setTimeout(function(){try{n.o1.stop();n.o2.stop();n.lfo.stop();n.ctx.close();}catch(e){}},500);
+      setTimeout(function(){try{n.o1.stop();n.o2.stop();n.lfo.stop();n.master.disconnect();}catch(e){}},500);
     }catch(e){}
   }
 
@@ -507,12 +513,14 @@ Samedi : sur rendez-vous</span></p>
     timers.forEach(clearTimeout); timers=[];
     stopAudio();
     if(app){app.style.transform='';app.style.filter='';app.style.willChange='';}
+    try{document.documentElement.style.overflowX=prevOX; document.body.style.overflowX='';}catch(e){}
     if(ov){ ov.classList.remove('on'); var o=ov; ov=null; setTimeout(function(){ if(o&&o.parentNode) o.parentNode.removeChild(o); },400); }
   }
 
   function launch(){
     if(running) return; running=true;
     app=document.querySelector('.app')||document.body;
+    prevOX=document.documentElement.style.overflowX; document.documentElement.style.overflowX='hidden'; document.body.style.overflowX='hidden';
     ov=document.createElement('div'); ov.id='turboOverlay';
     var svg=gaugeSVG();
     ov.innerHTML='<div class="tbd"></div><div id="turboFlash"></div><div id="turboLines">'+svg.lines+'</div>'
@@ -540,14 +548,12 @@ Samedi : sur rendez-vous</span></p>
       if(needle) needle.setAttribute('transform','rotate('+(-135+frac*270).toFixed(1)+' 150 150)');
       if(num) num.textContent=Math.round(v);
       setEngine(v);
-      if(!reduced){
-        var inten=(p<0.5? p*2 : (1-p)*2); if(inten<0)inten=0;
-        var amp=inten*15;
-        app.style.transform='translate('+((Math.random()-0.5)*amp).toFixed(1)+'px,'+((Math.random()-0.5)*amp).toFixed(1)+'px)';
-        app.style.filter = (p>0.4&&p<0.85)?'blur(1.1px)':'';
-        if(lines) lines.style.opacity=(inten*0.16).toFixed(2);
-        if(flash && p>0.3 && p<0.85 && now-lastFlash>420){ lastFlash=now; flash.style.opacity='0.5'; T(function(){if(flash)flash.style.opacity='0';},90); }
-      }
+      var inten=(p<0.5? p*2 : (1-p)*2); if(inten<0)inten=0;
+      var amp=inten*(reduced?9:14);
+      app.style.transform='translate('+((Math.random()-0.5)*amp).toFixed(1)+'px,'+((Math.random()-0.5)*amp).toFixed(1)+'px)';
+      app.style.filter = (!reduced && p>0.4 && p<0.85)?'blur(1.1px)':'';
+      if(lines) lines.style.opacity=(inten*0.16).toFixed(2);
+      if(flash && p>0.3 && p<0.85 && now-lastFlash>420){ lastFlash=now; flash.style.opacity='0.5'; T(function(){if(flash)flash.style.opacity='0';},90); }
       if(e<DUR){ raf=requestAnimationFrame(frame); } else { raf=0; finish(); }
     }
     raf=requestAnimationFrame(frame);
