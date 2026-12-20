@@ -7,8 +7,16 @@
 <meta name="description" content="Auto Services 51 – garage automobile toutes marques à Cormontreuil (51) : entretien, réparation, diagnostic, pneus, freinage, climatisation, géométrie, achat et vente de véhicules.">
 <meta property="og:title" content="Auto Services 51 – Votre véhicule, notre passion">
 <meta property="og:description" content="Auto Services 51 – garage automobile toutes marques à Cormontreuil (51) : entretien, réparation, diagnostic, pneus, freinage, climatisation, géométrie, achat et vente de véhicules.">
-<meta property="og:image" content="accueil-suv.jpg">
+<meta property="og:url" content="https://autoservices51.com/">
+<meta property="og:image" content="https://autoservices51.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Auto Services 51 – garage à Cormontreuil">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auto Services 51 – Votre véhicule, notre passion">
+<meta name="twitter:description" content="Auto Services 51 – garage automobile toutes marques à Cormontreuil (51) : entretien, réparation, diagnostic, pneus, freinage, climatisation, géométrie, achat et vente de véhicules.">
+<meta name="twitter:image" content="https://autoservices51.com/og-image.jpg">
 <meta name="theme-color" content="#121419">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -411,6 +419,155 @@ Samedi : sur rendez-vous</span></p>
     window.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   }
   if(document.readyState!=='loading') build(); else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
+
+<style>
+#turboOverlay{position:fixed;inset:0;z-index:99999;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .35s ease;overflow:hidden;font-family:'Quicksand','Comfortaa',system-ui,sans-serif}
+#turboOverlay.on{opacity:1}
+#turboOverlay .tbd{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(60,8,0,.30),rgba(0,0,0,.78))}
+#turboFlash{position:absolute;inset:0;background:#ff2d1e;opacity:0;mix-blend-mode:screen}
+#turboLines{position:absolute;top:50%;left:50%;width:160vmax;height:160vmax;transform:translate(-50%,-50%);opacity:0}
+#turboGauge{position:relative;width:min(80vmin,460px);filter:drop-shadow(0 0 34px rgba(244,70,20,.55))}
+#turboBig{position:absolute;top:7%;left:0;right:0;text-align:center;font-family:'Anton','Oswald',sans-serif;font-style:italic;color:#fff;text-shadow:0 0 20px rgba(255,70,20,.85),0 2px 6px #000;font-size:clamp(26px,6vw,62px);letter-spacing:1px;padding:0 18px;line-height:1.05}
+#turboStop{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);pointer-events:auto;background:#121419;color:#F5F4EE;border:2px solid #F47B20;border-radius:8px;padding:12px 24px;font:700 16px/1 'Quicksand',system-ui,sans-serif;cursor:pointer}
+#turboStop:hover{background:#F47B20;color:#121419}
+</style>
+<script>
+(function(){
+  var running=false, raf=0, timers=[], ac=null, nodes=null, app=null, ov=null, reduced=false;
+  try{reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  function T(fn,ms){var id=setTimeout(fn,ms);timers.push(id);return id;}
+
+  function startAudio(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
+      var ctx=new AC(); if(ctx.state==='suspended'){ctx.resume();}
+      var master=ctx.createGain(); master.gain.value=0.0; master.connect(ctx.destination);
+      var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=900; lp.connect(master);
+      var o1=ctx.createOscillator(); o1.type='sawtooth'; o1.frequency.value=55;
+      var o2=ctx.createOscillator(); o2.type='square'; o2.frequency.value=110;
+      var g2=ctx.createGain(); g2.gain.value=0.35; o2.connect(g2); g2.connect(lp); o1.connect(lp);
+      // lumpy idle LFO
+      var lfo=ctx.createOscillator(); lfo.type='sine'; lfo.frequency.value=18;
+      var lg=ctx.createGain(); lg.gain.value=12; lfo.connect(lg); lg.connect(o1.frequency);
+      o1.start(); o2.start(); lfo.start();
+      master.gain.linearRampToValueAtTime(0.16, ctx.currentTime+0.25);
+      return {ctx:ctx,master:master,o1:o1,o2:o2,lp:lp,lfo:lfo};
+    }catch(e){return null;}
+  }
+  function setEngine(v){
+    if(!nodes) return;
+    try{
+      var f=50+v*1.25, t=nodes.ctx.currentTime;
+      nodes.o1.frequency.setTargetAtTime(f,t,0.05);
+      nodes.o2.frequency.setTargetAtTime(f*2,t,0.05);
+      nodes.lp.frequency.setTargetAtTime(700+v*7,t,0.05);
+    }catch(e){}
+  }
+  function stopAudio(){
+    if(!nodes) return; var n=nodes; nodes=null;
+    try{var t=n.ctx.currentTime; n.master.gain.cancelScheduledValues(t); n.master.gain.setTargetAtTime(0,t,0.15);
+      setTimeout(function(){try{n.o1.stop();n.o2.stop();n.lfo.stop();n.ctx.close();}catch(e){}},500);
+    }catch(e){}
+  }
+
+  function gaugeSVG(){
+    var ns='http://www.w3.org/2000/svg';
+    var lines='';
+    for(var i=0;i<28;i++){var a=i*(Math.PI*2/28);var x1=150+Math.cos(a)*300,y1=150+Math.sin(a)*300,x2=150+Math.cos(a)*700,y2=150+Math.sin(a)*700;lines+='<line x1="'+x1.toFixed(0)+'" y1="'+y1.toFixed(0)+'" x2="'+x2.toFixed(0)+'" y2="'+y2.toFixed(0)+'" stroke="#fff" stroke-width="6" stroke-linecap="round"/>';}
+    return {
+      lines:'<svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">'+lines+'</svg>',
+      gauge:'<svg viewBox="0 0 300 300" width="100%" height="100%">'
+        +'<defs><linearGradient id="tgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9B24D"/><stop offset="0.5" stop-color="#F47B20"/><stop offset="1" stop-color="#ff2d1e"/></linearGradient></defs>'
+        +'<circle cx="150" cy="150" r="142" fill="#0b0c10" stroke="#2a2d35" stroke-width="3"/>'
+        +'<circle cx="150" cy="150" r="120" fill="none" stroke="#23262e" stroke-width="16" stroke-linecap="round" transform="rotate(135 150 150)" stroke-dasharray="565.5 999"/>'
+        +'<circle id="turboProg" cx="150" cy="150" r="120" fill="none" stroke="url(#tgrad)" stroke-width="16" stroke-linecap="round" transform="rotate(135 150 150)" stroke-dasharray="0 999"/>'
+        +'<text x="150" y="66" text-anchor="middle" fill="#F47B20" font-family="Anton,Oswald,sans-serif" font-style="italic" font-size="17" letter-spacing="1">AUTO SERVICES 51</text>'
+        +'<text x="150" y="120" text-anchor="middle" fill="#ff5a3c" font-family="Anton,Oswald,sans-serif" font-style="italic" font-size="20">TURBO MODE</text>'
+        +'<text id="turboNum" x="150" y="186" text-anchor="middle" fill="#fff" font-family="Anton,Oswald,sans-serif" font-size="56">0</text>'
+        +'<text x="150" y="212" text-anchor="middle" fill="#9aa" font-family="Quicksand,sans-serif" font-size="16">km/h</text>'
+        +'<text x="150" y="250" text-anchor="middle" fill="#F9B24D" font-family="Anton,Oswald,sans-serif" font-style="italic" font-size="15" letter-spacing="2">MAX POWER</text>'
+        +'<g id="turboNeedle" transform="rotate(-135 150 150)"><line x1="150" y1="158" x2="150" y2="48" stroke="#ff3b1e" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#ff3b1e"/><circle cx="150" cy="150" r="4" fill="#fff"/></g>'
+        +'</svg>'
+    };
+  }
+
+  function finish(){
+    if(!running) return;
+    var big=document.getElementById('turboBig');
+    if(big) big.textContent="280 KM/H ?! Calmez-vous, c'est juste le garage !";
+    if(app){app.style.transform='';app.style.filter='';}
+    stopAudio();
+    T(function(){ teardown(); }, 1600);
+  }
+  function teardown(){
+    running=false;
+    if(raf) cancelAnimationFrame(raf), raf=0;
+    timers.forEach(clearTimeout); timers=[];
+    stopAudio();
+    if(app){app.style.transform='';app.style.filter='';app.style.willChange='';}
+    if(ov){ ov.classList.remove('on'); var o=ov; ov=null; setTimeout(function(){ if(o&&o.parentNode) o.parentNode.removeChild(o); },400); }
+  }
+
+  function launch(){
+    if(running) return; running=true;
+    app=document.querySelector('.app')||document.body;
+    ov=document.createElement('div'); ov.id='turboOverlay';
+    var svg=gaugeSVG();
+    ov.innerHTML='<div class="tbd"></div><div id="turboFlash"></div><div id="turboLines">'+svg.lines+'</div>'
+      +'<div id="turboBig">ATTENTION… TURBO ACTIVÉ !</div>'
+      +'<div id="turboGauge">'+svg.gauge+'</div>'
+      +'<button id="turboStop" type="button">STOP TURBO</button>';
+    document.body.appendChild(ov);
+    requestAnimationFrame(function(){ov.classList.add('on');});
+    document.getElementById('turboStop').addEventListener('click',teardown);
+    nodes=startAudio();
+    if(app) app.style.willChange='transform';
+    var big=document.getElementById('turboBig');
+    T(function(){ if(big&&running) big.textContent='AUTO SERVICES 51 – MODE SPORT'; },2200);
+    T(function(){ if(big&&running) big.textContent=''; },6500);
+    var prog=document.getElementById('turboProg'), needle=document.getElementById('turboNeedle'),
+        num=document.getElementById('turboNum'), flash=document.getElementById('turboFlash'), lines=document.getElementById('turboLines');
+    var DUR=10000, t0=performance.now(), lastFlash=0;
+    function frame(now){
+      if(!running) return;
+      var e=now-t0, p=Math.min(e/DUR,1), v;
+      if(p<0.72){ v=280*Math.pow(p/0.72,0.8); } else { v=280*Math.max(0,1-(p-0.72)/0.28); }
+      if(v<0)v=0; if(v>280)v=280;
+      var frac=v/280;
+      if(prog) prog.setAttribute('stroke-dasharray',(frac*565.5).toFixed(1)+' 999');
+      if(needle) needle.setAttribute('transform','rotate('+(-135+frac*270).toFixed(1)+' 150 150)');
+      if(num) num.textContent=Math.round(v);
+      setEngine(v);
+      if(!reduced){
+        var inten=(p<0.5? p*2 : (1-p)*2); if(inten<0)inten=0;
+        var amp=inten*15;
+        app.style.transform='translate('+((Math.random()-0.5)*amp).toFixed(1)+'px,'+((Math.random()-0.5)*amp).toFixed(1)+'px)';
+        app.style.filter = (p>0.4&&p<0.85)?'blur(1.1px)':'';
+        if(lines) lines.style.opacity=(inten*0.16).toFixed(2);
+        if(flash && p>0.3 && p<0.85 && now-lastFlash>420){ lastFlash=now; flash.style.opacity='0.5'; T(function(){if(flash)flash.style.opacity='0';},90); }
+      }
+      if(e<DUR){ raf=requestAnimationFrame(frame); } else { raf=0; finish(); }
+    }
+    raf=requestAnimationFrame(frame);
+  }
+
+  // --- secret activations ---
+  function initFooterZone(){
+    var f=document.querySelector('footer'); if(!f) return;
+    f.style.position=f.style.position||'relative';
+    var z=document.createElement('span');
+    z.setAttribute('aria-hidden','true');
+    z.style.cssText='position:absolute;right:0;bottom:0;width:46px;height:46px;cursor:default;z-index:5;background:transparent';
+    f.appendChild(z);
+    var n=0,last=0;
+    z.addEventListener('click',function(){
+      var t=Date.now(); if(t-last>700) n=0; last=t; n++;
+      if(n>=5){ n=0; launch(); }
+    });
+  }
+  if(document.readyState!=='loading') initFooterZone(); else document.addEventListener('DOMContentLoaded',initFooterZone);
 })();
 </script>
 </body>
