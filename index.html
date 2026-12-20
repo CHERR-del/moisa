@@ -808,16 +808,16 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     loadEl.classList.add('on');pending=zone;
     if(threeState===0){threeState=1;
       if(!window.WebGLRenderingContext){onFail();return;}
-      seq([B+'build/three.min.js',
-           B+'examples/js/shaders/CopyShader.js',
-           B+'examples/js/shaders/LuminosityHighPassShader.js',
-           B+'examples/js/postprocessing/EffectComposer.js',
-           B+'examples/js/postprocessing/RenderPass.js',
-           B+'examples/js/postprocessing/ShaderPass.js',
-           B+'examples/js/postprocessing/UnrealBloomPass.js',
-           B+'examples/js/loaders/GLTFLoader.js'],
-        function(){ try{buildScene(function(){threeState=2;loadEl.classList.remove('on');S.start();S.intro();selectZone(pending);},onFail);}catch(e){console.error(e);onFail();} },
-        onFail);
+      function go(){ try{buildScene(function(){threeState=2;loadEl.classList.remove('on');S.start();S.intro();selectZone(pending);},onFail);}catch(e){console.error(e);onFail();} }
+      // Essentiel d'abord : three.js + GLTFLoader. Le bloom est optionnel (best-effort).
+      seq([B+'build/three.min.js', B+'examples/js/loaders/GLTFLoader.js'], function(){
+        seq([B+'examples/js/shaders/CopyShader.js',
+             B+'examples/js/shaders/LuminosityHighPassShader.js',
+             B+'examples/js/postprocessing/EffectComposer.js',
+             B+'examples/js/postprocessing/RenderPass.js',
+             B+'examples/js/postprocessing/ShaderPass.js',
+             B+'examples/js/postprocessing/UnrealBloomPass.js'], go, go);
+      }, onFail);
     }
   }
   function onFail(){threeState=3;loadEl.classList.remove('on');fallback();selectZone(pending);}
@@ -855,10 +855,12 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     // bloom composer
     var composer=null;
     try{
+      if(THREE.EffectComposer && THREE.UnrealBloomPass){
       composer=new THREE.EffectComposer(renderer);
       composer.addPass(new THREE.RenderPass(scene,cam));
       var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(1,1),0.42,0.5,0.35);
       composer.addPass(bloom);
+      }
     }catch(e){ composer=null; }
 
     function applyHolo(obj,strong,colorHex){ obj.traverse(function(n){ if(n.isMesh){
@@ -975,7 +977,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       if(ring)ring.rotation.z+=0.01;
       if(scanPlane){var span=(MB.max.y-MB.min.y);scanPlane.position.y=MB.min.y + ((Math.sin(t*0.6)*0.5+0.5))*span; scanPlane.material.opacity=0.05+0.04*Math.abs(Math.sin(t*0.6));}
       // render
-      if(composer)composer.render(); else renderer.render(scene,cam);
+      if(composer){ try{composer.render();}catch(e){ composer=null; renderer.render(scene,cam); } } else renderer.render(scene,cam);
       // mini
       if(miniReady&&miniWrap.classList.contains('on')&&miniObj){miniObj.rotation.y+=0.02;miniR.render(miniScene,miniCam);}
       // hotspots (overview only)
