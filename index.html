@@ -658,10 +658,10 @@ Samedi : sur rendez-vous</span></p>
 #cfg-full{position:absolute;inset:0;z-index:0;color:#F5F4EE}
 #cfg-panel{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 120% at 50% 22%,#0e1118 0%,#07090d 55%,#04050a 100%)}
 #cfg-top,#cfg-nav,#cfg-info,#cfg-hint,#cfg-mini,.cfg-hot{display:none!important}
-[data-page="services"]{position:relative;min-height:90vh}
+[data-page="services"]{position:relative;min-height:100vh}
 [data-page="services"]>*:not(#cfg-full){position:relative;z-index:1}
-[data-page="services"] .card{background:rgba(15,17,23,.46)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(244,123,32,.22)!important;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
-[data-page="services"] .card:hover{background:rgba(22,24,30,.6)!important;border-color:rgba(244,123,32,.5)!important}
+[data-page="services"] .card{background:rgba(14,16,22,.3)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(244,123,32,.22)!important;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+[data-page="services"] .card:hover{background:rgba(18,20,26,.46)!important;border-color:rgba(244,123,32,.5)!important}
 #cfg-canvas{display:block;width:100%;height:100%;touch-action:none}
 #cfg-mini{position:absolute;right:16px;top:64px;width:148px;height:116px;border:1px solid #2a3340;border-radius:12px;background:rgba(8,10,14,.85);z-index:3;display:none;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 #cfg-mini.on{display:block}
@@ -699,7 +699,7 @@ Samedi : sur rendez-vous</span></p>
 @keyframes cfgPulse{0%{box-shadow:0 0 0 0 rgba(244,123,32,.5)}70%{box-shadow:0 0 0 12px rgba(244,123,32,0)}100%{box-shadow:0 0 0 0 rgba(244,123,32,0)}}
 .svc-clk{cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .svc-clk.sel{border-color:#F47B20 !important;box-shadow:0 0 0 1px #F47B20,0 0 24px rgba(244,123,32,.45) !important;background:rgba(30,21,10,.62)!important}
-@media(max-width:620px){[data-page="services"]{min-height:72vh}}
+@media(max-width:620px){[data-page="services"]{min-height:86vh}}
 </style>
 <script>
 window.CAR_ASSETS_BASE = window.CAR_ASSETS_BASE || "";
@@ -739,7 +739,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     ac:{f:'part-ac.glb', s:0.07, p:[-0.34,0.3,0.58]},
     brakes:{f:'part-brake.glb', s:0.085, list:[[0.74,0.16,0.58],[-0.74,0.16,0.58],[0.74,0.16,-0.60],[-0.74,0.16,-0.60]], r:[0,1.57,0]},
     wheel:{f:'part-wheel.glb', s:0.13, wheels:true},
-    suspension:{f:'part-suspension.glb', s:0.085, list:[[0.8,0.27,0.58],[-0.8,0.27,0.58],[0.8,0.27,-0.6],[-0.8,0.27,-0.6]]},
+    suspension:{f:'part-suspension.glb', s:0.09, list:[[0.73,0.32,0.575],[-0.73,0.32,0.575],[0.73,0.32,-0.62],[-0.73,0.32,-0.62]]},
     steeringrack:{f:'part-steeringrack.glb', s:0.22, p:[0,0.26,0.64]},
     gearbox:{f:'part-gearbox.glb', s:0.08, p:[0,0.26,0.26]},
     clutch:{f:'part-clutch.glb', s:0.05, p:[0,0.3,0.4]},
@@ -756,12 +756,12 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     starter:{f:'part-starter.glb', s:0.1, p:[0.16,0.3,0.46]},
     expansiontank:{f:'part-expansiontank.glb', s:0.09, p:[-0.32,0.44,0.74]}
   };
-  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator','starter'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel','axle','axlef','steeringcolumn'],brakes:['brakes','mastercyl'],ac:['ac','radiator','coolingfan','expansiontank'],belt:['belt','gearbox','clutch','driveshaft','cvaxle'],full:[]};
+  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator','starter'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel','axle','axlef','ctrlarm','steeringcolumn'],brakes:['brakes','mastercyl'],ac:['ac','radiator','coolingfan','expansiontank'],belt:['belt','gearbox','clutch','driveshaft','cvaxle'],full:[]};
   var MINIKEY={engine:'engine',battery:'battery',belt:'gearbox',brakes:'brakes',wheels:'wheel',geometry:'suspension',ac:'ac'};
-  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry',axlef:'geometry',cvaxle:'belt',coolingfan:'ac',mastercyl:'brakes',starter:'battery',expansiontank:'ac',steeringcolumn:'geometry'};
+  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry',axlef:'geometry',ctrlarm:'geometry',cvaxle:'belt',coolingfan:'ac',mastercyl:'brakes',starter:'battery',expansiontank:'ac',steeringcolumn:'geometry'};
   var FOCUS={engine:[0.6,1.02,1.0,[0,0.5,0.5]],battery:[0.95,1.02,0.95,[0.4,0.55,0.45]],belt:[0.5,1.05,0.85,[0,0.5,0.7]],
              brakes:[1.15,1.2,1.0,[0,0.22,0.3]],wheels:[1.2,1.2,1.2,[0,0.3,0]],geometry:[1.25,1.25,1.3,[0.3,0.32,0.4]],
-             ac:[-0.5,1.02,0.95,[-0.35,0.45,0.45]],cabin:[-0.55,1.0,1.0,[0,0.5,0.1]],full:[0.7,1.1,1.35,[0,0.5,0]]};
+             ac:[-0.5,1.02,0.95,[-0.35,0.45,0.45]],cabin:[-0.55,1.0,1.0,[0,0.5,0.1]],full:[0.7,1.05,0.9,[0,0.5,0]]};
   var HOTSPOTS=['engine','battery','belt','brakes','wheels','ac'];
 
   function zoneFor(t){t=(t||'').toLowerCase();for(var i=0;i<ZMAP.length;i++)if(t.indexOf(ZMAP[i][0])>=0)return ZMAP[i][1];return null;}
@@ -1044,7 +1044,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
         var cc=new THREE.Box3().setFromObject(wn).getCenter(new THREE.Vector3()); wn.userData.dir=new THREE.Vector3(cc.x,0,cc.z).normalize();
         loaded['wheel'].push(wn);});
       MB=new THREE.Box3().setFromObject(m);
-      baseDist=Math.max(MB.max.x-MB.min.x,MB.max.z-MB.min.z)*1.1; distT=baseDist*1.35; dist=baseDist*1.8;
+      baseDist=Math.max(MB.max.x-MB.min.x,MB.max.z-MB.min.z)*1.1; distT=baseDist*0.9; dist=baseDist*1.25;
       target.set(0,(MB.min.y+(MB.max.y-MB.min.y)*0.5),0); tgtT.copy(target);
       // essieu arrière reliant les deux roues arrière (pas de direction à l'arrière)
       var rl=m.getObjectByName('WHEEL_RL'),rr=m.getObjectByName('WHEEL_RR');
@@ -1062,7 +1062,20 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
         axf.userData.hmats=[axf.material];axf.userData.lmats=[];axf.position.copy(a2).lerp(b2,0.5);axf.position.y+=0.06*(MB.max.y-MB.min.y);axf.rotation.z=Math.PI/2;
         axf.userData.partKey='axlef';axf.userData.base=axf.position.clone();axf.userData.dir=new THREE.Vector3(0,0,1);
         CAR.add(axf);loaded['axlef']=[axf];}
-      buildStudio(); loadAll(); buildExtra(); recolorKey('wheel'); if(loaded['axle'])recolorKey('axle'); if(loaded['axlef'])recolorKey('axlef');
+      // bras de suspension (control arms) : relient chaque moyeu au châssis
+      var _arms=[];
+      ['WHEEL_FL','WHEEL_FR','WHEEL_RL','WHEEL_RR'].forEach(function(nmw){var wn=m.getObjectByName(nmw);if(!wn)return;
+        var wc=new THREE.Box3().setFromObject(wn).getCenter(new THREE.Vector3());CAR.worldToLocal(wc);var hh=(MB.max.y-MB.min.y);
+        var hub=new THREE.Vector3(wc.x*0.95, MB.min.y+0.17*hh, wc.z);
+        var chas=new THREE.Vector3(wc.x*0.26, MB.min.y+0.14*hh, wc.z);
+        var len=hub.distanceTo(chas);
+        var arm=new THREE.Mesh(new THREE.CylinderGeometry(len*0.03,len*0.03,len,10),holoMat(THREE,false,0x5fd3d0));
+        arm.userData.hmats=[arm.material];arm.userData.lmats=[];arm.position.copy(hub).lerp(chas,0.5);
+        var dir=chas.clone().sub(hub).normalize();arm.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
+        arm.userData.partKey='ctrlarm';arm.userData.base=arm.position.clone();arm.userData.dir=new THREE.Vector3(wc.x,0,0).normalize();
+        CAR.add(arm);_arms.push(arm);});
+      if(_arms.length)loaded['ctrlarm']=_arms;
+      buildStudio(); loadAll(); buildExtra(); recolorKey('wheel'); if(loaded['axle'])recolorKey('axle'); if(loaded['axlef'])recolorKey('axlef'); if(loaded['ctrlarm'])recolorKey('ctrlarm');
       onReady&&onReady();
     }, undefined, function(e){console.error('body load',e);onErr&&onErr();});
   }
