@@ -2,20 +2,6 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
-try { if (localStorage.getItem('as51-consent') === 'granted') gtag('consent', 'update', {analytics_storage: 'granted'}); } catch (e) {}
-</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-58F8GPSZ');</script>
-<!-- End Google Tag Manager -->
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auto Services 51 – Garage automobile à Cormontreuil</title>
 <meta name="description" content="Auto Services 51 – garage automobile toutes marques à Cormontreuil (51) : entretien, réparation, diagnostic, pneus, freinage, climatisation, géométrie, achat et vente de véhicules.">
@@ -51,11 +37,6 @@ a{color:#F47B20;text-decoration:none}a:hover{color:#FF9A4D}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-58F8GPSZ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
 <div class="app" style="background: #121419; color: #F5F4EE; font-family: 'Quicksand', 'Comfortaa', system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden">
 <header style="flex: none; position: relative; z-index: 10; background: rgba(18,20,25,0.96); border-bottom: 1px solid #2A2D35; font-family: 'Quicksand', 'Comfortaa', system-ui, sans-serif; color: #F5F4EE">
 <div style="max-width: 1600px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
@@ -274,6 +255,9 @@ Samedi : sur rendez-vous</span></p>
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fNeed">Votre besoin</span><textarea name="Message" rows="3" required="" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
 <button type="submit" class="btn" style="background: #F47B20; color: #121419; border: 0; border-radius: 6px; padding: 13px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer"><span data-i18n="fSend">Envoyer la demande</span></button>
 </form>
+<div style="flex: 1 1 100%; margin-top: 4px">
+<iframe title="Localisation Auto Services 51" src="https://www.google.com/maps?q=7%20rue%20de%20l%27Industrie%2051350%20Cormontreuil&output=embed" width="100%" height="300" style="border: 0; border-radius: 12px; display: block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+
 </div>
 </section>
 </div>
@@ -332,43 +316,7 @@ Samedi : sur rendez-vous</span></p>
   go(location.hash.slice(1), false);
 })();
 </script>
-<div id="cookie-banner" hidden style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 560px; margin: 0 auto; background: #181B21; border: 1px solid #3A3E48; border-radius: 12px; padding: 16px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.5); font-family: 'Quicksand', 'Comfortaa', system-ui, sans-serif; color: #F5F4EE; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
-<p id="cookie-text" style="margin: 0; flex: 1 1 260px; font-size: 14px; line-height: 1.5"></p>
-<div style="display: flex; gap: 10px">
-<button type="button" id="cookie-no" style="background: none; border: 1px solid #5A5E68; color: #F5F4EE; border-radius: 6px; padding: 10px 16px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer"></button>
-<button type="button" id="cookie-yes" style="background: #F47B20; border: 0; color: #121419; border-radius: 6px; padding: 10px 16px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer"></button>
-</div>
-</div>
-<script>
-(function () {
-  var T = {
-    fr: ["Ce site utilise des cookies pour améliorer votre expérience de navigation.", "Refuser", "Accepter"],
-    en: ["This site uses cookies to improve your browsing experience.", "Decline", "Accept"],
-    ru: ["Этот сайт использует файлы cookie, чтобы сделать его удобнее для вас.", "Отказаться", "Принять"],
-    uk: ["Цей сайт використовує файли cookie, щоб зробити його зручнішим для вас.", "Відмовитися", "Прийняти"]
-  };
-  var box = document.getElementById('cookie-banner');
-  function paint() {
-    var t = T[document.documentElement.lang] || T.fr;
-    document.getElementById('cookie-text').textContent = t[0];
-    document.getElementById('cookie-no').textContent = t[1];
-    document.getElementById('cookie-yes').textContent = t[2];
-  }
-  var choice = null;
-  try { choice = localStorage.getItem('as51-consent'); } catch (e) {}
-  if (!choice) { paint(); box.hidden = false; }
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-lang]')) setTimeout(paint, 0);
-  });
-  function decide(v) {
-    try { localStorage.setItem('as51-consent', v); } catch (e) {}
-    if (v === 'granted') gtag('consent', 'update', {analytics_storage: 'granted'});
-    box.hidden = true;
-  }
-  document.getElementById('cookie-yes').onclick = function () { decide('granted'); };
-  document.getElementById('cookie-no').onclick = function () { decide('denied'); };
-})();
-</script>
-<style>#cookie-banner[hidden]{display:none !important}</style>
+<a href="https://wa.me/33759710476" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp" style="position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 60px; height: 60px; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.45); display: block">
+<img src="whatsapp.png" alt="WhatsApp" style="width: 100%; height: 100%; display: block"></a>
 </body>
 </html>
