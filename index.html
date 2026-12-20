@@ -728,17 +728,18 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     battery:{f:'part-battery.glb', s:0.13, p:[0.42,0.6,0.4]},
     alternator:{f:'part-alternator.glb', s:0.12, p:[-0.34,0.5,0.5]},
     brakes:{f:'part-brake.glb',   s:0.17, p:[0.74,0.3,0.5]},
-    wheel:{f:'part-wheel.glb',    s:0.22, wheels:true},
+    wheel:{f:'part-wheel.glb',    s:0.2, wheels:true},
     suspension:{f:'part-suspension.glb', s:0.2, p:[0.7,0.42,0.5]},
     ac:{f:'part-ac.glb',          s:0.14, p:[-0.4,0.42,0.42]},
     radiator:{f:'part-radiator.glb', s:0.2, p:[0,0.46,0.72]},
     dashboard:{f:'part-dashboard.glb', s:0.34, p:[0,0.56,0.1], r:[0,3.14,0]},
-    seat:{f:'part-seat.glb',      s:0.2, p:[0.18,0.42,-0.02]},
+    seat:{f:'part-seat.glb',      s:0.2, list:[[-0.2,0.42,0.08],[0.2,0.42,0.08],[-0.2,0.42,-0.34],[0.2,0.42,-0.34]]},
     console:{f:'part-console.glb', s:0.14, p:[0,0.42,0.06], r:[0,3.14,0]},
     steering:{f:'part-steering.glb', s:0.12, p:[-0.3,0.52,0.24], r:[1.1,0,0]}
   };
-  var SVC={engine:['engine','airfilter'],battery:['battery','alternator'],belt:['belt'],brakes:['brakes'],
-           wheels:['wheel'],geometry:['wheel','suspension'],ac:['ac','radiator'],cabin:['dashboard','seat','console','steering'],full:[]};
+  var SVC={engine:['engine','airfilter','exhaust'],battery:['battery','alternator'],belt:['belt','trans'],brakes:['brakes'],
+           wheels:['wheelrings'],geometry:['wheelrings','suspension'],ac:['ac','radiator'],cabin:['dashboard','seat','console','steering'],full:[]};
+  var MINIKEY={engine:'engine',battery:'battery',belt:'belt',brakes:'brakes',wheels:'wheel',geometry:'wheel',ac:'ac'};
   var FOCUS={engine:[0.6,1.02,1.0,[0,0.5,0.5]],battery:[0.95,1.02,0.95,[0.4,0.55,0.45]],belt:[0.5,1.05,0.85,[0,0.5,0.7]],
              brakes:[1.15,1.2,0.85,[0.72,0.3,0.5]],wheels:[1.2,1.2,1.2,[0,0.3,0]],geometry:[1.25,1.25,1.3,[0.3,0.32,0.4]],
              ac:[-0.5,1.02,0.95,[-0.35,0.45,0.45]],cabin:[-0.55,1.0,1.0,[0,0.5,0.1]],full:[0.7,1.1,1.35,[0,0.5,0]]};
@@ -780,7 +781,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     applyLang();
   }
   function buildNav(){
-    var t=tr(); var zones=[]; SERVICES.forEach(function(s){if(zones.indexOf(s.zone)<0)zones.push(s.zone);});
+    var t=tr(); var zones=[]; SERVICES.forEach(function(s){if(zones.indexOf(s.zone)<0)zones.push(s.zone);}); zones=zones.filter(function(z){return z!=='full';});
     navBox.innerHTML=zones.map(function(z){return '<button class="cfg-nav-b" data-z="'+z+'">'+(t.L[z]||z)+'</button>';}).join('');
     navBox.querySelectorAll('.cfg-nav-b').forEach(function(b){b.addEventListener('click',function(){selectZone(b.getAttribute('data-z'));});});
   }
@@ -867,7 +868,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       var mm=holoMat(THREE,strong,colorHex); n.material=mm; holos.push(mm); obj.userData.hmats.push(mm);
       try{var wf=new THREE.LineSegments(new THREE.WireframeGeometry(n.geometry),new THREE.LineBasicMaterial({color:colorHex,transparent:true,opacity:(strong?0.5:0.28),blending:THREE.AdditiveBlending,depthWrite:false}));wf.userData.holoLine=true;lineMats.push(wf.material);obj.userData.lmats.push(wf.material);n.add(wf);}catch(e){}
     }}); }
-    function colorPart(o,hex,strong){ (o.userData.hmats||[]).forEach(function(m){m.uniforms.uColor.value.setHex(hex);m.uniforms.uBase.value=strong?0.12:0.035;m.uniforms.uRim.value=strong?0.6:0.28;m.uniforms.uAlpha.value=strong?0.16:0.045;m.uniforms.uHi.value=strong?1:0;}); (o.userData.lmats||[]).forEach(function(m){m.color.setHex(hex);m.opacity=strong?0.5:0.22;}); }
+    function colorPart(o,hex,strong){ (o.userData.hmats||[]).forEach(function(m){m.uniforms.uColor.value.setHex(hex);m.uniforms.uBase.value=strong?0.5:0.03;m.uniforms.uRim.value=strong?0.35:0.26;m.uniforms.uAlpha.value=strong?0.62:0.04;m.uniforms.uHi.value=strong?1:0;m.blending=strong?THREE.NormalBlending:THREE.AdditiveBlending;m.needsUpdate=true;}); (o.userData.lmats||[]).forEach(function(m){m.color.setHex(strong?0xFF8A2A:hex);m.opacity=strong?0.95:0.2;m.blending=strong?THREE.NormalBlending:THREE.AdditiveBlending;m.needsUpdate=true;}); }
     function recolorKey(key){ var strong=!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0); var hex=strong?0xF47B20:0x5fd3d0; (loaded[key]||[]).forEach(function(o){colorPart(o,hex,strong);}); }
     function placeWorld(fx,fy,fz){ return new THREE.Vector3(fx*MB.max.x, MB.min.y+fy*(MB.max.y-MB.min.y), fz*MB.max.z); }
     function fit(obj,targetLen){ var bb=new THREE.Box3().setFromObject(obj); var sz=bb.getSize(new THREE.Vector3()); var s=targetLen/Math.max(sz.x,sz.y,sz.z); obj.scale.setScalar(s); }
@@ -876,9 +877,9 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       var cfg=P[key]; if(!cfg||loaded[key])return; loaded[key]=[];
       loader.load((window.CAR_ASSETS_BASE||'')+cfg.f, function(g){
         var L=(MB.max.z-MB.min.z);
-        if(cfg.wheels){
-          var pos=[[0.9,0.2,0.62],[-0.9,0.2,0.62],[0.92,0.2,-0.6],[-0.92,0.2,-0.6]];
-          pos.forEach(function(pp){var o=g.scene.clone(true);fit(o,L*cfg.s);applyHolo(o,false,0x5fd3d0);var w=placeWorld(pp[0],pp[1],pp[2]);o.position.copy(w);o.rotation.y=Math.PI/2;o.userData.base=w.clone();o.userData.dir=new THREE.Vector3(w.x,0,w.z).normalize();CAR.add(o);loaded[key].push(o);});
+        if(cfg.wheels||cfg.list){
+          var pos=cfg.wheels?[[0.82,0.3,0.62],[-0.82,0.3,0.62],[0.84,0.3,-0.62],[-0.84,0.3,-0.62]]:cfg.list;
+          pos.forEach(function(pp){var o=g.scene.clone(true);fit(o,L*cfg.s);applyHolo(o,false,0x5fd3d0);var w=placeWorld(pp[0],pp[1],pp[2]);o.position.copy(w);if(cfg.wheels)o.rotation.y=Math.PI/2;else if(cfg.r)o.rotation.set(cfg.r[0],cfg.r[1],cfg.r[2]);o.userData.base=w.clone();o.userData.dir=new THREE.Vector3(w.x,0,w.z).normalize();CAR.add(o);loaded[key].push(o);});
         } else {
           var o=g.scene; fit(o,L*cfg.s); applyHolo(o,false,0x5fd3d0);
           var w=placeWorld(cfg.p[0],cfg.p[1],cfg.p[2]); o.position.copy(w);
@@ -891,7 +892,35 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
         if(miniReady && key===miniWantKey){ buildMini(g, cfg); }
       }, undefined, function(e){console.warn('part',key,e);});
     }
-    function loadAll(){ Object.keys(P).forEach(loadPart); }
+    function loadAll(){ Object.keys(P).forEach(function(k){ if(k!=='wheel') loadPart(k); }); }
+    function buildExtra(){ var L=(MB.max.z-MB.min.z);
+      function reg(key,group,baseW){ applyHolo(group,false,0x5fd3d0); group.userData.base=baseW.clone(); group.userData.dir=new THREE.Vector3(baseW.x,-0.3,baseW.z).normalize(); CAR.add(group); loaded[key]=[group]; recolorKey(key); }
+      // Pot d'echappement
+      var g1=new THREE.Group();
+      var path=new THREE.CatmullRomCurve3([placeWorld(0.2,0.12,0.4),placeWorld(0.32,0.1,0.0),placeWorld(0.38,0.12,-0.55),placeWorld(0.44,0.18,-0.98)]);
+      g1.add(new THREE.Mesh(new THREE.TubeGeometry(path,48,L*0.012,8,false)));
+      var muf=new THREE.Mesh(new THREE.CylinderGeometry(L*0.03,L*0.03,L*0.1,16)); muf.rotation.z=Math.PI/2; muf.position.copy(placeWorld(0.38,0.12,-0.66)); g1.add(muf);
+      reg('exhaust',g1,placeWorld(0.38,0.12,-0.3));
+      // Transmission / roulement
+      var g2=new THREE.Group();
+      var bx=new THREE.Mesh(new THREE.BoxGeometry(L*0.1,L*0.09,L*0.15)); bx.position.copy(placeWorld(0,0.3,0.22)); g2.add(bx);
+      var sh=new THREE.Mesh(new THREE.CylinderGeometry(L*0.014,L*0.014,L*0.62,12)); sh.rotation.x=Math.PI/2; sh.position.copy(placeWorld(0,0.28,-0.18)); g2.add(sh);
+      var be=new THREE.Mesh(new THREE.TorusGeometry(L*0.03,L*0.009,8,20)); be.rotation.y=Math.PI/2; be.position.copy(placeWorld(0,0.28,-0.5)); g2.add(be);
+      var be2=new THREE.Mesh(new THREE.TorusGeometry(L*0.03,L*0.009,8,20)); be2.rotation.y=Math.PI/2; be2.position.copy(placeWorld(0,0.28,0.12)); g2.add(be2);
+      reg('trans',g2,placeWorld(0,0.3,0.0));
+      // Anneaux de mise en evidence des 4 roues (pas de duplication de roue)
+      var rg=new THREE.Group();
+      [[0.92,0.3,0.62],[-0.92,0.3,0.62],[0.94,0.3,-0.62],[-0.94,0.3,-0.62]].forEach(function(pp){ var r=new THREE.Mesh(new THREE.TorusGeometry(L*0.12,L*0.013,10,40)); r.position.copy(placeWorld(pp[0],pp[1],pp[2])); r.rotation.y=Math.PI/2; rg.add(r); });
+      reg('wheelrings',rg,placeWorld(0,0.3,0)); rg.visible=false;
+      // Portes (contours)
+      function door(sign,z0,z1){ var x=sign*MB.max.x*0.99; var y0=MB.min.y+0.33*(MB.max.y-MB.min.y),y1=MB.min.y+0.66*(MB.max.y-MB.min.y);
+        var zz0=z0*MB.max.z,zz1=z1*MB.max.z; var pts=[[x,y0,zz0],[x,y1,zz0],[x,y1,zz1],[x,y0,zz1]]; var arr=[];
+        for(var i=0;i<4;i++){var a=pts[i],b=pts[(i+1)%4];arr.push(a[0],a[1],a[2],b[0],b[1],b[2]);}
+        var gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
+        var ln=new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x8fe6ee,transparent:true,opacity:0.45,blending:THREE.AdditiveBlending,depthWrite:false})); CAR.add(ln);
+      }
+      [1,-1].forEach(function(s){ door(s,0.04,0.36); door(s,-0.42,0.0); });
+    }
 
     // ---- MINI textured preview renderer ----
     var miniR=null, miniScene=null, miniCam=null, miniObj=null, miniReady=false, miniWantKey=null;
@@ -907,11 +936,10 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       var s=1.6/Math.max(sz.x,sz.y,sz.z); miniObj.scale.setScalar(s); miniObj.position.set(-ctr.x*s,-ctr.y*s,-ctr.z*s);
       miniScene.add(miniObj); miniCam.position.set(1.6,1.1,1.8); miniCam.lookAt(0,0,0);
     }
-    function setMini(zone){ var keys=SVC[zone]||[]; if(!keys.length||zone==='full'){miniWrap.classList.remove('on');miniWantKey=null;return;}
-      miniWantKey=keys[0]; miniWrap.classList.add('on'); miniWrap.querySelector('.cap').textContent=tr().real;
+    function setMini(zone){ var key=MINIKEY[zone]; if(!key||zone==='full'||!P[key]){miniWrap.classList.remove('on');miniWantKey=null;return;}
+      miniWantKey=key; miniWrap.classList.add('on'); miniWrap.querySelector('.cap').textContent='';
       if(miniObj){miniScene.remove(miniObj);miniObj=null;}
-      // if already loaded, rebuild mini from a fresh load (cheap) — else it builds on part load
-      loader.load((window.CAR_ASSETS_BASE||'')+ (P[miniWantKey]?P[miniWantKey].f:''), function(g){ buildMini(g,P[miniWantKey]); }, undefined, function(){});
+      loader.load((window.CAR_ASSETS_BASE||'')+P[key].f, function(g){ buildMini(g,P[key]); }, undefined, function(){});
     }
 
     // ---- studio floor: radar grid + ring + scan ----
@@ -945,7 +973,8 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       azT=f[0];polT=f[1];distT=baseDist*f[2];var tc2=f[3];
       tgtT.set(tc2[0]*MB.max.x, MB.min.y+tc2[1]*(MB.max.y-MB.min.y), tc2[2]*MB.max.z);
       focusReached=false;manualUntil=0;
-      Object.keys(P).forEach(recolorKey);
+      Object.keys(loaded).forEach(recolorKey);
+      if(loaded['wheelrings'])loaded['wheelrings'][0].visible=(zone==='wheels'||zone==='geometry');
       markerLoc.copy(tgtT); markerOn=(zone!=='full');
       setMini(zone);
     }
@@ -1000,7 +1029,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       MB=new THREE.Box3().setFromObject(m);
       baseDist=Math.max(MB.max.x-MB.min.x,MB.max.z-MB.min.z)*1.1; distT=baseDist*1.35; dist=baseDist*1.8;
       target.set(0,(MB.min.y+(MB.max.y-MB.min.y)*0.5),0); tgtT.copy(target);
-      buildStudio(); loadAll();
+      buildStudio(); loadAll(); buildExtra();
       onReady&&onReady();
     }, undefined, function(e){console.error('body load',e);onErr&&onErr();});
   }
