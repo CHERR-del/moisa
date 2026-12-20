@@ -658,7 +658,14 @@ Samedi : sur rendez-vous</span></p>
 #cfg-full{position:absolute;inset:0;z-index:0;color:#F5F4EE}
 #cfg-panel{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 120% at 50% 22%,#0e1118 0%,#07090d 55%,#04050a 100%)}
 #cfg-top,#cfg-nav,#cfg-info,#cfg-hint,#cfg-mini,.cfg-hot{display:none!important}
-[data-page="services"]{position:relative;min-height:100vh}
+[data-page="services"]{position:relative;height:100vh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+[data-page="services"]>section{padding-top:60px!important;padding-bottom:16px!important;width:100%;box-sizing:border-box}
+[data-page="services"] .svc-grid{gap:12px!important}
+[data-page="services"] .card{padding:12px 15px!important}
+[data-page="services"] .card h3{font-size:15.5px!important;margin:0 0 3px!important}
+[data-page="services"] .card p{font-size:12px!important;line-height:1.32!important;margin:0!important}
+[data-page="services"] .card svg{width:26px!important;height:26px!important}
+[data-page="services"] h2{font-size:clamp(26px,4.4vw,42px)!important;margin:2px 0!important}
 [data-page="services"]>*:not(#cfg-full){position:relative;z-index:1}
 [data-page="services"] .card{background:rgba(14,16,22,.3)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(244,123,32,.22)!important;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
 [data-page="services"] .card:hover{background:rgba(18,20,26,.46)!important;border-color:rgba(244,123,32,.5)!important}
@@ -699,7 +706,7 @@ Samedi : sur rendez-vous</span></p>
 @keyframes cfgPulse{0%{box-shadow:0 0 0 0 rgba(244,123,32,.5)}70%{box-shadow:0 0 0 12px rgba(244,123,32,0)}100%{box-shadow:0 0 0 0 rgba(244,123,32,0)}}
 .svc-clk{cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .svc-clk.sel{border-color:#F47B20 !important;box-shadow:0 0 0 1px #F47B20,0 0 24px rgba(244,123,32,.45) !important;background:rgba(30,21,10,.62)!important}
-@media(max-width:620px){[data-page="services"]{min-height:86vh}}
+@media(max-width:620px){[data-page="services"]{height:auto;min-height:86vh;display:block;overflow:visible}}
 </style>
 <script>
 window.CAR_ASSETS_BASE = window.CAR_ASSETS_BASE || "";
@@ -710,19 +717,19 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
   var B="https://cdn.jsdelivr.net/npm/three@0.128.0/";
   // mode mobile allégé (banalisé) : pas de surcouche fil de fer, pas de bloom, résolution réduite
   var IS_MOBILE = (window.matchMedia && window.matchMedia('(max-width:620px)').matches) || (('ontouchstart' in window) && Math.min(window.innerWidth||999,window.innerHeight||999)<=820);
-  var ZMAP=[['entretien et répar','engine'],['entretien et repar','engine'],['vidange','engine'],['diagnostic','battery'],
+  var ZMAP=[['entretien et répar','engine'],['entretien et repar','engine'],['vidange','vidange'],['diagnostic','battery'],
     ['pneumatique','wheels'],['géométrie','geometry'],['geometrie','geometry'],['freinage','brakes'],
-    ['climatisation','ac'],['distribution','belt'],['embrayage','belt'],['achat','full'],['vente','full']];
+    ['climatisation','ac'],['distribution','belt'],['embrayage','belt'],['achat','achat'],['vente','achat']];
   // i18n static strings
   var I18N={
     fr:{close:'Fermer',sel:'Service sélectionné',devis:'Demander un devis',disc:'Découvrir le service',exp:'Vue éclatée',hint:'Glissez pour tourner · molette/pincer pour zoomer · Échap pour fermer',load:'Initialisation de l\u2019hologramme\u2026',cabin:'Habitacle',real:'Pièce réelle',
-      L:{engine:'Moteur, filtres & huile',battery:'Batterie & alternateur',wheels:'Roues & pneumatiques',geometry:'Géométrie / suspension',brakes:'Freinage — disque & étrier',ac:'Climatisation & refroidissement',belt:'Courroie de distribution',cabin:'Habitacle & équipements',full:'Véhicule complet'}},
+      L:{engine:'Moteur, filtres & huile',battery:'Batterie & alternateur',wheels:'Roues & pneumatiques',geometry:'Géométrie / suspension',brakes:'Freinage — disque & étrier',ac:'Climatisation & refroidissement',belt:'Courroie de distribution',cabin:'Habitacle & équipements',vidange:'Vidange & échappement',full:'Véhicule complet'}},
     en:{close:'Close',sel:'Selected service',devis:'Request a quote',disc:'Discover the service',exp:'Exploded view',hint:'Drag to rotate · scroll/pinch to zoom · Esc to close',load:'Initializing hologram\u2026',cabin:'Interior',real:'Real part',
-      L:{engine:'Engine, filters & oil',battery:'Battery & alternator',wheels:'Wheels & tyres',geometry:'Geometry / suspension',brakes:'Braking — disc & caliper',ac:'A/C & cooling',belt:'Timing belt',cabin:'Interior & equipment',full:'Complete vehicle'}},
+      L:{engine:'Engine, filters & oil',battery:'Battery & alternator',wheels:'Wheels & tyres',geometry:'Geometry / suspension',brakes:'Braking — disc & caliper',ac:'A/C & cooling',belt:'Timing belt',cabin:'Interior & equipment',vidange:'Oil service & exhaust',full:'Complete vehicle'}},
     ru:{close:'Закрыть',sel:'Выбранная услуга',devis:'Запросить смету',disc:'Подробнее об услуге',exp:'Разнесённый вид',hint:'Перетаскивайте · колесо/щипок для зума · Esc — закрыть',load:'Инициализация голограммы\u2026',cabin:'Салон',real:'Реальная деталь',
-      L:{engine:'Двигатель, фильтры и масло',battery:'Аккумулятор и генератор',wheels:'Колёса и шины',geometry:'Геометрия / подвеска',brakes:'Тормоза — диск и суппорт',ac:'Кондиционер и охлаждение',belt:'Ремень ГРМ',cabin:'Салон и оснащение',full:'Автомобиль целиком'}},
+      L:{engine:'Двигатель, фильтры и масло',battery:'Аккумулятор и генератор',wheels:'Колёса и шины',geometry:'Геометрия / подвеска',brakes:'Тормоза — диск и суппорт',ac:'Кондиционер и охлаждение',belt:'Ремень ГРМ',cabin:'Салон и оснащение',vidange:'Замена масла и выхлоп',full:'Автомобиль целиком'}},
     uk:{close:'Закрити',sel:'Обрана послуга',devis:'Запросити кошторис',disc:'Детальніше про послугу',exp:'Рознесений вигляд',hint:'Перетягуйте · колесо/щипок для зуму · Esc — закрити',load:'Ініціалізація голограми\u2026',cabin:'Салон',real:'Реальна деталь',
-      L:{engine:'Двигун, фільтри та олива',battery:'Акумулятор і генератор',wheels:'Колеса та шини',geometry:'Геометрія / підвіска',brakes:'Гальма — диск і супорт',ac:'Кондиціонер і охолодження',belt:'Ремінь ГРМ',cabin:'Салон та обладнання',full:'Автомобіль повністю'}}
+      L:{engine:'Двигун, фільтри та олива',battery:'Акумулятор і генератор',wheels:'Колеса та шини',geometry:'Геометрія / підвіска',brakes:'Гальма — диск і супорт',ac:'Кондиціонер і охолодження',belt:'Ремінь ГРМ',cabin:'Салон та обладнання',vidange:'Заміна оливи та вихлоп',full:'Автомобіль повністю'}}
   };
   var lang='fr';
   function tr(){ return I18N[lang]||I18N.fr; }
@@ -756,12 +763,12 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     starter:{f:'part-starter.glb', s:0.1, p:[0.16,0.3,0.46]},
     expansiontank:{f:'part-expansiontank.glb', s:0.09, p:[-0.32,0.44,0.74]}
   };
-  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator','starter'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel','axle','axlef','ctrlarm','steeringcolumn'],brakes:['brakes','mastercyl'],ac:['ac','radiator','coolingfan','expansiontank'],belt:['belt','gearbox','clutch','driveshaft','cvaxle'],full:[]};
-  var MINIKEY={engine:'engine',battery:'battery',belt:'gearbox',brakes:'brakes',wheels:'wheel',geometry:'suspension',ac:'ac'};
-  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry',axlef:'geometry',ctrlarm:'geometry',cvaxle:'belt',coolingfan:'ac',mastercyl:'brakes',starter:'battery',expansiontank:'ac',steeringcolumn:'geometry'};
+  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs'],vidange:['exhaust'],battery:['battery','alternator','starter'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel','axle','axlef','ctrlarm','steeringcolumn'],brakes:['brakes','mastercyl'],ac:['ac','radiator','coolingfan','expansiontank'],belt:['belt','gearbox','clutch','driveshaft','cvaxle'],full:[]};
+  var MINIKEY={engine:'engine',vidange:'exhaust',battery:'battery',belt:'gearbox',brakes:'brakes',wheels:'wheel',geometry:'suspension',ac:'ac'};
+  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'vidange',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry',axlef:'geometry',ctrlarm:'geometry',cvaxle:'belt',coolingfan:'ac',mastercyl:'brakes',starter:'battery',expansiontank:'ac',steeringcolumn:'geometry'};
   var FOCUS={engine:[0.6,1.02,1.0,[0,0.5,0.5]],battery:[0.95,1.02,0.95,[0.4,0.55,0.45]],belt:[0.5,1.05,0.85,[0,0.5,0.7]],
              brakes:[1.15,1.2,1.0,[0,0.22,0.3]],wheels:[1.2,1.2,1.2,[0,0.3,0]],geometry:[1.25,1.25,1.3,[0.3,0.32,0.4]],
-             ac:[-0.5,1.02,0.95,[-0.35,0.45,0.45]],cabin:[-0.55,1.0,1.0,[0,0.5,0.1]],full:[0.7,1.05,0.9,[0,0.5,0]]};
+             ac:[-0.5,1.02,0.95,[-0.35,0.45,0.45]],cabin:[-0.55,1.0,1.0,[0,0.5,0.1]],vidange:[0.45,1.12,0.95,[0.1,0.2,-0.3]],achat:[0.7,1.05,0.9,[0,0.5,0]],full:[0.7,1.05,0.9,[0,0.5,0]]};
   var HOTSPOTS=['engine','battery','belt','brakes','wheels','ac'];
 
   function zoneFor(t){t=(t||'').toLowerCase();for(var i=0;i<ZMAP.length;i++)if(t.indexOf(ZMAP[i][0])>=0)return ZMAP[i][1];return null;}
@@ -880,19 +887,20 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       var mm=holoMat(THREE,strong,colorHex); n.material=mm; holos.push(mm); obj.userData.hmats.push(mm);
       if(!IS_MOBILE){try{var wf=new THREE.LineSegments(new THREE.WireframeGeometry(n.geometry),new THREE.LineBasicMaterial({color:colorHex,transparent:true,opacity:(strong?0.55:0.15),blending:THREE.AdditiveBlending,depthWrite:false}));wf.userData.holoLine=true;lineMats.push(wf.material);obj.userData.lmats.push(wf.material);n.add(wf);}catch(e){}}
     }}); }
-    function colorPart(o,hex,strong){
+    function colorPart(o,hex,strong){ var glow=(strong==='glow'), isS=(strong===true);
       (o.userData.hmats||[]).forEach(function(m){ m.uniforms.uColor.value.setHex(hex);
-        if(strong){m.uniforms.uBase.value=0.9;m.uniforms.uRim.value=0.22;m.uniforms.uAlpha.value=1.0;m.uniforms.uHi.value=1;m.blending=THREE.NormalBlending;m.transparent=false;m.depthWrite=true;}
+        if(isS){m.uniforms.uBase.value=0.9;m.uniforms.uRim.value=0.22;m.uniforms.uAlpha.value=1.0;m.uniforms.uHi.value=1;m.blending=THREE.NormalBlending;m.transparent=false;m.depthWrite=true;}
+        else if(glow){m.uniforms.uBase.value=0.1;m.uniforms.uRim.value=0.55;m.uniforms.uAlpha.value=0.2;m.uniforms.uHi.value=0.6;m.blending=THREE.AdditiveBlending;m.transparent=true;m.depthWrite=false;}
         else{m.uniforms.uBase.value=0.0;m.uniforms.uRim.value=0.13;m.uniforms.uAlpha.value=0.02;m.uniforms.uHi.value=0;m.blending=THREE.AdditiveBlending;m.transparent=true;m.depthWrite=false;}
         m.needsUpdate=true; });
-      (o.userData.lmats||[]).forEach(function(m){ if(strong){m.color.setHex(0xFFB24D);m.opacity=1;m.transparent=false;m.blending=THREE.NormalBlending;m.depthWrite=true;}else{m.color.setHex(hex);m.opacity=0.045;m.transparent=true;m.blending=THREE.AdditiveBlending;m.depthWrite=false;} m.needsUpdate=true; });
+      (o.userData.lmats||[]).forEach(function(m){ if(isS){m.color.setHex(0xFFB24D);m.opacity=1;m.transparent=false;m.blending=THREE.NormalBlending;m.depthWrite=true;}else if(glow){m.color.setHex(hex);m.opacity=0.3;m.transparent=true;m.blending=THREE.AdditiveBlending;m.depthWrite=false;}else{m.color.setHex(hex);m.opacity=0.045;m.transparent=true;m.blending=THREE.AdditiveBlending;m.depthWrite=false;} m.needsUpdate=true; });
     }
     function placeWorld(fx,fy,fz){ return new THREE.Vector3(fx*MB.max.x, MB.min.y+fy*(MB.max.y-MB.min.y), fz*MB.max.z); }
     function fit(obj,targetLen){ var bb=new THREE.Box3().setFromObject(obj); var sz=bb.getSize(new THREE.Vector3()); var s=targetLen/Math.max(sz.x,sz.y,sz.z); obj.scale.setScalar(s); }
-    function recolorKey(key){ var strong=!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0); var hex=strong?0xF47B20:0x5fd3d0; (loaded[key]||[]).forEach(function(o){colorPart(o,hex,strong);}); }
+    function recolorKey(key){ var mode,hex; if(curZone==='achat'){mode='glow';hex=0xF47B20;} else {var strong=!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0);mode=strong;hex=strong?0xF47B20:0x5fd3d0;} (loaded[key]||[]).forEach(function(o){colorPart(o,hex,mode);}); }
     function applyWheelVis(zone){ if(loaded['wheel'])loaded['wheel'].forEach(function(o){o.visible=true;}); }
     function keyInAnySvc(k){ for(var z in SVC){ if((SVC[z]||[]).indexOf(k)>=0) return true; } return false; }
-    function applyVisibility(zone){ Object.keys(loaded).forEach(function(key){ if(key==='wheel')return; var vis=!!(zone&&(SVC[zone]||[]).indexOf(key)>=0); (loaded[key]||[]).forEach(function(o){o.visible=vis;}); }); }
+    function applyVisibility(zone){ Object.keys(loaded).forEach(function(key){ if(key==='wheel'||key==='body')return; var vis=(zone==='achat')||!!(zone&&(SVC[zone]||[]).indexOf(key)>=0); (loaded[key]||[]).forEach(function(o){o.visible=vis;}); }); }
     function loadPart(key){
       var cfg=P[key]; if(!cfg||loaded[key])return; loaded[key]=[];
       loader.load((window.CAR_ASSETS_BASE||'')+cfg.f, function(g){
@@ -981,7 +989,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     function highlight(zone){ if(!MB)return; var f=FOCUS[zone]||FOCUS.full; curZone=zone;
       Object.keys(loaded).forEach(recolorKey); applyWheelVis(zone); applyVisibility(zone);
       var tc=f[3]; markerLoc.set(tc[0]*MB.max.x, MB.min.y+tc[1]*(MB.max.y-MB.min.y), tc[2]*MB.max.z);
-      markerOn=!!(zone&&zone!=='full'); setMini(zone);
+      markerOn=!!(zone&&zone!=='full'&&zone!=='achat'); setMini(zone);
     }
     function focus(zone){ if(!MB)return; var f=FOCUS[zone]||FOCUS.full;
       azT=f[0];polT=f[1];distT=baseDist*f[2];var tc2=f[3];
@@ -1037,7 +1045,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       m.position.x-=c1.x;m.position.z-=c1.z;m.position.y-=b1.min.y;
       CAR.add(m);
       // sépare la carrosserie et les 4 roues intégrées (modèle détaillé)
-      var bw=m.getObjectByName('BODYWORK'); if(bw){applyHolo(bw,false,0x5fd3d0);} else {applyHolo(m,false,0x5fd3d0);}
+      var bw=m.getObjectByName('BODYWORK'); if(bw){applyHolo(bw,false,0x5fd3d0);} else {applyHolo(m,false,0x5fd3d0);} loaded['body']=[bw||m];
       loaded['wheel']=[];
       ['WHEEL_FL','WHEEL_FR','WHEEL_RL','WHEEL_RR'].forEach(function(nmw){var wn=m.getObjectByName(nmw);if(!wn)return;
         applyHolo(wn,false,0x5fd3d0); wn.userData.partKey='wheel'; wn.userData.base=null;
