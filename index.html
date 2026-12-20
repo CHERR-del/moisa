@@ -726,7 +726,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     airfilter:{f:'part-airfilter.glb', s:0.07, p:[0.3,0.42,0.6]},
     oilfilter:{f:'part-oilfilter.glb', s:0.05, p:[-0.3,0.3,0.64]},
     sparkplugs:{f:'part-sparkplugs.glb', s:0.06, p:[0.02,0.4,0.58]},
-    belt:{f:'part-belt.glb', s:0.08, p:[-0.02,0.36,0.78], r:[0,1.57,0]},
+    belt:{f:'part-belt.glb', s:0.06, p:[-0.02,0.4,0.74], r:[0,1.57,0]},
     battery:{f:'part-battery.glb', s:0.07, p:[0.34,0.42,0.64]},
     alternator:{f:'part-alternator.glb', s:0.06, p:[-0.3,0.33,0.6]},
     radiator:{f:'part-radiator.glb', s:0.1, p:[0,0.34,0.82]},
@@ -735,16 +735,16 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     wheel:{f:'part-wheel.glb', s:0.13, wheels:true},
     suspension:{f:'part-suspension.glb', s:0.12, list:[[0.72,0.3,0.58],[-0.72,0.3,0.58],[0.72,0.3,-0.6],[-0.72,0.3,-0.6]]},
     steeringrack:{f:'part-steeringrack.glb', s:0.22, p:[0,0.26,0.64]},
-    gearbox:{f:'part-gearbox.glb', s:0.1, p:[0,0.24,0.28]},
-    clutch:{f:'part-clutch.glb', s:0.06, p:[0,0.3,0.42]},
-    driveshaft:{f:'part-driveshaft.glb', s:0.14, p:[0,0.2,-0.12]},
+    gearbox:{f:'part-gearbox.glb', s:0.08, p:[0,0.26,0.26]},
+    clutch:{f:'part-clutch.glb', s:0.05, p:[0,0.3,0.4]},
+    driveshaft:{f:'part-driveshaft.glb', s:0.1, p:[0,0.22,-0.1]},
     exhaust:{f:'part-exhaust.glb', s:0.42, p:[0.08,0.14,-0.2], r:[0,1.57,0]},
     fueltank:{f:'part-fueltank.glb', s:0.16, p:[0,0.22,-0.62]},
     dashboard:{f:'part-dashboard.glb', s:0.22, p:[0,0.5,0.28], r:[0,3.14,0]},
     seat:{f:'part-seat.glb', s:0.14, list:[[-0.22,0.34,0.05],[0.22,0.34,0.05],[-0.22,0.34,-0.3],[0.22,0.34,-0.3]]},
     console:{f:'part-console.glb', s:0.09, p:[0,0.36,0.0], r:[0,3.14,0]},
     steering:{f:'part-steering.glb', s:0.08, p:[-0.26,0.46,0.34], r:[1.1,0,0]},
-    cvaxle:{f:'part-cvaxle.glb', s:0.42, p:[0,0.19,0.44]},
+    cvaxle:{f:'part-cvaxle.glb', s:0.3, p:[0,0.2,0.4]},
     steeringcolumn:{f:'part-steeringcolumn.glb', s:0.22, p:[-0.22,0.4,0.4], r:[0.8,0,0]},
     coolingfan:{f:'part-coolingfan.glb', s:0.15, p:[0,0.33,0.72]},
     mastercyl:{f:'part-mastercyl.glb', s:0.1, p:[-0.3,0.44,0.46]},
@@ -817,6 +817,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
   function openCfg(zone){
     scrollY=window.scrollY||window.pageYOffset||0;
     cfgFull.classList.add('on');window.scrollTo(0,0);document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
+    try{if(!(history.state&&history.state.as51cfg))history.pushState({as51cfg:1},'');}catch(e){}
     if(threeState===2){S.start();S.intro();selectZone(zone);return;}
     if(threeState===3){selectZone(zone);return;}
     loadEl.classList.add('on');pending=zone;
@@ -835,7 +836,8 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     }
   }
   function onFail(){threeState=3;loadEl.classList.remove('on');fallback();selectZone(pending);}
-  function closeCfg(){cfgFull.classList.remove('on');document.documentElement.style.overflow='';document.body.style.overflow='';window.scrollTo(0,scrollY);if(S)S.stop();}
+  function closeCfg(fromPop){cfgFull.classList.remove('on');document.documentElement.style.overflow='';document.body.style.overflow='';window.scrollTo(0,scrollY);if(S)S.stop();if(!fromPop){try{if(history.state&&history.state.as51cfg)history.back();}catch(e){}}}
+  window.addEventListener('popstate',function(){if(cfgFull&&cfgFull.classList.contains('on'))closeCfg(true);});
 
   function selectZone(zone,keep){curZone=zone;var t=tr();var card=cardFor(zone);
     document.getElementById('cfg-title').textContent = (card&&card.querySelector('h3'))?card.querySelector('h3').textContent.trim():(t.L[zone]||'');
