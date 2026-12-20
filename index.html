@@ -242,6 +242,7 @@ Samedi : sur rendez-vous</span></p>
 <form action="https://formsubmit.co/autoservices51pro@gmail.com" method="POST" style="flex: 1 1 440px; min-width: 0; background: #181B21; border: 1px solid #2E323B; border-radius: 12px; padding: clamp(18px, 3vh, 28px); display: flex; flex-direction: column; gap: 12px">
 <input type="hidden" name="_subject" value="Nouvelle demande de devis – site Auto Services 51">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_autoresponse" value="Bonjour, nous avons bien reçu votre demande et nous vous recontacterons dans les plus brefs délais. Merci de votre confiance. L'équipe Auto Services 51.">
 <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p style="margin: 0; font-family: 'Anton', 'Oswald', sans-serif; font-style: italic; font-size: 26px"><span data-i18n="formTitle">DEMANDE DE DEVIS</span></p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
@@ -249,7 +250,7 @@ Samedi : sur rendez-vous</span></p>
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fPhone">Téléphone</span><input type="tel" name="Téléphone" required="" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500"></label>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fEmail">E-mail</span><input type="email" name="email" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fEmail">E-mail</span><input type="email" name="email" required style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fVehicle">Véhicule (marque, modèle)</span><input type="text" name="Véhicule" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500"></label>
 </div>
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px"><span data-i18n="fNeed">Votre besoin</span><textarea name="Message" rows="3" required="" style="background: #121419; border: 1px solid #3A3E48; border-radius: 6px; padding: 10px 12px; color: #F5F4EE; font: inherit; font-weight: 500; resize: vertical"></textarea></label>
@@ -313,7 +314,7 @@ Samedi : sur rendez-vous</span></p>
   go(location.hash.slice(1), false);
 })();
 </script>
-<div style="position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; align-items: center; gap: 10px">
+<div style="position: fixed; right: 18px; bottom: 90px; z-index: 60; display: flex; align-items: center; gap: 10px">
 <span style="background: #181B21; color: #F5F4EE; border: 1px solid #3A3E48; padding: 9px 13px; border-radius: 10px; font-family: 'Quicksand', 'Comfortaa', system-ui, sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.35); white-space: nowrap">Contactez-nous</span>
 <a href="https://wa.me/33759710476" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp" style="width: 60px; height: 60px; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.45); display: block; flex: none">
 <img src="whatsapp.png" alt="WhatsApp" style="width: 100%; height: 100%; display: block"></a></div>
