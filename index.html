@@ -320,9 +320,9 @@ Samedi : sur rendez-vous</span></p>
 #seasonBadge{position:absolute;left:-14px;top:-40px;width:74px;height:88px;z-index:4;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
 #garland{position:absolute;top:0;left:0;right:0;height:54px;z-index:3;pointer-events:none;overflow:visible}
 #garland svg.wire{position:absolute;top:0;left:0;width:100%;height:54px}
-#garland .bulb{position:absolute;width:9px;height:13px;border-radius:50% 50% 48% 48%;transform:translateX(-50%);animation:asTw 2.6s ease-in-out infinite}
-@keyframes asTw{0%,100%{opacity:.5;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.35)}}
-@media (prefers-reduced-motion: reduce){#garland .bulb{animation:none;opacity:.95}}
+#garland .bulb{position:absolute;width:11px;height:15px;border-radius:50% 50% 48% 48%;transform:translateX(-50%);opacity:1;will-change:opacity;animation:asTw 2.2s ease-in-out infinite}
+@keyframes asTw{0%,100%{opacity:.5}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){#garland .bulb{animation:asTw 3.4s ease-in-out infinite}}
 </style>
 <script>
 (function(){
@@ -364,12 +364,53 @@ Samedi : sur rendez-vous</span></p>
         var poly=pts.map(function(p){return p[0].toFixed(2)+','+p[1].toFixed(2);}).join(' ');
         var cols=['#FFD9A0','#FFE8C4','#FABE6B','#FFEFD6'];
         var html='<svg class="wire" viewBox="0 0 100 54" preserveAspectRatio="none"><polyline points="'+poly+'" fill="none" stroke="#3a3d45" stroke-width="0.7"/></svg>';
-        for(var i=0;i<N;i++){var p=pts[i],c=cols[i%cols.length];html+='<span class="bulb" style="left:'+p[0].toFixed(2)+'%;top:'+(p[1]+6).toFixed(1)+'px;background:'+c+';box-shadow:0 0 9px 2px '+c+';animation-delay:'+(i*0.12).toFixed(2)+'s"></span>';}
+        for(var i=0;i<N;i++){var p=pts[i],c=cols[i%cols.length];html+='<span class="bulb" style="left:'+p[0].toFixed(2)+'%;top:'+(p[1]+6).toFixed(1)+'px;background:'+c+';box-shadow:0 0 10px 3px '+c+',0 0 22px '+c+';animation-duration:'+(1.8+(i%5)*0.25).toFixed(2)+'s;animation-delay:'+(i*0.10).toFixed(2)+'s"></span>';}
         var g=document.createElement('div'); g.id='garland'; g.innerHTML=html; hero.insertBefore(g,hero.firstChild);
       }
     }
   }
   if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+})();
+</script>
+
+<style>
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px;align-items:center;justify-content:center;flex:none}
+#navDrawer{position:fixed;top:0;left:0;height:100%;width:min(82vw,300px);background:#15171c;border-right:1px solid #2A2D35;transform:translateX(-100%);transition:transform .28s ease;z-index:100;padding:66px 22px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px;overflow-y:auto;font-family:'Quicksand','Comfortaa',system-ui,sans-serif}
+#navDrawer.open{transform:none;box-shadow:0 0 44px rgba(0,0,0,.6)}
+#navBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:99}
+#navBackdrop.show{opacity:1;visibility:visible}
+#navDrawer nav.nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#navDrawer .navlink{font-size:19px !important;padding:13px 0 !important;width:100%;text-align:left}
+#navDrawer .drawer-flags{display:flex;gap:8px;align-items:center}
+#navDrawer .drawer-tel{align-self:flex-start}
+.drawer-close{position:absolute;top:16px;right:16px;background:none;border:0;color:#F5F4EE;font-size:26px;line-height:1;cursor:pointer;padding:6px}
+@media (min-width:761px){#navDrawer,#navBackdrop,.burger{display:none !important}}
+@media (max-width:760px){header .nav{display:none !important}header .hdr-right{display:none !important}.burger{display:flex !important}}
+</style>
+<script>
+(function(){
+  function build(){
+    var header=document.querySelector('header'); if(!header||document.getElementById('navDrawer')) return;
+    var inner=header.firstElementChild;
+    var nav=header.querySelector('.nav');
+    var tel=header.querySelector('a[href^=\"tel:\"]');
+    var right=tel?tel.parentElement:null; if(right) right.classList.add('hdr-right');
+    var burger=document.createElement('button'); burger.className='burger'; burger.type='button'; burger.setAttribute('aria-label','Menu');
+    burger.innerHTML='<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#F5F4EE\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>';
+    inner.appendChild(burger);
+    var back=document.createElement('div'); back.id='navBackdrop';
+    var draw=document.createElement('div'); draw.id='navDrawer';
+    var x=document.createElement('button'); x.className='drawer-close'; x.type='button'; x.setAttribute('aria-label','Fermer'); x.innerHTML='&#10005;'; draw.appendChild(x);
+    if(nav) draw.appendChild(nav.cloneNode(true));
+    if(right){var fl=right.querySelector('div'); if(fl){var c=fl.cloneNode(true);c.className='drawer-flags';draw.appendChild(c);} if(tel){var t=tel.cloneNode(true);t.className='drawer-tel '+(tel.className||'');draw.appendChild(t);}}
+    document.body.appendChild(back); document.body.appendChild(draw);
+    function open(){draw.classList.add('open');back.classList.add('show');document.body.style.overflow='hidden';}
+    function close(){draw.classList.remove('open');back.classList.remove('show');document.body.style.overflow='';}
+    burger.addEventListener('click',open); back.addEventListener('click',close); x.addEventListener('click',close);
+    draw.addEventListener('click',function(e){ if(e.target.closest('[data-go],a[href]')) close(); });
+    window.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  }
+  if(document.readyState!=='loading') build(); else document.addEventListener('DOMContentLoaded',build);
 })();
 </script>
 </body>
