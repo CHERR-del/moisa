@@ -1006,7 +1006,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
   }
 
   function fallback(){ if(document.getElementById('cfg-fb'))return; var panel=document.getElementById('cfg-panel'); canvas.style.display='none';
-    panel.insertAdjacentHTML('afterbegin','<div id="cfg-fb" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8fe0ec;font:700 15px \'Quicksand\',system-ui,sans-serif;text-align:center;padding:24px">La vue 3D n\u2019est pas disponible sur cet appareil.<br>Vos services restent accessibles dans la liste.</div>');
+    panel.insertAdjacentHTML('afterbegin','<div id="cfg-fb" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8fe0ec;font:700 15px \'Quicksand\',system-ui,sans-serif;text-align:center;padding:24px">La vue 3D (WebGL) n\u2019a pas pu d\u00e9marrer sur ce navigateur.<br>Activez l\u2019acc\u00e9l\u00e9ration mat\u00e9rielle ou essayez un autre navigateur/appareil.<br>Vos services restent accessibles dans la liste.</div>');
   }
 
   if(document.readyState!=='loading') build(); else document.addEventListener('DOMContentLoaded',build);
