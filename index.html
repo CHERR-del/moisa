@@ -643,7 +643,9 @@ Samedi : sur rendez-vous</span></p>
 .svc-clk.sel{border-color:#F47B20 !important;box-shadow:0 0 0 1px #F47B20,0 0 18px rgba(244,123,32,.35)}
 @media(max-width:620px){#cfg-panel{left:2%;right:2%;top:56px;bottom:48px}#cfg-nav{top:auto;bottom:140px;left:10px;right:10px;transform:none;flex-direction:row;overflow-x:auto;max-height:none}#cfg-info{left:12px;right:12px;width:auto;bottom:10px}#cfg-hint{display:none}}
 </style>
-<script>window.CAR_MODEL_URL = window.CAR_MODEL_URL || "autoservices51-car.glb";</script>
+<script>window.CAR_MODEL_URL = window.CAR_MODEL_URL || "autoservices51-car.glb";
+window.CAR_PART_BATTERY = window.CAR_PART_BATTERY || "part-battery.glb";
+window.CAR_PART_BRAKE = window.CAR_PART_BRAKE || "part-brake.glb";</script>
 <script>
 (function(){
   var THREE_BASE="https://cdn.jsdelivr.net/npm/three@0.128.0/";
@@ -816,6 +818,7 @@ Samedi : sur rendez-vous</span></p>
         if(v.z<1){ tag.style.left=((v.x*0.5+0.5)*w)+'px'; tag.style.top=((-v.y*0.5+0.5)*h)+'px'; tag.classList.add('on'); } else tag.classList.remove('on'); }
       renderer.render(scene,cam); raf=requestAnimationFrame(render);
     }
+    function loadPart(name,url,target,pos,rot){ try{ new THREE.GLTFLoader().load(url,function(g){ var o=g.scene; var bb=new THREE.Box3().setFromObject(o); var sz=bb.getSize(new THREE.Vector3()); var ctr=bb.getCenter(new THREE.Vector3()); var s=target/Math.max(sz.x,sz.y,sz.z); o.scale.setScalar(s); if(rot)o.rotation.set(rot[0],rot[1],rot[2]); var bb2=new THREE.Box3().setFromObject(o); var c2=bb2.getCenter(new THREE.Vector3()); o.position.set(pos[0]-c2.x,pos[1]-c2.y,pos[2]-c2.z); o.name='GLB_'+name; if(parts[name]){ parts[name].visible=false; parts[name].userData.replaced=true; } CAR.add(o); parts[name+'_glb']=o; },undefined,function(e){ console.warn('part '+name+' load failed',e); }); }catch(e){} }
     S={ start:function(){if(running)return;running=true;raf=requestAnimationFrame(render);}, stop:function(){running=false;if(raf)cancelAnimationFrame(raf),raf=0;}, focus:focus, reset:reset };
 
     // ---- load model ----
@@ -834,6 +837,8 @@ Samedi : sur rendez-vous</span></p>
       // shadow
       var sh=new THREE.Mesh(new THREE.PlaneGeometry((MB.max.x-MB.min.x)*2.2,(MB.max.z-MB.min.z)*1.8),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false})); sh.rotation.x=-Math.PI/2; sh.position.y=MB.min.y+0.002; root.add(sh);
       buildInternals();
+      loadPart('battery', window.CAR_PART_BATTERY, (MB.max.y-MB.min.y)*0.34, [MB.max.x*0.5, MB.min.y+(MB.max.y-MB.min.y)*0.5, MB.max.z*0.55], [0,0,0]);
+      loadPart('brakes', window.CAR_PART_BRAKE, (MB.max.y-MB.min.y)*0.6, [MB.max.x*0.92, MB.min.y+(MB.max.y-MB.min.y)*0.27, MB.max.z*0.62], [0,0,0]);
       onReady&&onReady();
     }, undefined, function(err){ console.error('GLB load failed',err); onErr&&onErr(); });
   }
