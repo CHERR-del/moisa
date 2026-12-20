@@ -576,5 +576,38 @@ Samedi : sur rendez-vous</span></p>
   if(document.readyState!=='loading') initFooterZone(); else document.addEventListener('DOMContentLoaded',initFooterZone);
 })();
 </script>
+
+<script>
+(function(){
+  var ac=null, nbuf=null;
+  function ctx(){ try{ var A=window.AudioContext||window.webkitAudioContext; if(!A) return null; if(!ac) ac=new A(); if(ac.state==='suspended'){ ac.resume(); } return ac; }catch(e){ return null; } }
+  function noiseBuf(c){ if(nbuf) return nbuf; var n=Math.floor(c.sampleRate*0.03); nbuf=c.createBuffer(1,n,c.sampleRate); var d=nbuf.getChannelData(0); for(var i=0;i<n;i++){ d[i]=(Math.random()*2-1); } return nbuf; }
+  function clickSound(){
+    var c=ctx(); if(!c) return;
+    try{
+      var t=c.currentTime;
+      // dry "click" transient: short noise burst, high-passed, very fast decay
+      var src=c.createBufferSource(); src.buffer=noiseBuf(c);
+      var hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=1800; hp.Q.value=0.6;
+      var bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2600; bp.Q.value=0.9;
+      var ng=c.createGain(); ng.gain.setValueAtTime(0.0001,t); ng.gain.exponentialRampToValueAtTime(0.05,t+0.001); ng.gain.exponentialRampToValueAtTime(0.0001,t+0.022);
+      src.connect(hp); hp.connect(bp); bp.connect(ng); ng.connect(c.destination);
+      src.start(t); src.stop(t+0.03);
+      // low "thock" body for the keyboard feel
+      var o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(190,t); o.frequency.exponentialRampToValueAtTime(120,t+0.03);
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.03,t+0.002); g.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.05);
+    }catch(e){}
+  }
+  var SEL='a, button, [role=button], [data-go], [data-lang], .btn, input[type=submit], input[type=button]';
+  document.addEventListener('click', function(e){
+    var el=e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if(!el) return;
+    if(el.closest('#turboOverlay')) return;
+    clickSound();
+    try{ if(navigator.vibrate){ navigator.vibrate(8); } }catch(e){}
+  }, true);
+})();
+</script>
 </body>
 </html>
