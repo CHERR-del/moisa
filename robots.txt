@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://autoservices51.com/sitemap.xml
