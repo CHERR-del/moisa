@@ -738,16 +738,22 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     gearbox:{f:'part-gearbox.glb', s:0.1, p:[0,0.24,0.28]},
     clutch:{f:'part-clutch.glb', s:0.06, p:[0,0.3,0.42]},
     driveshaft:{f:'part-driveshaft.glb', s:0.14, p:[0,0.2,-0.12]},
-    exhaust:{f:'part-exhaust.glb', s:0.4, p:[0.1,0.14,-0.22]},
+    exhaust:{f:'part-exhaust.glb', s:0.42, p:[0.08,0.14,-0.2], r:[0,1.57,0]},
     fueltank:{f:'part-fueltank.glb', s:0.16, p:[0,0.22,-0.62]},
     dashboard:{f:'part-dashboard.glb', s:0.22, p:[0,0.5,0.28], r:[0,3.14,0]},
     seat:{f:'part-seat.glb', s:0.14, list:[[-0.22,0.34,0.05],[0.22,0.34,0.05],[-0.22,0.34,-0.3],[0.22,0.34,-0.3]]},
     console:{f:'part-console.glb', s:0.09, p:[0,0.36,0.0], r:[0,3.14,0]},
-    steering:{f:'part-steering.glb', s:0.08, p:[-0.26,0.46,0.34], r:[1.1,0,0]}
+    steering:{f:'part-steering.glb', s:0.08, p:[-0.26,0.46,0.34], r:[1.1,0,0]},
+    cvaxle:{f:'part-cvaxle.glb', s:0.42, p:[0,0.19,0.44]},
+    steeringcolumn:{f:'part-steeringcolumn.glb', s:0.22, p:[-0.22,0.4,0.4], r:[0.8,0,0]},
+    coolingfan:{f:'part-coolingfan.glb', s:0.15, p:[0,0.33,0.72]},
+    mastercyl:{f:'part-mastercyl.glb', s:0.1, p:[-0.3,0.44,0.46]},
+    starter:{f:'part-starter.glb', s:0.1, p:[0.16,0.3,0.46]},
+    expansiontank:{f:'part-expansiontank.glb', s:0.12, p:[0.32,0.46,0.52]}
   };
-  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel','axle'],brakes:['brakes'],ac:['ac','radiator'],belt:['belt','gearbox','clutch','driveshaft'],full:[]};
+  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator','starter'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel','axle','steeringcolumn'],brakes:['brakes','mastercyl'],ac:['ac','radiator','coolingfan','expansiontank'],belt:['belt','gearbox','clutch','driveshaft','cvaxle'],full:[]};
   var MINIKEY={engine:'engine',battery:'battery',belt:'gearbox',brakes:'brakes',wheels:'wheel',geometry:'suspension',ac:'ac'};
-  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry'};
+  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry',cvaxle:'belt',steeringcolumn:'geometry',coolingfan:'ac',mastercyl:'brakes',starter:'battery',expansiontank:'ac'};
   var FOCUS={engine:[0.6,1.02,1.0,[0,0.5,0.5]],battery:[0.95,1.02,0.95,[0.4,0.55,0.45]],belt:[0.5,1.05,0.85,[0,0.5,0.7]],
              brakes:[1.15,1.2,1.0,[0,0.22,0.3]],wheels:[1.2,1.2,1.2,[0,0.3,0]],geometry:[1.25,1.25,1.3,[0.3,0.32,0.4]],
              ac:[-0.5,1.02,0.95,[-0.35,0.45,0.45]],cabin:[-0.55,1.0,1.0,[0,0.5,0.1]],full:[0.7,1.1,1.35,[0,0.5,0]]};
