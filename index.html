@@ -654,5 +654,403 @@ Samedi : sur rendez-vous</span></p>
   if(document.readyState!=='loading') start(); else document.addEventListener('DOMContentLoaded',start);
 })();
 </script>
+<style>
+#cfg-full{position:fixed;inset:0;z-index:5000;display:none;background:rgba(5,6,9,.72);color:#F5F4EE}
+#cfg-full.on{display:block}
+#cfg-panel{position:absolute;left:3%;right:3%;top:72px;bottom:64px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 120% at 50% 18%,#0e1118 0%,#07090d 55%,#04050a 100%);box-shadow:0 24px 70px rgba(0,0,0,.65)}
+#cfg-canvas{display:block;width:100%;height:100%;touch-action:none}
+#cfg-mini{position:absolute;right:16px;top:64px;width:148px;height:116px;border:1px solid #2a3340;border-radius:12px;background:rgba(8,10,14,.85);z-index:3;display:none;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#cfg-mini.on{display:block}
+#cfg-mini canvas{display:block;width:100%;height:100%}
+#cfg-mini .cap{position:absolute;left:0;right:0;bottom:0;font:600 10px/1.3 'Quicksand',system-ui,sans-serif;color:#cfe7ea;background:linear-gradient(180deg,rgba(8,10,14,0),rgba(8,10,14,.9));padding:5px 6px;text-align:center}
+#cfg-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;pointer-events:none;z-index:4}
+#cfg-brand{font-family:'Anton','Oswald',sans-serif;font-style:italic;letter-spacing:.5px;color:#F5F4EE;font-size:clamp(15px,3vw,21px)}
+#cfg-brand b{color:#F47B20}
+#cfg-top .r{display:flex;gap:9px;pointer-events:auto}
+.cfg-ico{background:rgba(20,16,10,.8);border:1px solid #5a441f;color:#F5F4EE;border-radius:10px;height:40px;min-width:40px;padding:0 12px;font:700 13px/40px 'Quicksand',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(3px)}
+.cfg-ico:hover{border-color:#F47B20;color:#F47B20}
+#cfg-nav{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:4;max-height:70%;overflow:auto;padding:4px}
+.cfg-nav-b{background:rgba(14,16,20,.9);border:1px solid #3a3f49;border-radius:10px;padding:9px 13px;font:700 13px/1.15 'Quicksand',system-ui,sans-serif;color:#F5F4EE;cursor:pointer;text-align:left;white-space:nowrap;backdrop-filter:blur(3px)}
+.cfg-nav-b:hover{border-color:#F47B20}
+.cfg-nav-b.sel{background:#F47B20;border-color:#F47B20;color:#121419}
+#cfg-info{position:absolute;right:16px;bottom:16px;width:min(340px,86%);background:rgba(10,12,16,.92);border:1px solid #5a441f;border-radius:16px;padding:16px 17px;z-index:4;color:#F5F4EE;box-shadow:0 10px 40px rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+#cfg-info .tag{font:500 10.5px/1 'Quicksand',system-ui,sans-serif;letter-spacing:2px;color:#F9B24D;text-transform:uppercase;opacity:.9}
+#cfg-info h3{margin:6px 0 6px;font-family:'Quicksand','Comfortaa',system-ui,sans-serif;font-weight:600;font-size:19px;letter-spacing:.2px;color:#fff}
+#cfg-info p{margin:0 0 13px;font:14px/1.5 'Quicksand',system-ui,sans-serif;color:#C9CDD3}
+#cfg-info .btns{display:flex;flex-wrap:wrap;gap:8px}
+#cfg-info button{border-radius:9px;padding:10px 13px;font:700 13px/1 'Quicksand',system-ui,sans-serif;cursor:pointer;border:1px solid}
+.cfg-b1{background:#F47B20;border-color:#F47B20;color:#121419}.cfg-b1:hover{background:#ff8c33}
+.cfg-b2{background:transparent;border-color:#5a441f;color:#F5F4EE}.cfg-b2:hover{border-color:#F47B20;color:#F9B24D}
+.cfg-b3{background:transparent;border-color:#2a4a52;color:#bfe8ee}.cfg-b3.on{background:#1fb6c8;border-color:#1fb6c8;color:#06222a}
+#cfg-load{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:5;color:#8fe0ec;font:700 15px 'Quicksand',system-ui,sans-serif}
+#cfg-load.on{display:flex}
+#cfg-spin{width:46px;height:46px;border:4px solid rgba(31,182,200,.25);border-top-color:#1fb6c8;border-radius:50%;animation:cfgSpin 1s linear infinite}
+@keyframes cfgSpin{to{transform:rotate(360deg)}}
+#cfg-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);color:#4a6a72;font:12px 'Quicksand',system-ui,sans-serif;pointer-events:none;z-index:3}
+#cfg-tag{position:absolute;pointer-events:none;background:transparent;color:#FFE0B0;font:400 13px 'Quicksand',system-ui,sans-serif;padding:2px 6px;white-space:nowrap;text-shadow:0 0 5px rgba(0,0,0,.95),0 0 9px rgba(244,123,32,.55);opacity:0;transition:opacity .2s;transform:translate(-50%,-150%);z-index:4}
+#cfg-tag.on{opacity:1}
+#cfg-tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:34px;background:linear-gradient(180deg,#F47B20,rgba(244,123,32,0));transform:translateX(-50%)}
+.cfg-hot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #F47B20;background:rgba(244,123,32,.25);cursor:pointer;z-index:3;display:none;box-shadow:0 0 12px rgba(244,123,32,.7);animation:cfgPulse 1.6s ease-out infinite}
+.cfg-hot:hover{background:rgba(244,123,32,.6)}
+@keyframes cfgPulse{0%{box-shadow:0 0 0 0 rgba(244,123,32,.5)}70%{box-shadow:0 0 0 12px rgba(244,123,32,0)}100%{box-shadow:0 0 0 0 rgba(244,123,32,0)}}
+.svc-clk{cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.svc-clk.sel{border-color:#F47B20 !important;box-shadow:0 0 0 1px #F47B20,0 0 18px rgba(244,123,32,.35)}
+@media(max-width:620px){#cfg-panel{left:2%;right:2%;top:56px;bottom:48px}#cfg-nav{top:auto;bottom:140px;left:10px;right:10px;transform:none;flex-direction:row;overflow-x:auto;max-height:none}#cfg-info{left:12px;right:12px;width:auto;bottom:10px}#cfg-hint,#cfg-mini{display:none!important}}
+</style>
+<script>
+window.CAR_ASSETS_BASE = window.CAR_ASSETS_BASE || "";
+window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
+</script>
+<script>
+(function(){
+  var B="https://cdn.jsdelivr.net/npm/three@0.128.0/";
+  var ZMAP=[['entretien et répar','engine'],['entretien et repar','engine'],['vidange','engine'],['diagnostic','battery'],
+    ['pneumatique','wheels'],['géométrie','geometry'],['geometrie','geometry'],['freinage','brakes'],
+    ['climatisation','ac'],['distribution','belt'],['embrayage','belt'],['achat','full'],['vente','full']];
+  // i18n static strings
+  var I18N={
+    fr:{close:'Fermer',sel:'Service sélectionné',devis:'Demander un devis',disc:'Découvrir le service',exp:'Vue éclatée',hint:'Glissez pour tourner · molette/pincer pour zoomer · Échap pour fermer',load:'Initialisation de l\u2019hologramme\u2026',cabin:'Habitacle',real:'Pièce réelle',
+      L:{engine:'Moteur, filtres & huile',battery:'Batterie & alternateur',wheels:'Roues & pneumatiques',geometry:'Géométrie / suspension',brakes:'Freinage — disque & étrier',ac:'Climatisation & refroidissement',belt:'Courroie de distribution',cabin:'Habitacle & équipements',full:'Véhicule complet'}},
+    en:{close:'Close',sel:'Selected service',devis:'Request a quote',disc:'Discover the service',exp:'Exploded view',hint:'Drag to rotate · scroll/pinch to zoom · Esc to close',load:'Initializing hologram\u2026',cabin:'Interior',real:'Real part',
+      L:{engine:'Engine, filters & oil',battery:'Battery & alternator',wheels:'Wheels & tyres',geometry:'Geometry / suspension',brakes:'Braking — disc & caliper',ac:'A/C & cooling',belt:'Timing belt',cabin:'Interior & equipment',full:'Complete vehicle'}},
+    ru:{close:'Закрыть',sel:'Выбранная услуга',devis:'Запросить смету',disc:'Подробнее об услуге',exp:'Разнесённый вид',hint:'Перетаскивайте · колесо/щипок для зума · Esc — закрыть',load:'Инициализация голограммы\u2026',cabin:'Салон',real:'Реальная деталь',
+      L:{engine:'Двигатель, фильтры и масло',battery:'Аккумулятор и генератор',wheels:'Колёса и шины',geometry:'Геометрия / подвеска',brakes:'Тормоза — диск и суппорт',ac:'Кондиционер и охлаждение',belt:'Ремень ГРМ',cabin:'Салон и оснащение',full:'Автомобиль целиком'}},
+    uk:{close:'Закрити',sel:'Обрана послуга',devis:'Запросити кошторис',disc:'Детальніше про послугу',exp:'Рознесений вигляд',hint:'Перетягуйте · колесо/щипок для зуму · Esc — закрити',load:'Ініціалізація голограми\u2026',cabin:'Салон',real:'Реальна деталь',
+      L:{engine:'Двигун, фільтри та олива',battery:'Акумулятор і генератор',wheels:'Колеса та шини',geometry:'Геометрія / підвіска',brakes:'Гальма — диск і супорт',ac:'Кондиціонер і охолодження',belt:'Ремінь ГРМ',cabin:'Салон та обладнання',full:'Автомобіль повністю'}}
+  };
+  var lang='fr';
+  function tr(){ return I18N[lang]||I18N.fr; }
+
+  var P={
+    engine:{f:'part-engine.glb', s:0.12, p:[0,0.33,0.58]},
+    airfilter:{f:'part-airfilter.glb', s:0.07, p:[0.3,0.42,0.6]},
+    oilfilter:{f:'part-oilfilter.glb', s:0.05, p:[-0.3,0.3,0.64]},
+    sparkplugs:{f:'part-sparkplugs.glb', s:0.06, p:[0.02,0.4,0.58]},
+    belt:{f:'part-belt.glb', s:0.08, p:[-0.02,0.36,0.78], r:[0,1.57,0]},
+    battery:{f:'part-battery.glb', s:0.07, p:[0.34,0.42,0.64]},
+    alternator:{f:'part-alternator.glb', s:0.06, p:[-0.3,0.33,0.6]},
+    radiator:{f:'part-radiator.glb', s:0.1, p:[0,0.34,0.82]},
+    ac:{f:'part-ac.glb', s:0.07, p:[-0.34,0.3,0.58]},
+    brakes:{f:'part-brake.glb', s:0.085, list:[[0.74,0.16,0.58],[-0.74,0.16,0.58],[0.74,0.16,-0.60],[-0.74,0.16,-0.60]], r:[0,1.57,0]},
+    wheel:{f:'part-wheel.glb', s:0.13, wheels:true},
+    suspension:{f:'part-suspension.glb', s:0.1, p:[0.62,0.3,0.6]},
+    steeringrack:{f:'part-steeringrack.glb', s:0.22, p:[0,0.26,0.64]},
+    gearbox:{f:'part-gearbox.glb', s:0.1, p:[0,0.24,0.28]},
+    clutch:{f:'part-clutch.glb', s:0.06, p:[0,0.3,0.42]},
+    driveshaft:{f:'part-driveshaft.glb', s:0.14, p:[0,0.2,-0.12]},
+    exhaust:{f:'part-exhaust.glb', s:0.4, p:[0.1,0.14,-0.22]},
+    fueltank:{f:'part-fueltank.glb', s:0.16, p:[0,0.22,-0.62]},
+    dashboard:{f:'part-dashboard.glb', s:0.22, p:[0,0.5,0.28], r:[0,3.14,0]},
+    seat:{f:'part-seat.glb', s:0.14, list:[[-0.22,0.34,0.05],[0.22,0.34,0.05],[-0.22,0.34,-0.3],[0.22,0.34,-0.3]]},
+    console:{f:'part-console.glb', s:0.09, p:[0,0.36,0.0], r:[0,3.14,0]},
+    steering:{f:'part-steering.glb', s:0.08, p:[-0.26,0.46,0.34], r:[1.1,0,0]}
+  };
+  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel'],brakes:['brakes'],ac:['ac','radiator'],belt:['belt','gearbox','clutch','driveshaft'],full:[]};
+  var MINIKEY={engine:'engine',battery:'battery',belt:'gearbox',brakes:'brakes',wheels:'wheel',geometry:'suspension',ac:'ac'};
+  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt'};
+  var FOCUS={engine:[0.6,1.02,1.0,[0,0.5,0.5]],battery:[0.95,1.02,0.95,[0.4,0.55,0.45]],belt:[0.5,1.05,0.85,[0,0.5,0.7]],
+             brakes:[1.15,1.2,1.0,[0,0.22,0.3]],wheels:[1.2,1.2,1.2,[0,0.3,0]],geometry:[1.25,1.25,1.3,[0.3,0.32,0.4]],
+             ac:[-0.5,1.02,0.95,[-0.35,0.45,0.45]],cabin:[-0.55,1.0,1.0,[0,0.5,0.1]],full:[0.7,1.1,1.35,[0,0.5,0]]};
+  var HOTSPOTS=['engine','battery','belt','brakes','wheels','ac'];
+
+  function zoneFor(t){t=(t||'').toLowerCase();for(var i=0;i<ZMAP.length;i++)if(t.indexOf(ZMAP[i][0])>=0)return ZMAP[i][1];return null;}
+  var SERVICES=[],cfgFull,canvas,navBox,loadEl,tag,miniWrap,hotEls={},threeState=0,S=null,curZone=null,scrollY=0,pending=null;
+
+  function build(){
+    var page=document.querySelector('[data-page="services"]'); if(!page)return;
+    page.querySelectorAll('.card').forEach(function(c){var h=c.querySelector('h3'),p=c.querySelector('p');var z=zoneFor(h?h.textContent:'');
+      if(z){c.classList.add('svc-clk');SERVICES.push({zone:z,card:c});
+        c.addEventListener('click',function(ev){if(ev.target.closest('a,button'))return;openCfg(z);});}});
+    // detect current language from an active flag if any
+    try{var af=document.querySelector('[data-lang].active, [data-lang][aria-pressed="true"]'); if(af)lang=af.getAttribute('data-lang');}catch(e){}
+    cfgFull=document.createElement('div');cfgFull.id='cfg-full';
+    cfgFull.innerHTML='<div id="cfg-panel"><canvas id="cfg-canvas"></canvas><div id="cfg-tag"></div>'
+      +'<div id="cfg-mini"><canvas></canvas><div class="cap"></div></div>'
+      +'<div id="cfg-top"><div id="cfg-brand">AUTO SERVICES <b>51</b></div>'
+      +'<div class="r"><button class="cfg-ico" id="cfg-close"></button></div></div>'
+      +'<div id="cfg-nav"></div>'
+      +'<div id="cfg-info"><div class="tag"></div><h3 id="cfg-title"></h3><p id="cfg-desc"></p>'
+      +'<div class="btns"><button class="cfg-b3" id="cfg-explode"></button><button class="cfg-b1" id="cfg-devis"></button></div></div>'
+      +'<div id="cfg-load"><div id="cfg-spin"></div><div id="cfg-loadtxt"></div></div>'
+      +'<div id="cfg-hint"></div></div>';
+    document.body.appendChild(cfgFull);
+    canvas=document.getElementById('cfg-canvas');navBox=document.getElementById('cfg-nav');loadEl=document.getElementById('cfg-load');tag=document.getElementById('cfg-tag');miniWrap=document.getElementById('cfg-mini');
+    buildNav();
+    // hotspots
+    HOTSPOTS.forEach(function(z){var d=document.createElement('div');d.className='cfg-hot';d.title=z;d.addEventListener('click',function(){selectZone(z);});document.getElementById('cfg-panel').appendChild(d);hotEls[z]=d;});
+    document.getElementById('cfg-close').addEventListener('click',closeCfg);
+    cfgFull.addEventListener('click',function(e){if(e.target===cfgFull)closeCfg();});
+        document.getElementById('cfg-devis').addEventListener('click',function(){closeCfg();var d=document.querySelector('[data-go="contact"]');if(d)d.click();});
+    document.getElementById('cfg-explode').addEventListener('click',function(){if(S)S.toggleExplode(this);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cfgFull.classList.contains('on'))closeCfg();});
+    document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(cfgFull.classList.contains('on'))closeCfg();});});
+    // language switch -> refresh labels
+    document.querySelectorAll('[data-lang]').forEach(function(f){f.addEventListener('click',function(){lang=f.getAttribute('data-lang')||lang;setTimeout(applyLang,80);});});
+    applyLang();
+  }
+  function buildNav(){
+    var t=tr(); var zones=[]; SERVICES.forEach(function(s){if(zones.indexOf(s.zone)<0)zones.push(s.zone);}); zones=zones.filter(function(z){return z!=='full';});
+    navBox.innerHTML=zones.map(function(z){return '<button class="cfg-nav-b" data-z="'+z+'">'+(t.L[z]||z)+'</button>';}).join('');
+    navBox.querySelectorAll('.cfg-nav-b').forEach(function(b){b.addEventListener('click',function(){selectZone(b.getAttribute('data-z'));});});
+  }
+  function applyLang(){ var t=tr();
+    document.getElementById('cfg-close').textContent='✕ '+t.close;
+    document.getElementById('cfg-devis').textContent=t.devis;
+    document.getElementById('cfg-explode').textContent=t.exp;
+    document.getElementById('cfg-hint').textContent=t.hint;
+    document.getElementById('cfg-loadtxt').textContent=t.load;
+    cfgFull.querySelector('#cfg-info .tag').textContent=t.sel;
+    buildNav();
+    if(curZone) selectZone(curZone,true);
+  }
+  function cardFor(zone){for(var i=0;i<SERVICES.length;i++)if(SERVICES[i].zone===zone)return SERVICES[i].card;return null;}
+  function cur(){for(var i=0;i<SERVICES.length;i++)if(SERVICES[i].zone===curZone)return SERVICES[i];return null;}
+  function sc(src,cb,err){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=err;document.head.appendChild(s);}
+  function seq(list,done,err){(function nx(i){ if(i>=list.length){done();return;} sc(list[i],function(){nx(i+1);},err); })(0);}
+
+  function openCfg(zone){
+    scrollY=window.scrollY||window.pageYOffset||0;
+    cfgFull.classList.add('on');window.scrollTo(0,0);document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
+    if(threeState===2){S.start();S.intro();selectZone(zone);return;}
+    if(threeState===3){selectZone(zone);return;}
+    loadEl.classList.add('on');pending=zone;
+    if(threeState===0){threeState=1;
+      if(!window.WebGLRenderingContext && !window.WebGL2RenderingContext){onFail();return;}
+      function go(){ try{buildScene(function(){threeState=2;loadEl.classList.remove('on');S.start();S.intro();selectZone(pending);},onFail);}catch(e){console.error(e);onFail();} }
+      // Essentiel d'abord : three.js + GLTFLoader. Le bloom est optionnel (best-effort).
+      seq([B+'build/three.min.js', B+'examples/js/loaders/GLTFLoader.js'], function(){
+        seq([B+'examples/js/shaders/CopyShader.js',
+             B+'examples/js/shaders/LuminosityHighPassShader.js',
+             B+'examples/js/postprocessing/EffectComposer.js',
+             B+'examples/js/postprocessing/RenderPass.js',
+             B+'examples/js/postprocessing/ShaderPass.js',
+             B+'examples/js/postprocessing/UnrealBloomPass.js'], go, go);
+      }, onFail);
+    }
+  }
+  function onFail(){threeState=3;loadEl.classList.remove('on');fallback();selectZone(pending);}
+  function closeCfg(){cfgFull.classList.remove('on');document.documentElement.style.overflow='';document.body.style.overflow='';window.scrollTo(0,scrollY);if(S)S.stop();}
+
+  function selectZone(zone,keep){curZone=zone;var t=tr();var card=cardFor(zone);
+    document.getElementById('cfg-title').textContent = (card&&card.querySelector('h3'))?card.querySelector('h3').textContent.trim():(t.L[zone]||'');
+    document.getElementById('cfg-desc').textContent = (card&&card.querySelector('p'))?card.querySelector('p').textContent.trim():'';
+    navBox.querySelectorAll('.cfg-nav-b').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-z')===zone);});
+    SERVICES.forEach(function(x){x.card.classList.toggle('sel',x.zone===zone);});
+    if(tag)tag.textContent=t.L[zone]||'';
+    if(S)S.focus(zone);
+  }
+
+  function holoMat(THREE,strong,colorHex){
+    return new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
+      uniforms:{uTime:{value:0},uColor:{value:new THREE.Color(colorHex||0xF47B20)},uBase:{value:strong?0.12:0.0},uRim:{value:strong?0.6:0.13},uAlpha:{value:strong?0.16:0.02},uScan:{value:14.0},uFlk:{value:1.0},uHi:{value:strong?1.0:0.0}},
+      vertexShader:['varying vec3 vN;varying vec3 vV;varying vec3 vW;','void main(){vec4 wp=modelMatrix*vec4(position,1.0);vW=wp.xyz;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.0);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}'].join('\n'),
+      fragmentShader:['uniform float uTime,uBase,uRim,uAlpha,uScan,uHi,uFlk;uniform vec3 uColor;varying vec3 vN;varying vec3 vV;varying vec3 vW;','void main(){float f=pow(1.0-max(dot(normalize(vN),normalize(vV)),0.0),2.2);float scan=0.5+0.5*sin(vW.y*uScan-uTime*2.5);float inten=(uBase+f*uRim+scan*(0.08+0.12*uHi))*uFlk;float a=clamp((uAlpha+f*0.55+scan*0.05*uHi)*uFlk,0.0,0.95);gl_FragColor=vec4(uColor*inten,a);}'].join('\n')});
+  }
+
+  function buildScene(onReady,onErr){
+    var THREE=window.THREE;
+    var renderer;
+    try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false}); }
+    catch(e1){ try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false}); }catch(e2){ throw new Error('no webgl'); } }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)?1.3:2));
+    renderer.setClearColor(0x05070a,1); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.92;
+    var scene=new THREE.Scene(); scene.background=new THREE.Color(0x05070a);
+    var cam=new THREE.PerspectiveCamera(42,1.6,0.01,200);
+    var root=new THREE.Group(); scene.add(root);
+    var CAR=new THREE.Group(); root.add(CAR);
+    var holos=[], lineMats=[], MB=null, baseDist=6, loaded={}, loadOrder=[];
+    var loader=new THREE.GLTFLoader();
+
+    // bloom composer
+    var composer=null;
+    try{
+      if(THREE.EffectComposer && THREE.UnrealBloomPass){
+      composer=new THREE.EffectComposer(renderer);
+      composer.addPass(new THREE.RenderPass(scene,cam));
+      var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(1,1),0.22,0.4,0.5);
+      composer.addPass(bloom);
+      }
+    }catch(e){ composer=null; }
+
+    function applyHolo(obj,strong,colorHex){ obj.userData.hmats=[]; obj.userData.lmats=[]; obj.traverse(function(n){ if(n.isMesh){
+      var mm=holoMat(THREE,strong,colorHex); n.material=mm; holos.push(mm); obj.userData.hmats.push(mm);
+      try{var wf=new THREE.LineSegments(new THREE.WireframeGeometry(n.geometry),new THREE.LineBasicMaterial({color:colorHex,transparent:true,opacity:(strong?0.55:0.15),blending:THREE.AdditiveBlending,depthWrite:false}));wf.userData.holoLine=true;lineMats.push(wf.material);obj.userData.lmats.push(wf.material);n.add(wf);}catch(e){}
+    }}); }
+    function colorPart(o,hex,strong){
+      (o.userData.hmats||[]).forEach(function(m){ m.uniforms.uColor.value.setHex(hex);
+        if(strong){m.uniforms.uBase.value=0.9;m.uniforms.uRim.value=0.22;m.uniforms.uAlpha.value=1.0;m.uniforms.uHi.value=1;m.blending=THREE.NormalBlending;m.transparent=false;m.depthWrite=true;}
+        else{m.uniforms.uBase.value=0.0;m.uniforms.uRim.value=0.13;m.uniforms.uAlpha.value=0.02;m.uniforms.uHi.value=0;m.blending=THREE.AdditiveBlending;m.transparent=true;m.depthWrite=false;}
+        m.needsUpdate=true; });
+      (o.userData.lmats||[]).forEach(function(m){ if(strong){m.color.setHex(0xFFB24D);m.opacity=1;m.transparent=false;m.blending=THREE.NormalBlending;m.depthWrite=true;}else{m.color.setHex(hex);m.opacity=0.045;m.transparent=true;m.blending=THREE.AdditiveBlending;m.depthWrite=false;} m.needsUpdate=true; });
+    }
+    function placeWorld(fx,fy,fz){ return new THREE.Vector3(fx*MB.max.x, MB.min.y+fy*(MB.max.y-MB.min.y), fz*MB.max.z); }
+    function fit(obj,targetLen){ var bb=new THREE.Box3().setFromObject(obj); var sz=bb.getSize(new THREE.Vector3()); var s=targetLen/Math.max(sz.x,sz.y,sz.z); obj.scale.setScalar(s); }
+    function recolorKey(key){ var strong=!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0); var hex=strong?0xF47B20:0x5fd3d0; (loaded[key]||[]).forEach(function(o){colorPart(o,hex,strong);}); }
+    function applyWheelVis(zone){ if(loaded['wheel'])loaded['wheel'].forEach(function(o){o.visible=(zone==='wheels'||zone==='geometry');}); }
+    function loadPart(key){
+      var cfg=P[key]; if(!cfg||loaded[key])return; loaded[key]=[];
+      loader.load((window.CAR_ASSETS_BASE||'')+cfg.f, function(g){
+        var L=(MB.max.z-MB.min.z);
+        if(cfg.wheels||cfg.list){
+          var pos=cfg.wheels?[[0.86,0.16,0.58],[-0.86,0.16,0.58],[0.86,0.16,-0.60],[-0.86,0.16,-0.60]]:cfg.list;
+          pos.forEach(function(pp){var o=g.scene.clone(true);fit(o,L*cfg.s);applyHolo(o,false,0x5fd3d0);var w=placeWorld(pp[0],pp[1],pp[2]);o.position.copy(w);if(cfg.wheels){o.rotation.y=Math.PI/2;o.visible=false;}else if(cfg.r)o.rotation.set(cfg.r[0],cfg.r[1],cfg.r[2]);o.userData.base=w.clone();o.userData.dir=new THREE.Vector3(w.x,0,w.z).normalize();o.userData.partKey=key;CAR.add(o);loaded[key].push(o);});
+        } else {
+          var o=g.scene; fit(o,L*cfg.s); applyHolo(o,false,0x5fd3d0);
+          var w=placeWorld(cfg.p[0],cfg.p[1],cfg.p[2]); o.position.copy(w);
+          if(cfg.r)o.rotation.set(cfg.r[0],cfg.r[1],cfg.r[2]);
+          o.userData.base=w.clone(); o.userData.dir=new THREE.Vector3(w.x,(w.y-(MB.min.y+(MB.max.y-MB.min.y)*0.5))*0.5,w.z).normalize(); o.userData.partKey=key;
+          CAR.add(o); loaded[key].push(o);
+        }
+        recolorKey(key); applyWheelVis(curZone);
+        if(miniReady && key===miniWantKey){ buildMini(g, cfg); }
+      }, undefined, function(e){console.warn('part',key,e);});
+    }
+    function loadAll(){ Object.keys(P).forEach(loadPart); }
+    function buildExtra(){ var L=(MB.max.z-MB.min.z);
+      function door(sign,z0,z1){ var x=sign*MB.max.x*0.99; var y0=MB.min.y+0.33*(MB.max.y-MB.min.y),y1=MB.min.y+0.66*(MB.max.y-MB.min.y);
+        var zz0=z0*MB.max.z,zz1=z1*MB.max.z; var pts=[[x,y0,zz0],[x,y1,zz0],[x,y1,zz1],[x,y0,zz1]]; var arr=[];
+        for(var i=0;i<4;i++){var a=pts[i],b=pts[(i+1)%4];arr.push(a[0],a[1],a[2],b[0],b[1],b[2]);}
+        var gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
+        var ln=new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x8fe6ee,transparent:true,opacity:0.4,blending:THREE.AdditiveBlending,depthWrite:false})); CAR.add(ln);
+      }
+      [1,-1].forEach(function(s){ door(s,0.04,0.36); door(s,-0.42,0.0); });
+    }
+
+    // ---- MINI textured preview renderer ----
+    var miniR=null, miniScene=null, miniCam=null, miniObj=null, miniReady=false, miniWantKey=null;
+    (function(){ try{
+      var mc=miniWrap.querySelector('canvas'); miniR=new THREE.WebGLRenderer({canvas:mc,antialias:true,alpha:true});
+      miniR.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); miniR.outputEncoding=THREE.sRGBEncoding;
+      miniScene=new THREE.Scene(); miniCam=new THREE.PerspectiveCamera(40,150/120,0.01,100);
+      miniScene.add(new THREE.HemisphereLight(0xffffff,0x334,1.0)); var dl=new THREE.DirectionalLight(0xffffff,1.4); dl.position.set(2,3,2); miniScene.add(dl);
+      miniReady=true;
+    }catch(e){ miniReady=false; } })();
+    function buildMini(g,cfg){ if(!miniReady)return; if(miniObj){miniScene.remove(miniObj);} miniObj=g.scene.clone(true);
+      var bb=new THREE.Box3().setFromObject(miniObj);var sz=bb.getSize(new THREE.Vector3());var ctr=bb.getCenter(new THREE.Vector3());
+      var s=1.6/Math.max(sz.x,sz.y,sz.z); miniObj.scale.setScalar(s); miniObj.position.set(-ctr.x*s,-ctr.y*s,-ctr.z*s);
+      miniScene.add(miniObj); miniCam.position.set(1.6,1.1,1.8); miniCam.lookAt(0,0,0);
+    }
+    function setMini(zone){ var key=MINIKEY[zone]; if(!key||zone==='full'||!P[key]){miniWrap.classList.remove('on');miniWantKey=null;return;}
+      miniWantKey=key; miniWrap.classList.add('on'); miniWrap.querySelector('.cap').textContent='';
+      if(miniObj){miniScene.remove(miniObj);miniObj=null;}
+      loader.load((window.CAR_ASSETS_BASE||'')+P[key].f, function(g){ buildMini(g,P[key]); }, undefined, function(){});
+    }
+
+    // ---- studio floor: radar grid + ring + scan ----
+    var ring, scanPlane, grid;
+    function buildStudio(){
+      grid=new THREE.PolarGridHelper((MB.max.x-MB.min.x)*1.6, 16, 6, 48, 0x15484f, 0x1b6b74);
+      grid.position.y=MB.min.y+0.002; grid.material.transparent=true; grid.material.opacity=0.5; root.add(grid);
+      var rg=new THREE.RingGeometry((MB.max.x-MB.min.x)*0.95,(MB.max.x-MB.min.x)*1.02,64);
+      ring=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({color:0x2fd0e0,transparent:true,opacity:0.55,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false}));
+      ring.rotation.x=-Math.PI/2; ring.position.y=MB.min.y+0.01; root.add(ring);
+      var sp=new THREE.PlaneGeometry((MB.max.x-MB.min.x)*2.0,(MB.max.z-MB.min.z)*2.0);
+      scanPlane=new THREE.Mesh(sp,new THREE.MeshBasicMaterial({color:0x6fe0ea,transparent:true,opacity:0.06,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false}));
+      scanPlane.rotation.x=-Math.PI/2; root.add(scanPlane);
+    }
+
+    // camera controls
+    var target=new THREE.Vector3(0,0,0),tgtT=new THREE.Vector3(0,0,0);
+    var az=0.7,pol=1.1,dist=6,azT=az,polT=pol,distT=dist,focusReached=true,manualUntil=0,running=false,raf=0;
+    var exT=0,exCur=0;
+    function applyCam(){var sp=Math.sin(pol);cam.position.set(target.x+dist*sp*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*sp*Math.cos(az));cam.lookAt(target);}
+    var drag=false,lx=0,ly=0,pinch=0,downX=0,downY=0,moved=false,ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+    function pickAt(cx,cy){ if(!CAR)return; var r=canvas.getBoundingClientRect(); ndc.x=((cx-r.left)/r.width)*2-1; ndc.y=-((cy-r.top)/r.height)*2+1; ray.setFromCamera(ndc,cam); var hits=ray.intersectObjects(CAR.children,true); for(var i=0;i<hits.length;i++){ var o=hits[i].object; while(o&&o!==CAR&&!(o.userData&&o.userData.partKey)) o=o.parent; if(o&&o.userData&&o.userData.partKey){ var z=KEY2ZONE[o.userData.partKey]; if(z&&z!==curZone) selectZone(z); return; } } }
+    canvas.addEventListener('pointerdown',function(e){drag=true;moved=false;lx=e.clientX;ly=e.clientY;downX=e.clientX;downY=e.clientY;try{canvas.setPointerCapture(e.pointerId);}catch(_){}});
+    window.addEventListener('pointerup',function(e){if(drag&&!moved)pickAt(e.clientX,e.clientY);drag=false;});
+    window.addEventListener('pointermove',function(e){if(!drag)return;if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>6)moved=true;azT-=(e.clientX-lx)*0.006;polT=Math.max(.45,Math.min(1.4,polT-(e.clientY-ly)*0.005));lx=e.clientX;ly=e.clientY;manualUntil=performance.now()+4000;focusReached=true;});
+    canvas.addEventListener('wheel',function(e){e.preventDefault();distT=Math.max(baseDist*0.5,Math.min(baseDist*2.4,distT*(1+e.deltaY*0.0012)));},{passive:false});
+    canvas.addEventListener('touchmove',function(e){if(e.touches.length===2){var dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;var d=Math.sqrt(dx*dx+dy*dy);if(pinch)distT=Math.max(baseDist*0.5,Math.min(baseDist*2.4,distT*(pinch/d)));pinch=d;e.preventDefault();}},{passive:false});
+    canvas.addEventListener('touchend',function(){pinch=0;});
+    var markerLoc=new THREE.Vector3(), markerOn=false, introT=0;
+
+    function focus(zone){ if(!MB)return; var f=FOCUS[zone]||FOCUS.full;
+      azT=f[0];polT=f[1];distT=baseDist*f[2];var tc2=f[3];
+      tgtT.set(tc2[0]*MB.max.x, MB.min.y+tc2[1]*(MB.max.y-MB.min.y), tc2[2]*MB.max.z);
+      focusReached=false;manualUntil=0;
+      Object.keys(loaded).forEach(recolorKey);
+      applyWheelVis(zone);
+      markerLoc.copy(tgtT); markerOn=(zone!=='full');
+      setMini(zone);
+    }
+    function toggleExplode(btn){ exT = exT>0?0:1; if(btn)btn.classList.toggle('on',exT>0); }
+
+    S={start:function(){if(running)return;running=true;raf=requestAnimationFrame(render);},
+       stop:function(){running=false;if(raf)cancelAnimationFrame(raf),raf=0;},
+       focus:focus, toggleExplode:toggleExplode, intro:function(){introT=0;} };
+
+    function projToScreen(wp,w,h){ var v=wp.clone().project(cam); return {x:(v.x*0.5+0.5)*w, y:(-v.y*0.5+0.5)*h, vis:v.z<1}; }
+
+    function render(now){ if(!running)return;
+      var w=canvas.clientWidth,h=canvas.clientHeight;
+      if(w>0&&h>0&&canvas.width!==Math.round(w*renderer.getPixelRatio())){cam.aspect=w/h;cam.updateProjectionMatrix();renderer.setSize(w,h,false);if(composer)composer.setSize(w,h);}
+      az+=(azT-az)*0.09;pol+=(polT-pol)*0.09;dist+=(distT-dist)*0.09;target.lerp(tgtT,0.09);
+      if(Math.abs(az-azT)<0.02)focusReached=true;
+      if(focusReached&&!drag&&now>manualUntil)azT+=0.0028;
+      applyCam();
+      var t=now*0.001;
+      // intro materialization 0->1
+      if(introT<1){ introT=Math.min(1,introT+0.018); }
+      var flk=1.0; if(Math.random()<0.04) flk=0.7+Math.random()*0.3; // glitch flicker
+      var mat=introT;
+      for(var i=0;i<holos.length;i++){holos[i].uniforms.uTime.value=t;holos[i].uniforms.uFlk.value=flk*mat;}
+      for(var j=0;j<lineMats.length;j++){lineMats[j].opacity=(lineMats[j].userData&&0)||lineMats[j].opacity;}
+      // explode
+      exCur+=(exT-exCur)*0.12; var L=(MB.max.z-MB.min.z);
+      for(var k in loaded){(loaded[k]||[]).forEach(function(o){if(o.userData.base){o.position.copy(o.userData.base).addScaledVector(o.userData.dir, exCur*L*0.35);}});}
+      // radar ring + scan
+      if(ring)ring.rotation.z+=0.01;
+      if(scanPlane){var span=(MB.max.y-MB.min.y);scanPlane.position.y=MB.min.y + ((Math.sin(t*0.6)*0.5+0.5))*span; scanPlane.material.opacity=0.05+0.04*Math.abs(Math.sin(t*0.6));}
+      // render
+      if(composer){ try{composer.render();}catch(e){ composer=null; renderer.render(scene,cam); } } else renderer.render(scene,cam);
+      // mini
+      if(miniReady&&miniWrap.classList.contains('on')&&miniObj){miniObj.rotation.y+=0.02;miniR.render(miniScene,miniCam);}
+      // hotspots (overview only)
+      var overview=(curZone==='full'||curZone==null);
+      HOTSPOTS.forEach(function(z){var d=hotEls[z];if(!d)return;var f=FOCUS[z];var wp=new THREE.Vector3(f[3][0]*MB.max.x,MB.min.y+f[3][1]*(MB.max.y-MB.min.y),f[3][2]*MB.max.z);CAR.localToWorld(wp);var pr=projToScreen(wp,w,h);
+        if(overview&&pr.vis){d.style.display='block';d.style.left=pr.x+'px';d.style.top=pr.y+'px';}else d.style.display='none';});
+      // tag
+      if(markerOn&&MB){var wp2=new THREE.Vector3(markerLoc.x,markerLoc.y,markerLoc.z);CAR.localToWorld(wp2);var pr2=projToScreen(wp2,w,h);if(pr2.vis){tag.style.left=pr2.x+'px';tag.style.top=pr2.y+'px';tag.classList.add('on');}else tag.classList.remove('on');}
+      else tag.classList.remove('on');
+      raf=requestAnimationFrame(render);
+    }
+
+    loader.load((window.CAR_ASSETS_BASE||'')+window.CAR_BODY_URL, function(g){
+      var m=g.scene; var b0=new THREE.Box3().setFromObject(m); var sz=b0.getSize(new THREE.Vector3()); var ctr=b0.getCenter(new THREE.Vector3());
+      var s=3.6/Math.max(sz.x,sz.y,sz.z); m.scale.setScalar(s);
+      var b1=new THREE.Box3().setFromObject(m); var c1=b1.getCenter(new THREE.Vector3());
+      m.position.x-=c1.x;m.position.z-=c1.z;m.position.y-=b1.min.y;
+      applyHolo(m,false,0x5fd3d0); CAR.add(m);
+      MB=new THREE.Box3().setFromObject(m);
+      baseDist=Math.max(MB.max.x-MB.min.x,MB.max.z-MB.min.z)*1.1; distT=baseDist*1.35; dist=baseDist*1.8;
+      target.set(0,(MB.min.y+(MB.max.y-MB.min.y)*0.5),0); tgtT.copy(target);
+      buildStudio(); loadAll(); buildExtra();
+      onReady&&onReady();
+    }, undefined, function(e){console.error('body load',e);onErr&&onErr();});
+  }
+
+  function fallback(){ if(document.getElementById('cfg-fb'))return; var panel=document.getElementById('cfg-panel'); canvas.style.display='none';
+    panel.insertAdjacentHTML('afterbegin','<div id="cfg-fb" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8fe0ec;font:700 15px \'Quicksand\',system-ui,sans-serif;text-align:center;padding:24px">La vue 3D (WebGL) n\u2019a pas pu d\u00e9marrer sur ce navigateur.<br>Activez l\u2019acc\u00e9l\u00e9ration mat\u00e9rielle ou essayez un autre navigateur/appareil.<br>Vos services restent accessibles dans la liste.</div>');
+  }
+
+  if(document.readyState!=='loading') build(); else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
+<script>
+(function(){
+  function go(){
+    var map={fr:'FR',en:'EN',ru:'RU',uk:'UA'};
+    document.querySelectorAll('.lang-btn[data-lang]').forEach(function(b){
+      if(b.querySelector('.lang-code')) return;
+      var code=map[b.getAttribute('data-lang')]; if(!code) return;
+      b.style.flexDirection='column'; b.style.alignItems='center'; b.style.gap='2px';
+      var s=document.createElement('span'); s.className='lang-code'; s.textContent=code;
+      s.style.cssText='font:700 9px/1 \'Quicksand\',system-ui,sans-serif;letter-spacing:.5px;color:#C9CDD3';
+      b.appendChild(s);
+    });
+  }
+  if(document.readyState!=='loading') go(); else document.addEventListener('DOMContentLoaded',go);
+})();
+</script>
 </body>
 </html>
