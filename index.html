@@ -655,9 +655,13 @@ Samedi : sur rendez-vous</span></p>
 })();
 </script>
 <style>
-#cfg-full{position:fixed;inset:0;z-index:5000;display:none;background:rgba(5,6,9,.72);color:#F5F4EE}
-#cfg-full.on{display:block}
-#cfg-panel{position:absolute;left:3%;right:3%;top:72px;bottom:64px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 120% at 50% 18%,#0e1118 0%,#07090d 55%,#04050a 100%);box-shadow:0 24px 70px rgba(0,0,0,.65)}
+#cfg-full{position:absolute;inset:0;z-index:0;color:#F5F4EE}
+#cfg-panel{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 120% at 50% 22%,#0e1118 0%,#07090d 55%,#04050a 100%)}
+#cfg-top,#cfg-nav,#cfg-info,#cfg-hint,#cfg-mini,.cfg-hot{display:none!important}
+[data-page="services"]{position:relative;min-height:90vh}
+[data-page="services"]>*:not(#cfg-full){position:relative;z-index:1}
+[data-page="services"] .card{background:rgba(15,17,23,.46)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(244,123,32,.22)!important;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+[data-page="services"] .card:hover{background:rgba(22,24,30,.6)!important;border-color:rgba(244,123,32,.5)!important}
 #cfg-canvas{display:block;width:100%;height:100%;touch-action:none}
 #cfg-mini{position:absolute;right:16px;top:64px;width:148px;height:116px;border:1px solid #2a3340;border-radius:12px;background:rgba(8,10,14,.85);z-index:3;display:none;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 #cfg-mini.on{display:block}
@@ -694,8 +698,8 @@ Samedi : sur rendez-vous</span></p>
 .cfg-hot:hover{background:rgba(244,123,32,.6)}
 @keyframes cfgPulse{0%{box-shadow:0 0 0 0 rgba(244,123,32,.5)}70%{box-shadow:0 0 0 12px rgba(244,123,32,0)}100%{box-shadow:0 0 0 0 rgba(244,123,32,0)}}
 .svc-clk{cursor:pointer;transition:border-color .2s,box-shadow .2s}
-.svc-clk.sel{border-color:#F47B20 !important;box-shadow:0 0 0 1px #F47B20,0 0 18px rgba(244,123,32,.35)}
-@media(max-width:620px){#cfg-panel{left:2%;right:2%;top:52px;bottom:14px}#cfg-nav{top:52px;bottom:auto;left:8px;right:8px;transform:none;flex-direction:row;overflow-x:auto;max-height:none;gap:6px;padding:4px 2px;-webkit-overflow-scrolling:touch}.cfg-nav-b{flex:0 0 auto;font-size:12px;padding:8px 11px}#cfg-info{left:10px;right:10px;width:auto;bottom:10px;padding:12px 13px}#cfg-info h3{font-size:17px}#cfg-info p{font-size:13px;margin-bottom:10px}#cfg-top{padding:10px 12px}#cfg-hint,#cfg-mini{display:none!important}}
+.svc-clk.sel{border-color:#F47B20 !important;box-shadow:0 0 0 1px #F47B20,0 0 24px rgba(244,123,32,.45) !important;background:rgba(30,21,10,.62)!important}
+@media(max-width:620px){[data-page="services"]{min-height:72vh}}
 </style>
 <script>
 window.CAR_ASSETS_BASE = window.CAR_ASSETS_BASE || "";
@@ -752,9 +756,9 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     starter:{f:'part-starter.glb', s:0.1, p:[0.16,0.3,0.46]},
     expansiontank:{f:'part-expansiontank.glb', s:0.09, p:[-0.32,0.44,0.74]}
   };
-  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator','starter'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel','axle','steeringcolumn'],brakes:['brakes','mastercyl'],ac:['ac','radiator','coolingfan','expansiontank'],belt:['belt','gearbox','clutch','driveshaft','cvaxle'],full:[]};
+  var SVC={engine:['engine','airfilter','oilfilter','sparkplugs','exhaust'],battery:['battery','alternator','starter'],wheels:['wheel'],geometry:['suspension','steeringrack','wheel','axle','axlef','steeringcolumn'],brakes:['brakes','mastercyl'],ac:['ac','radiator','coolingfan','expansiontank'],belt:['belt','gearbox','clutch','driveshaft','cvaxle'],full:[]};
   var MINIKEY={engine:'engine',battery:'battery',belt:'gearbox',brakes:'brakes',wheels:'wheel',geometry:'suspension',ac:'ac'};
-  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry',cvaxle:'belt',coolingfan:'ac',mastercyl:'brakes',starter:'battery',expansiontank:'ac',steeringcolumn:'geometry'};
+  var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'engine',sparkplugs:'engine',exhaust:'engine',battery:'battery',alternator:'battery',wheel:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry',axlef:'geometry',cvaxle:'belt',coolingfan:'ac',mastercyl:'brakes',starter:'battery',expansiontank:'ac',steeringcolumn:'geometry'};
   var FOCUS={engine:[0.6,1.02,1.0,[0,0.5,0.5]],battery:[0.95,1.02,0.95,[0.4,0.55,0.45]],belt:[0.5,1.05,0.85,[0,0.5,0.7]],
              brakes:[1.15,1.2,1.0,[0,0.22,0.3]],wheels:[1.2,1.2,1.2,[0,0.3,0]],geometry:[1.25,1.25,1.3,[0.3,0.32,0.4]],
              ac:[-0.5,1.02,0.95,[-0.35,0.45,0.45]],cabin:[-0.55,1.0,1.0,[0,0.5,0.1]],full:[0.7,1.1,1.35,[0,0.5,0]]};
@@ -767,7 +771,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     var page=document.querySelector('[data-page="services"]'); if(!page)return;
     page.querySelectorAll('.card').forEach(function(c){var h=c.querySelector('h3'),p=c.querySelector('p');var z=zoneFor(h?h.textContent:'');
       if(z){c.classList.add('svc-clk');SERVICES.push({zone:z,card:c});
-        c.addEventListener('click',function(ev){if(ev.target.closest('a,button'))return;openCfg(z);});}});
+        c.addEventListener('click',function(ev){if(ev.target.closest('a,button'))return;ensureInit(z);selectZone(z);});}});
     // detect current language from an active flag if any
     try{var af=document.querySelector('[data-lang].active, [data-lang][aria-pressed="true"]'); if(af)lang=af.getAttribute('data-lang');}catch(e){}
     cfgFull=document.createElement('div');cfgFull.id='cfg-full';
@@ -780,19 +784,20 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       +'<div class="btns"><button class="cfg-b3" id="cfg-explode"></button><button class="cfg-b1" id="cfg-devis"></button></div></div>'
       +'<div id="cfg-load"><div id="cfg-spin"></div><div id="cfg-loadtxt"></div></div>'
       +'<div id="cfg-hint"></div></div>';
-    document.body.appendChild(cfgFull);
+    page.insertBefore(cfgFull, page.firstChild);
     canvas=document.getElementById('cfg-canvas');navBox=document.getElementById('cfg-nav');loadEl=document.getElementById('cfg-load');tag=document.getElementById('cfg-tag');miniWrap=document.getElementById('cfg-mini');
     buildNav();
     // hotspots
     HOTSPOTS.forEach(function(z){var d=document.createElement('div');d.className='cfg-hot';d.title=z;d.addEventListener('click',function(){selectZone(z);});document.getElementById('cfg-panel').appendChild(d);hotEls[z]=d;});
     document.getElementById('cfg-close').addEventListener('click',closeCfg);
-    cfgFull.addEventListener('click',function(e){if(e.target===cfgFull)closeCfg();});
         document.getElementById('cfg-devis').addEventListener('click',function(){closeCfg();var d=document.querySelector('[data-go="contact"]');if(d)d.click();});
     document.getElementById('cfg-explode').addEventListener('click',function(){if(S)S.toggleExplode(this);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cfgFull.classList.contains('on'))closeCfg();});
     document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(cfgFull.classList.contains('on'))closeCfg();});});
     // language switch -> refresh labels
     document.querySelectorAll('[data-lang]').forEach(function(f){f.addEventListener('click',function(){lang=f.getAttribute('data-lang')||lang;setTimeout(applyLang,80);});});
+    var _sp=document.querySelector('[data-page="services"]');
+    if(_sp){var _ob=new MutationObserver(function(){ if(!_sp.hasAttribute('hidden')){ensureInit();if(S)S.start();} else {if(S)S.stop();} });_ob.observe(_sp,{attributes:true,attributeFilter:['hidden']}); if(!_sp.hasAttribute('hidden'))ensureInit();}
     applyLang();
   }
   function buildNav(){
@@ -815,28 +820,17 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
   function sc(src,cb,err){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=err;document.head.appendChild(s);}
   function seq(list,done,err){(function nx(i){ if(i>=list.length){done();return;} sc(list[i],function(){nx(i+1);},err); })(0);}
 
-  function openCfg(zone){
-    scrollY=window.scrollY||window.pageYOffset||0;
-    cfgFull.classList.add('on');window.scrollTo(0,0);document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
-    try{if(!(history.state&&history.state.as51cfg))history.pushState({as51cfg:1},'');}catch(e){}
-    if(threeState===2){S.start();S.intro();selectZone(zone);return;}
-    if(threeState===3){selectZone(zone);return;}
-    loadEl.classList.add('on');pending=zone;
-    if(threeState===0){threeState=1;
-      if(!window.WebGLRenderingContext && !window.WebGL2RenderingContext){onFail();return;}
-      function go(){ try{buildScene(function(){threeState=2;loadEl.classList.remove('on');S.start();S.intro();selectZone(pending);},onFail);}catch(e){console.error(e);onFail();} }
-      // Essentiel d'abord : three.js + GLTFLoader. Le bloom est optionnel (best-effort).
-      seq([B+'build/three.min.js', B+'examples/js/loaders/GLTFLoader.js', B+'examples/js/loaders/DRACOLoader.js'], function(){
-        seq([B+'examples/js/shaders/CopyShader.js',
-             B+'examples/js/shaders/LuminosityHighPassShader.js',
-             B+'examples/js/postprocessing/EffectComposer.js',
-             B+'examples/js/postprocessing/RenderPass.js',
-             B+'examples/js/postprocessing/ShaderPass.js',
-             B+'examples/js/postprocessing/UnrealBloomPass.js'], go, go);
-      }, onFail);
-    }
+  function ensureInit(zone){
+    if(zone)pending=zone;
+    if(threeState>=2 || threeState===1) return;
+    threeState=1; loadEl.classList.add('on');
+    if(!window.WebGLRenderingContext && !window.WebGL2RenderingContext){onFail();return;}
+    function go(){ try{buildScene(function(){threeState=2;loadEl.classList.remove('on');S.start();S.intro();S.focus('full');if(pending&&pending!=='full')S.highlight(pending);},onFail);}catch(e){console.error(e);onFail();} }
+    seq([B+'build/three.min.js', B+'examples/js/loaders/GLTFLoader.js', B+'examples/js/loaders/DRACOLoader.js'], function(){
+      seq([B+'examples/js/shaders/CopyShader.js',B+'examples/js/shaders/LuminosityHighPassShader.js',B+'examples/js/postprocessing/EffectComposer.js',B+'examples/js/postprocessing/RenderPass.js',B+'examples/js/postprocessing/ShaderPass.js',B+'examples/js/postprocessing/UnrealBloomPass.js'], go, go);
+    }, onFail);
   }
-  function onFail(){threeState=3;loadEl.classList.remove('on');fallback();selectZone(pending);}
+  function onFail(){threeState=3;loadEl.classList.remove('on');fallback();if(pending)selectZone(pending);}
   function closeCfg(fromPop){cfgFull.classList.remove('on');document.documentElement.style.overflow='';document.body.style.overflow='';window.scrollTo(0,scrollY);if(S)S.stop();if(!fromPop){try{if(history.state&&history.state.as51cfg)history.back();}catch(e){}}}
   window.addEventListener('popstate',function(){if(cfgFull&&cfgFull.classList.contains('on'))closeCfg(true);});
 
@@ -846,7 +840,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     navBox.querySelectorAll('.cfg-nav-b').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-z')===zone);});
     SERVICES.forEach(function(x){x.card.classList.toggle('sel',x.zone===zone);});
     if(tag)tag.textContent=t.L[zone]||'';
-    if(S)S.focus(zone);
+    if(S)S.highlight(zone);
   }
 
   function holoMat(THREE,strong,colorHex){
@@ -897,6 +891,8 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     function fit(obj,targetLen){ var bb=new THREE.Box3().setFromObject(obj); var sz=bb.getSize(new THREE.Vector3()); var s=targetLen/Math.max(sz.x,sz.y,sz.z); obj.scale.setScalar(s); }
     function recolorKey(key){ var strong=!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0); var hex=strong?0xF47B20:0x5fd3d0; (loaded[key]||[]).forEach(function(o){colorPart(o,hex,strong);}); }
     function applyWheelVis(zone){ if(loaded['wheel'])loaded['wheel'].forEach(function(o){o.visible=true;}); }
+    function keyInAnySvc(k){ for(var z in SVC){ if((SVC[z]||[]).indexOf(k)>=0) return true; } return false; }
+    function applyVisibility(zone){ Object.keys(loaded).forEach(function(key){ if(key==='wheel')return; var vis=!!(zone&&(SVC[zone]||[]).indexOf(key)>=0); (loaded[key]||[]).forEach(function(o){o.visible=vis;}); }); }
     function loadPart(key){
       var cfg=P[key]; if(!cfg||loaded[key])return; loaded[key]=[];
       loader.load((window.CAR_ASSETS_BASE||'')+cfg.f, function(g){
@@ -926,10 +922,11 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
           CAR.add(piv); loaded[key].push(piv);
         }
         recolorKey(key); applyWheelVis(curZone);
+        if(key!=='wheel'){var _v=!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0);(loaded[key]||[]).forEach(function(o){o.visible=_v;});}
         if(miniReady && key===miniWantKey){ buildMini(g, cfg); }
       }, undefined, function(e){console.warn('part',key,e);});
     }
-    function loadAll(){ Object.keys(P).forEach(function(k){ if(P[k].wheels)return; loadPart(k); }); }
+    function loadAll(){ Object.keys(P).forEach(function(k){ if(P[k].wheels)return; if(!keyInAnySvc(k))return; loadPart(k); }); }
     function buildExtra(){ /* portes réelles dans la carrosserie — plus de tracé procédural */ }
 
     // ---- MINI textured preview renderer ----
@@ -981,20 +978,21 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     canvas.addEventListener('touchend',function(){pinch=0;});
     var markerLoc=new THREE.Vector3(), markerOn=false, introT=0;
 
+    function highlight(zone){ if(!MB)return; var f=FOCUS[zone]||FOCUS.full; curZone=zone;
+      Object.keys(loaded).forEach(recolorKey); applyWheelVis(zone); applyVisibility(zone);
+      var tc=f[3]; markerLoc.set(tc[0]*MB.max.x, MB.min.y+tc[1]*(MB.max.y-MB.min.y), tc[2]*MB.max.z);
+      markerOn=!!(zone&&zone!=='full'); setMini(zone);
+    }
     function focus(zone){ if(!MB)return; var f=FOCUS[zone]||FOCUS.full;
       azT=f[0];polT=f[1];distT=baseDist*f[2];var tc2=f[3];
       tgtT.set(tc2[0]*MB.max.x, MB.min.y+tc2[1]*(MB.max.y-MB.min.y), tc2[2]*MB.max.z);
-      focusReached=false;manualUntil=0;
-      Object.keys(loaded).forEach(recolorKey);
-      applyWheelVis(zone);
-      markerLoc.copy(tgtT); markerOn=(zone!=='full');
-      setMini(zone);
+      focusReached=false;manualUntil=0; highlight(zone);
     }
     function toggleExplode(btn){ exT = exT>0?0:1; if(btn)btn.classList.toggle('on',exT>0); }
 
     S={start:function(){if(running)return;running=true;raf=requestAnimationFrame(render);},
        stop:function(){running=false;if(raf)cancelAnimationFrame(raf),raf=0;},
-       focus:focus, toggleExplode:toggleExplode, intro:function(){introT=0;} };
+       focus:focus, highlight:highlight, toggleExplode:toggleExplode, intro:function(){introT=0;} };
 
     function projToScreen(wp,w,h){ var v=wp.clone().project(cam); return {x:(v.x*0.5+0.5)*w, y:(-v.y*0.5+0.5)*h, vis:v.z<1}; }
 
@@ -1003,7 +1001,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
       if(w>0&&h>0&&canvas.width!==Math.round(w*renderer.getPixelRatio())){cam.aspect=w/h;cam.updateProjectionMatrix();renderer.setSize(w,h,false);if(composer)composer.setSize(w,h);}
       az+=(azT-az)*0.09;pol+=(polT-pol)*0.09;dist+=(distT-dist)*0.09;target.lerp(tgtT,0.09);
       if(Math.abs(az-azT)<0.02)focusReached=true;
-      if(focusReached&&!drag&&now>manualUntil)azT+=0.0028;
+      if(!drag&&now>manualUntil)azT+=0.0028;
       applyCam();
       var t=now*0.001;
       // intro materialization 0->1
@@ -1056,7 +1054,15 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
         ax.userData.hmats=[ax.material];ax.userData.lmats=[];ax.position.copy(a).lerp(b,0.5);ax.rotation.z=Math.PI/2;
         ax.userData.partKey='axle';ax.userData.base=ax.position.clone();ax.userData.dir=new THREE.Vector3(0,0,-1);
         CAR.add(ax);loaded['axle']=[ax];}
-      buildStudio(); loadAll(); buildExtra(); recolorKey('wheel'); if(loaded['axle'])recolorKey('axle');
+      // barre stabilisatrice avant reliant les deux roues avant
+      var fl=m.getObjectByName('WHEEL_FL'),fr=m.getObjectByName('WHEEL_FR');
+      if(fl&&fr){var a2=new THREE.Box3().setFromObject(fl).getCenter(new THREE.Vector3());var b2=new THREE.Box3().setFromObject(fr).getCenter(new THREE.Vector3());
+        CAR.worldToLocal(a2);CAR.worldToLocal(b2);var len2=a2.distanceTo(b2);
+        var axf=new THREE.Mesh(new THREE.CylinderGeometry(len2*0.024,len2*0.024,len2*0.9,14),holoMat(THREE,false,0x5fd3d0));
+        axf.userData.hmats=[axf.material];axf.userData.lmats=[];axf.position.copy(a2).lerp(b2,0.5);axf.position.y+=0.06*(MB.max.y-MB.min.y);axf.rotation.z=Math.PI/2;
+        axf.userData.partKey='axlef';axf.userData.base=axf.position.clone();axf.userData.dir=new THREE.Vector3(0,0,1);
+        CAR.add(axf);loaded['axlef']=[axf];}
+      buildStudio(); loadAll(); buildExtra(); recolorKey('wheel'); if(loaded['axle'])recolorKey('axle'); if(loaded['axlef'])recolorKey('axlef');
       onReady&&onReady();
     }, undefined, function(e){console.error('body load',e);onErr&&onErr();});
   }
