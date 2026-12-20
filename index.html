@@ -609,5 +609,249 @@ Samedi : sur rendez-vous</span></p>
   }, true);
 })();
 </script>
+<style>
+#cfg-full{position:fixed;inset:0;z-index:5000;display:none;background:rgba(9,10,13,.5);color:#13161b}
+#cfg-full.on{display:block}
+#cfg-panel{position:absolute;left:3%;right:3%;top:72px;bottom:64px;border-radius:18px;overflow:hidden;background:radial-gradient(130% 110% at 50% 26%,#eef1f4 0%,#ccd2d8 48%,#9aa1a9 100%);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+#cfg-canvas{display:block;width:100%;height:100%;touch-action:none}
+#cfg-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;pointer-events:none;z-index:3}
+#cfg-brand{font-family:'Anton','Oswald',sans-serif;font-style:italic;letter-spacing:.5px;color:#15181d;font-size:clamp(15px,3vw,21px)}
+#cfg-brand b{color:#F47B20}
+#cfg-top .r{display:flex;gap:9px;pointer-events:auto}
+.cfg-ico{background:rgba(255,255,255,.8);border:1px solid #aab1b9;color:#15181d;border-radius:10px;height:40px;min-width:40px;padding:0 12px;font:700 13px/40px 'Quicksand',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(3px)}
+.cfg-ico:hover{border-color:#F47B20;color:#F47B20}
+#cfg-nav{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:3;max-height:78%;overflow:auto;padding:4px}
+.cfg-nav-b{background:rgba(18,20,25,.9);border:1px solid #3a3f49;border-radius:10px;padding:9px 13px;font:700 13px/1.15 'Quicksand',system-ui,sans-serif;color:#F5F4EE;cursor:pointer;text-align:left;white-space:nowrap;backdrop-filter:blur(3px)}
+.cfg-nav-b:hover{border-color:#F47B20}
+.cfg-nav-b.sel{background:#F47B20;border-color:#F47B20;color:#fff}
+#cfg-info{position:absolute;right:16px;bottom:16px;width:min(340px,86%);background:rgba(17,20,26,.93);border:1px solid #333a44;border-radius:16px;padding:16px 17px;z-index:3;color:#F5F4EE;box-shadow:0 10px 40px rgba(0,0,0,.4);backdrop-filter:blur(4px)}
+#cfg-info .tag{font:700 11px/1 'Quicksand',system-ui,sans-serif;letter-spacing:1.5px;color:#F9B24D;text-transform:uppercase}
+#cfg-info h3{margin:7px 0 6px;font-family:'Anton','Oswald',sans-serif;font-style:italic;font-size:22px;color:#fff}
+#cfg-info p{margin:0 0 13px;font:14px/1.5 'Quicksand',system-ui,sans-serif;color:#C9CDD3}
+#cfg-info .btns{display:flex;flex-wrap:wrap;gap:8px}
+#cfg-info button{border-radius:9px;padding:10px 13px;font:700 13px/1 'Quicksand',system-ui,sans-serif;cursor:pointer;border:1px solid}
+.cfg-b1{background:#F47B20;border-color:#F47B20;color:#121419}.cfg-b1:hover{background:#ff8c33}
+.cfg-b2{background:transparent;border-color:#3b424d;color:#F5F4EE}.cfg-b2:hover{border-color:#F47B20;color:#F9B24D}
+#cfg-load{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:4;color:#15181d;font:700 15px 'Quicksand',system-ui,sans-serif}
+#cfg-load.on{display:flex}
+#cfg-spin{width:46px;height:46px;border:4px solid rgba(244,123,32,.25);border-top-color:#F47B20;border-radius:50%;animation:cfgSpin 1s linear infinite}
+@keyframes cfgSpin{to{transform:rotate(360deg)}}
+#cfg-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);color:#3a4048;font:12px 'Quicksand',system-ui,sans-serif;pointer-events:none;z-index:2}
+#cfg-tag{position:absolute;pointer-events:none;background:rgba(18,20,25,.92);border:1px solid #F47B20;color:#FFD9A0;font:700 13px 'Quicksand',system-ui,sans-serif;padding:6px 11px;border-radius:9px;white-space:nowrap;box-shadow:0 0 16px rgba(244,123,32,.5);opacity:0;transition:opacity .25s;transform:translate(-50%,-140%);z-index:3}
+#cfg-tag.on{opacity:1}
+.svc-clk{cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.svc-clk.sel{border-color:#F47B20 !important;box-shadow:0 0 0 1px #F47B20,0 0 18px rgba(244,123,32,.35)}
+@media(max-width:620px){#cfg-panel{left:2%;right:2%;top:56px;bottom:48px}#cfg-nav{top:auto;bottom:140px;left:10px;right:10px;transform:none;flex-direction:row;overflow-x:auto;max-height:none}#cfg-info{left:12px;right:12px;width:auto;bottom:10px}#cfg-hint{display:none}}
+</style>
+<script>window.CAR_MODEL_URL = window.CAR_MODEL_URL || "autoservices51-car.glb";
+window.CAR_PART_BATTERY = window.CAR_PART_BATTERY || "part-battery.glb";
+window.CAR_PART_BRAKE = window.CAR_PART_BRAKE || "part-brake.glb";</script>
+<script>
+(function(){
+  var THREE_BASE="https://cdn.jsdelivr.net/npm/three@0.128.0/";
+  var ZMAP=[['entretien et répar','engine'],['entretien et repar','engine'],['vidange','engine'],['diagnostic','battery'],
+    ['pneumatique','wheels'],['géométrie','geometry'],['geometrie','geometry'],['freinage','brakes'],
+    ['climatisation','ac'],['distribution','belt'],['embrayage','belt'],['achat','full'],['vente','full']];
+  var LABELS={engine:'Moteur & circuit d\u2019huile',battery:'Batterie & \u00e9lectronique',wheels:'Roues & pneumatiques',geometry:'G\u00e9om\u00e9trie / trains roulants',brakes:'Freinage \u2014 disques & \u00e9triers',ac:'Climatisation',belt:'Courroie de distribution',full:'V\u00e9hicule complet'};
+  function zoneFor(t){ t=(t||'').toLowerCase(); for(var i=0;i<ZMAP.length;i++) if(t.indexOf(ZMAP[i][0])>=0) return ZMAP[i][1]; return null; }
+  var SERVICES=[], cfgFull,canvas,info,navBox,loadEl,tag, threeState=0, S=null, curZone=null, scrollY=0, pending=null;
+
+  function build(){
+    var page=document.querySelector('[data-page="services"]'); if(!page) return;
+    page.querySelectorAll('.card').forEach(function(c){
+      var h=c.querySelector('h3'),p=c.querySelector('p'); var z=zoneFor(h?h.textContent:'');
+      if(z){ c.classList.add('svc-clk'); SERVICES.push({zone:z,title:h?h.textContent.trim():'',desc:p?p.textContent.trim():'',card:c});
+        c.addEventListener('click',function(ev){ if(ev.target.closest('a,button'))return; openCfg(z); }); }
+    });
+    cfgFull=document.createElement('div'); cfgFull.id='cfg-full';
+    var nav=SERVICES.map(function(s){return '<button class="cfg-nav-b" data-z="'+s.zone+'">'+s.title+'</button>';}).join('');
+    cfgFull.innerHTML='<div id="cfg-panel"><canvas id="cfg-canvas"></canvas><div id="cfg-tag"></div>'
+      +'<div id="cfg-top"><div id="cfg-brand">AUTO SERVICES <b>51</b> \u00b7 Vue technique</div>'
+      +'<div class="r"><button class="cfg-ico" id="cfg-close">\u2715 Fermer</button></div></div>'
+      +'<div id="cfg-nav">'+nav+'</div>'
+      +'<div id="cfg-info"><div class="tag">Service s\u00e9lectionn\u00e9</div><h3 id="cfg-title"></h3><p id="cfg-desc"></p>'
+      +'<div class="btns"><button class="cfg-b1" id="cfg-devis">Demander un devis</button><button class="cfg-b2" id="cfg-discover">D\u00e9couvrir le service</button></div></div>'
+      +'<div id="cfg-load"><div id="cfg-spin"></div><div>Chargement du mod\u00e8le 3D\u2026</div></div>'
+      +'<div id="cfg-hint">Glissez pour tourner \u00b7 molette/pincer pour zoomer \u00b7 \u00c9chap pour fermer</div></div>';
+    document.body.appendChild(cfgFull);
+    canvas=document.getElementById('cfg-canvas'); info=document.getElementById('cfg-info'); navBox=document.getElementById('cfg-nav'); loadEl=document.getElementById('cfg-load'); tag=document.getElementById('cfg-tag');
+    document.getElementById('cfg-close').addEventListener('click',closeCfg);
+    cfgFull.addEventListener('click',function(e){ if(e.target===cfgFull) closeCfg(); });
+    document.getElementById('cfg-discover').addEventListener('click',function(){ var s=curSvc(); closeCfg(); if(s&&s.card){ s.card.scrollIntoView({behavior:'smooth',block:'center'}); s.card.classList.add('sel'); setTimeout(function(){s.card.classList.remove('sel');},2200);} });
+    document.getElementById('cfg-devis').addEventListener('click',function(){ closeCfg(); var d=document.querySelector('[data-go="contact"]'); if(d)d.click(); });
+    navBox.querySelectorAll('.cfg-nav-b').forEach(function(b){ b.addEventListener('click',function(){ selectZone(b.getAttribute('data-z')); }); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cfgFull.classList.contains('on')) closeCfg(); });
+    document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ if(cfgFull.classList.contains('on')) closeCfg(); }); });
+  }
+  function curSvc(){ for(var i=0;i<SERVICES.length;i++) if(SERVICES[i].zone===curZone) return SERVICES[i]; return null; }
+
+  function loadScript(src,cb,err){ var s=document.createElement('script'); s.src=src; s.onload=cb; s.onerror=err; document.head.appendChild(s); }
+  function loadStack(done,err){ loadScript(THREE_BASE+'build/three.min.js',function(){ loadScript(THREE_BASE+'examples/js/environments/RoomEnvironment.js',function(){ loadScript(THREE_BASE+'examples/js/loaders/GLTFLoader.js',done,err); },err); },err); }
+
+  function openCfg(zone){
+    scrollY=window.scrollY||window.pageYOffset||0;
+    cfgFull.classList.add('on'); window.scrollTo(0,0); document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
+    if(threeState===2){ if(S)S.start(); selectZone(zone); return; }
+    if(threeState===3){ selectZone(zone); return; }
+    loadEl.classList.add('on'); pending=zone;
+    if(threeState===0){ threeState=1;
+      if(!window.WebGLRenderingContext){ onFail(); return; }
+      loadStack(function(){ try{ buildScene(function(){ threeState=2; loadEl.classList.remove('on'); S.start(); selectZone(pending); }, onFail); }catch(e){ console.error(e); onFail(); } }, onFail);
+    }
+  }
+  function onFail(){ threeState=3; loadEl.classList.remove('on'); fallback(); selectZone(pending); }
+  function closeCfg(){ cfgFull.classList.remove('on'); document.documentElement.style.overflow=''; document.body.style.overflow=''; window.scrollTo(0,scrollY); if(S)S.stop(); }
+
+  function selectZone(zone){ curZone=zone; var s=curSvc();
+    document.getElementById('cfg-title').textContent=s?s.title:''; document.getElementById('cfg-desc').textContent=s?s.desc:'';
+    navBox.querySelectorAll('.cfg-nav-b').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-z')===zone); });
+    SERVICES.forEach(function(x){ x.card.classList.toggle('sel',x.zone===zone); });
+    if(tag){ tag.textContent=LABELS[zone]||''; }
+    if(S) S.focus(zone); else svgSel(zone);
+  }
+
+  // ================= 3D =================
+  function buildScene(onReady,onErr){
+    var THREE=window.THREE;
+    var tc=document.createElement('canvas'); if(!(tc.getContext('webgl')||tc.getContext('experimental-webgl'))) throw new Error('no webgl');
+    var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)?1.3:2));
+    renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+    var scene=new THREE.Scene();
+    var pmrem=new THREE.PMREMGenerator(renderer); scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+    scene.add(new THREE.HemisphereLight(0xffffff,0x9aa0a8,0.35));
+    var key=new THREE.DirectionalLight(0xffffff,1.3); key.position.set(4,7,5); scene.add(key);
+    var fill=new THREE.DirectionalLight(0xdfeaf2,0.5); fill.position.set(-5,3,-2); scene.add(fill);
+    var cam=new THREE.PerspectiveCamera(40,1.6,0.01,200);
+
+    // soft shadow disc under car
+    var shTex=(function(){var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d');var r=g.createRadialGradient(64,64,4,64,64,64);r.addColorStop(0,'rgba(0,0,0,.42)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128);var t=new THREE.CanvasTexture(c);return t;})();
+
+    var root=new THREE.Group(); scene.add(root);
+    var CAR=new THREE.Group(); root.add(CAR);
+    var bodyMats=[], model=null, MB=null, parts={}, markerLoc=new THREE.Vector3();
+
+    // ---- internal components (revealed under x-ray) ----
+    var METAL=function(c){return new THREE.MeshStandardMaterial({color:c||0x9aa1aa,metalness:.9,roughness:.35});};
+    var DARK=function(c){return new THREE.MeshStandardMaterial({color:c||0x26292e,metalness:.6,roughness:.5});};
+    function grp(name){var g=new THREE.Group();g.name=name;g.visible=true;CAR.add(g);parts[name]=g;return g;}
+    function mk(g,geo,mat,x,y,z,rot){var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(rot)m.rotation.set(rot[0],rot[1],rot[2]);g.add(m);return m;}
+
+    function buildInternals(){
+      var bx=MB.max.x, by=MB.max.y, bz=MB.max.z, fy=MB.min.y; var wy=fy+(by-fy)*0.26; // wheel height
+      // ENGINE (front top center)
+      var eg=grp('engine'); var ex=0, ey=fy+(by-fy)*0.4, ez=bz*0.72; var es=bx*0.78;
+      mk(eg,new THREE.BoxGeometry(es*1.2,es*0.7,es*1.0),DARK(0x33373d),ex,ey,ez);
+      mk(eg,new THREE.BoxGeometry(es*0.8,es*0.18,es*0.9),METAL(0x9aa1aa),ex,ey+es*0.42,ez);
+      for(var i=0;i<4;i++) mk(eg,new THREE.CylinderGeometry(es*0.07,es*0.07,es*0.2,12),DARK(0x1a1c20),ex,ey+es*0.55,ez-es*0.34+i*es*0.22);
+      mk(eg,new THREE.CylinderGeometry(es*0.18,es*0.18,es*0.12,16),METAL(0xc7ccd2),ex-es*0.55,ey,ez+es*0.3,[0,0,Math.PI/2]); // pulley
+      mk(eg,new THREE.CylinderGeometry(es*0.14,es*0.14,es*0.2,14),DARK(0x15171a),ex+es*0.5,ey-es*0.2,ez+es*0.2); // oil filter
+      // BATTERY (front right corner)
+      var bg=grp('battery'); var btx=bx*0.5, bty=fy+(by-fy)*0.56, btz=bz*0.55, bs=bx*0.4;
+      mk(bg,new THREE.BoxGeometry(bs,bs*0.8,bs*1.1),new THREE.MeshStandardMaterial({color:0x16181c,metalness:.3,roughness:.6}),btx,bty,btz);
+      mk(bg,new THREE.CylinderGeometry(bs*0.1,bs*0.1,bs*0.22,10),METAL(0xd9a441),btx-bs*0.25,bty+bs*0.5,btz-bs*0.3);
+      mk(bg,new THREE.CylinderGeometry(bs*0.1,bs*0.1,bs*0.22,10),METAL(0xc0c6cc),btx+bs*0.25,bty+bs*0.5,btz-bs*0.3);
+      // TIMING BELT (front of engine)
+      var tg=grp('belt'); var tx=bx*0.05, ty=fy+(by-fy)*0.5, tz=bz*0.9, ts=bx*0.55;
+      mk(tg,new THREE.CylinderGeometry(ts*0.4,ts*0.4,ts*0.12,24),METAL(0xb4bac1),tx,ty+ts*0.35,tz,[0,0,Math.PI/2]);
+      mk(tg,new THREE.CylinderGeometry(ts*0.26,ts*0.26,ts*0.12,24),METAL(0xb4bac1),tx,ty-ts*0.35,tz,[0,0,Math.PI/2]);
+      var pts=[]; for(var a=0;a<=60;a++){var t2=a/60*Math.PI*2; pts.push(new THREE.Vector3(tx+Math.cos(t2)*ts*0.36, ty+Math.sin(t2)*ts*0.55*0.0+ (Math.sin(t2)>0?ts*0.35:-ts*0.35)+Math.cos(t2)*0, tz+0));}
+      // simple belt loop (rounded rect) via two arcs approximated by torus-ish tube
+      var loop=[]; for(var k=0;k<=80;k++){var u=k/80*Math.PI*2; var rx=ts*0.42, ry=ts*0.72; loop.push(new THREE.Vector3(tx+Math.cos(u)*rx, ty+Math.sin(u)*ry, tz+ts*0.09));}
+      mk(tg,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loop,true),90,ts*0.04,6,true),DARK(0x15171a),0,0,0);
+      // WHEEL rings (highlight)
+      var wg=grp('wheels'); var wr=(by-fy)*0.3; var wpos=[[bx*0.92,wy,bz*0.62],[-bx*0.92,wy,bz*0.62],[bx*0.92,wy,-bz*0.6],[-bx*0.92,wy,-bz*0.6]];
+      wpos.forEach(function(w){ var t=new THREE.Mesh(new THREE.TorusGeometry(wr,wr*0.09,10,30),new THREE.MeshBasicMaterial({color:0xF47B20,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false})); t.position.set(w[0],w[1],w[2]); t.rotation.y=Math.PI/2; wg.add(t); });
+      wg.visible=false; parts.geometry=wg; // geometry reuses wheel rings
+      // BRAKES (front wheels: disc+caliper)
+      var kg=grp('brakes');
+      [[bx*0.78,wy,bz*0.62],[-bx*0.78,wy,bz*0.62]].forEach(function(w){ var sgn=w[0]>0?1:-1;
+        mk(kg,new THREE.CylinderGeometry(wr*0.7,wr*0.7,wr*0.12,26),METAL(0xd2d7dc),w[0]-sgn*wr*0.2,w[1],w[2],[0,0,Math.PI/2]);
+        mk(kg,new THREE.BoxGeometry(wr*0.2,wr*0.5,wr*0.3),new THREE.MeshStandardMaterial({color:0xF47B20,metalness:.5,roughness:.4,emissive:0x5e2e0c,emissiveIntensity:.5}),w[0]-sgn*wr*0.2,w[1]+wr*0.18,w[2]);
+      });
+      // AC compressor (front left)
+      var ag=grp('ac'); var as=bx*0.35;
+      mk(ag,new THREE.CylinderGeometry(as*0.5,as*0.5,as*0.9,18),METAL(0x9aa1aa),-bx*0.45,fy+(by-fy)*0.4,bz*0.6,[0,0,Math.PI/2]);
+      mk(ag,new THREE.CylinderGeometry(as*0.38,as*0.38,as*0.14,18),DARK(0x2a2d31),-bx*0.45+as*0.55,fy+(by-fy)*0.4,bz*0.6,[0,0,Math.PI/2]);
+    }
+
+    var ZFOCUS={ // azimuth, polar, distFactor, [targetX,targetYfrac,targetZ]
+      engine:[0.6,1.02,0.95,[0,0.55,0.6]], battery:[0.95,1.02,0.95,[0.5,0.56,0.55]], belt:[0.5,1.08,0.85,[0,0.5,0.95]],
+      brakes:[1.15,1.22,0.85,[0.72,0.3,0.62]], wheels:[1.2,1.2,1.2,[0,0.32,0]], geometry:[1.25,1.26,1.3,[0,0.32,0]],
+      ac:[-0.5,1.02,0.95,[-0.45,0.42,0.58]], full:[0.72,1.1,1.25,[0,0.5,0]] };
+
+    // ---- camera controls (custom orbit) ----
+    var target=new THREE.Vector3(0,0,0), tgtT=new THREE.Vector3(0,0,0);
+    var az=0.7,pol=1.12,dist=6, azT=az,polT=pol,distT=dist, baseDist=6, focusReached=true, manualUntil=0, running=false, raf=0;
+    function applyCam(){var sp=Math.sin(pol);cam.position.set(target.x+dist*sp*Math.sin(az),target.y+dist*Math.cos(pol),target.z+dist*sp*Math.cos(az));cam.lookAt(target);}
+    var drag=false,lx=0,ly=0,pinch=0;
+    canvas.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;try{canvas.setPointerCapture(e.pointerId);}catch(_){} });
+    window.addEventListener('pointerup',function(){drag=false;});
+    window.addEventListener('pointermove',function(e){ if(!drag)return; azT-=(e.clientX-lx)*0.006; polT=Math.max(.5,Math.min(1.42,polT-(e.clientY-ly)*0.005)); lx=e.clientX;ly=e.clientY; manualUntil=performance.now()+4000; focusReached=true; });
+    canvas.addEventListener('wheel',function(e){ e.preventDefault(); distT=Math.max(baseDist*0.55,Math.min(baseDist*2.2,distT*(1+e.deltaY*0.0012))); },{passive:false});
+    canvas.addEventListener('touchmove',function(e){ if(e.touches.length===2){var dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;var d=Math.sqrt(dx*dx+dy*dy); if(pinch)distT=Math.max(baseDist*0.55,Math.min(baseDist*2.2,distT*(pinch/d))); pinch=d; e.preventDefault();} },{passive:false});
+    canvas.addEventListener('touchend',function(){pinch=0;});
+
+    function focus(zone){ var f=ZFOCUS[zone]||ZFOCUS.full; if(!MB){return;}
+      azT=f[0];polT=f[1];distT=baseDist*f[2]; var tc2=f[3];
+      tgtT.set(tc2[0]*MB.max.x, MB.min.y+(MB.max.y-MB.min.y)*tc2[1], tc2[2]*MB.max.z);
+      focusReached=false; manualUntil=0;
+      var rings=(zone==='wheels'||zone==='geometry'); if(parts.wheels) parts.wheels.visible=rings;
+      markerLoc.set(tgtT.x,tgtT.y,tgtT.z);
+    }
+    function reset(){ var f=ZFOCUS.full; azT=f[0];polT=f[1];distT=baseDist*f[2]; tgtT.set(0,(MB.min.y+(MB.max.y-MB.min.y)*0.5),0); focusReached=false; if(parts.wheels) parts.wheels.visible=false; }
+
+    var intro=0;
+    function render(now){ if(!running)return;
+      var w=canvas.clientWidth,h=canvas.clientHeight;
+      if(w>0&&h>0&&canvas.width!==Math.round(w*renderer.getPixelRatio())){cam.aspect=w/h;cam.updateProjectionMatrix();renderer.setSize(w,h,false);}
+      az+=(azT-az)*0.09; pol+=(polT-pol)*0.09; dist+=(distT-dist)*0.09; target.lerp(tgtT,0.09);
+      if(Math.abs(az-azT)<0.02) focusReached=true;
+      if(focusReached&&!drag&&now>manualUntil) azT+=0.0026;
+      applyCam();
+      if(intro<1){ intro=Math.min(1,intro+0.03); CAR.scale.setScalar(0.92+0.08*intro); CAR.rotation.y=(1-intro)*0.5; }
+      var ph=0.5+0.5*Math.sin(now*0.005);
+      bodyMats.forEach(function(m){ if(m.userData.tOp!=null){ m.opacity+=((m.userData.tOp)-m.opacity)*0.12; m.transparent=(m.opacity<0.99); } });
+      ['engine','battery','belt','brakes','ac'].forEach(function(key){ var g=parts[key]; if(!g)return; var on=(key===curZone); g.traverse(function(n){ if(n.isMesh&&n.material&&n.material.emissive){ if(on){ n.material.emissive.setHex(0xF47B20); n.material.emissiveIntensity=0.3+0.5*ph; } else { n.material.emissive.setHex(0x000000); } } }); });
+      // marker + tag
+      if(curZone&&MB){ var wp=new THREE.Vector3(markerLoc.x,markerLoc.y,markerLoc.z); CAR.localToWorld(wp); var v=wp.clone().project(cam);
+        if(v.z<1){ tag.style.left=((v.x*0.5+0.5)*w)+'px'; tag.style.top=((-v.y*0.5+0.5)*h)+'px'; tag.classList.add('on'); } else tag.classList.remove('on'); }
+      renderer.render(scene,cam); raf=requestAnimationFrame(render);
+    }
+    function loadPart(name,url,target,pos,rot){ try{ new THREE.GLTFLoader().load(url,function(g){ var o=g.scene; var bb=new THREE.Box3().setFromObject(o); var sz=bb.getSize(new THREE.Vector3()); var ctr=bb.getCenter(new THREE.Vector3()); var s=target/Math.max(sz.x,sz.y,sz.z); o.scale.setScalar(s); if(rot)o.rotation.set(rot[0],rot[1],rot[2]); var bb2=new THREE.Box3().setFromObject(o); var c2=bb2.getCenter(new THREE.Vector3()); o.position.set(pos[0]-c2.x,pos[1]-c2.y,pos[2]-c2.z); o.name='GLB_'+name; if(parts[name]){ parts[name].visible=false; parts[name].userData.replaced=true; } CAR.add(o); parts[name+'_glb']=o; },undefined,function(e){ console.warn('part '+name+' load failed',e); }); }catch(e){} }
+    S={ start:function(){if(running)return;running=true;raf=requestAnimationFrame(render);}, stop:function(){running=false;if(raf)cancelAnimationFrame(raf),raf=0;}, focus:focus, reset:reset };
+
+    // ---- load model ----
+    var loader=new THREE.GLTFLoader();
+    loader.load(window.CAR_MODEL_URL, function(g){
+      model=g.scene;
+      var b0=new THREE.Box3().setFromObject(model); var sz=b0.getSize(new THREE.Vector3()); var ctr=b0.getCenter(new THREE.Vector3());
+      var s=3.6/Math.max(sz.x,sz.y,sz.z); model.scale.setScalar(s);
+      var b1=new THREE.Box3().setFromObject(model); var ctr1=b1.getCenter(new THREE.Vector3());
+      model.position.x-=ctr1.x; model.position.z-=ctr1.z; model.position.y-=b1.min.y; // ground at 0, centered
+      model.traverse(function(n){ if(n.isMesh){ n.material.transparent=true; n.material.depthWrite=false; n.material.side=THREE.DoubleSide; n.material.opacity=0.28; if(n.material.color)n.material.color.setHex(0x2b303a); n.material.userData={op:0.28,tOp:0.28}; bodyMats.push(n.material);} });
+      CAR.add(model);
+      MB=new THREE.Box3().setFromObject(model);
+      baseDist=Math.max(MB.max.x-MB.min.x,MB.max.z-MB.min.z)*1.1; distT=baseDist*1.25; dist=baseDist*1.7;
+      target.set(0,(MB.min.y+(MB.max.y-MB.min.y)*0.5),0); tgtT.copy(target);
+      // shadow
+      var sh=new THREE.Mesh(new THREE.PlaneGeometry((MB.max.x-MB.min.x)*2.2,(MB.max.z-MB.min.z)*1.8),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false})); sh.rotation.x=-Math.PI/2; sh.position.y=MB.min.y+0.002; root.add(sh);
+      buildInternals();
+      loadPart('battery', window.CAR_PART_BATTERY, (MB.max.y-MB.min.y)*0.34, [MB.max.x*0.5, MB.min.y+(MB.max.y-MB.min.y)*0.5, MB.max.z*0.55], [0,0,0]);
+      loadPart('brakes', window.CAR_PART_BRAKE, (MB.max.y-MB.min.y)*0.6, [MB.max.x*0.92, MB.min.y+(MB.max.y-MB.min.y)*0.27, MB.max.z*0.62], [0,0,0]);
+      onReady&&onReady();
+    }, undefined, function(err){ console.error('GLB load failed',err); onErr&&onErr(); });
+  }
+
+  // ---- fallback ----
+  function fallback(){ if(document.getElementById('cfg-svg'))return;
+    var panel=document.getElementById('cfg-panel'); canvas.style.display='none';
+    panel.insertAdjacentHTML('afterbegin','<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#2a2f36;font:700 15px \'Quicksand\',system-ui,sans-serif;text-align:center;padding:24px">La vue 3D n\u2019est pas disponible sur cet appareil.<br>Vos services restent accessibles dans la liste.</div><div id="cfg-svg"></div>');
+  }
+  function svgSel(){}
+
+  if(document.readyState!=='loading') build(); else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
 </body>
 </html>
