@@ -50,19 +50,24 @@ a{color:#F47B20;text-decoration:none}a:hover{color:#FF9A4D}
 /* "Demande de devis" : jamais sur desktop, seulement dans le tiroir mobile */
 .only-mobile{display:none !important}
 @media (max-width:760px){
-  /* enlève le filigrane logo en fond */
-  main.wm{background-image:none !important}
+  /* enlève le filigrane logo en fond uniquement sur Contact */
+  .app:has([data-page="contact"]:not([hidden])) main.wm{background-image:none !important}
 
   /* HERO : l'image couvre tout l'écran */
-  [data-page="accueil"] .hero{min-height:calc(100svh - 86px) !important}
+  [data-page="accueil"] .hero{min-height:100% !important;height:100% !important}
+  [data-page="accueil"] .hero>div, [data-page="accueil"] .hero section{gap:10px !important}
 
   /* pages plein écran (comme desktop) */
+  .app:has([data-page="accueil"]:not([hidden])),
   .app:has([data-page="services"]:not([hidden])),
   .app:has([data-page="tarifs"]:not([hidden])),
+  .app:has([data-page="vehicules"]:not([hidden])),
   .app:has([data-page="contact"]:not([hidden])),
   .app:has([data-page="devis"]:not([hidden])){height:100svh !important;min-height:100svh !important;overflow:hidden !important}
+  .app:has([data-page="accueil"]:not([hidden]))>main,
   .app:has([data-page="services"]:not([hidden]))>main,
   .app:has([data-page="tarifs"]:not([hidden]))>main,
+  .app:has([data-page="vehicules"]:not([hidden]))>main,
   .app:has([data-page="contact"]:not([hidden]))>main,
   .app:has([data-page="devis"]:not([hidden]))>main{overflow:hidden !important;flex:1 1 auto !important;min-height:0 !important}
 
@@ -71,9 +76,11 @@ a{color:#F47B20;text-decoration:none}a:hover{color:#FF9A4D}
 
   /* NOS SERVICES : voiture visible + menu sur un écran */
   [data-page="services"]{height:100% !important;min-height:0 !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;justify-content:center !important}
-  [data-page="services"]>section{padding:56px 10px 10px !important}
+  [data-page="services"]>section{padding:52px 10px 20px !important}
   [data-page="services"] button:has([data-i18n="btnQuote"]){display:none !important}
   [data-page="services"] .svc-grid{grid-template-columns:1fr 1fr !important;gap:7px !important}
+  [data-page="services"] .svc-grid .card:last-child{grid-column:1 / -1 !important;align-items:center !important;text-align:center !important}
+  [data-page="services"] .svc-grid .card:last-child p{-webkit-line-clamp:1 !important}
   [data-page="services"] .card{padding:9px 10px !important;border-radius:9px !important;gap:9px !important;align-items:center !important}
   [data-page="services"] .card svg{width:20px !important;height:20px !important}
   [data-page="services"] .card h3{font-size:12px !important;margin:0 !important;line-height:1.12 !important}
@@ -98,11 +105,27 @@ a{color:#F47B20;text-decoration:none}a:hover{color:#FF9A4D}
 
   /* CONTACT : infos seules, centrées, un écran */
   [data-page="contact"]{height:100% !important;overflow:hidden !important}
-  [data-page="contact"]>section{padding:54px 16px 12px !important;gap:14px !important;justify-content:center !important}
+  [data-page="contact"]>section{padding:46px 16px 8px !important;gap:9px !important;justify-content:center !important}
+  [data-page="contact"] div[style*="1 1 400px"]{gap:11px !important}
+  [data-page="contact"] a img[alt]{width:38px !important;height:38px !important}
   [data-page="contact"] p:has([data-i18n="contactKicker"]){display:none !important}
   [data-page="contact"] form{display:none !important}
-  [data-page="contact"] div:has(>[title^="Localisation"]){display:none !important}
-  [data-page="contact"] h2{font-size:34px !important}
+  [data-page="contact"] div:has(>[title^="Localisation"]){flex:1 1 100% !important;min-height:96px !important;height:96px !important}
+  [data-page="contact"] [title^="Localisation"]{min-height:96px !important;height:96px !important}
+  [data-page="contact"] h2{font-size:30px !important}
+
+
+  /* NOS VEHICULES : un seul écran + blocs translucides (comme services) */
+  [data-page="vehicules"]{height:100% !important;overflow:hidden !important}
+  [data-page="vehicules"]>section{padding:52px 16px 14px !important;gap:12px !important;justify-content:center !important}
+  [data-page="vehicules"] h2{font-size:32px !important}
+  [data-page="vehicules"] [data-i18n="vehIntro"]{font-size:13.5px !important;line-height:1.45 !important}
+  [data-page="vehicules"] [data-i18n="vehIntro"]{display:block}
+  [data-page="vehicules"] div[style*="background: #181B21"]{background:rgba(14,16,22,.42) !important;backdrop-filter:blur(7px) !important;-webkit-backdrop-filter:blur(7px) !important;border:1px solid rgba(244,123,32,.28) !important;padding:14px 16px !important;gap:8px !important}
+  [data-page="vehicules"] div[style*="background: #181B21"] h3{font-size:17px !important}
+  [data-page="vehicules"] div[style*="background: #181B21"] p{font-size:12px !important;line-height:1.4 !important}
+  [data-page="vehicules"] div[style*="background: #181B21"] svg{width:26px !important;height:26px !important}
+  [data-page="vehicules"] [data-i18n="callPre"],[data-page="vehicules"] [data-i18n="callPost"]{font-size:12px !important}
 
   /* DEMANDE DE DEVIS (mobile) : formulaire sur un écran */
   [data-page="devis"]{height:100% !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;justify-content:center !important}
