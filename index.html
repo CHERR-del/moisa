@@ -1040,7 +1040,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     navBox.querySelectorAll('.cfg-nav-b').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-z')===zone);});
     SERVICES.forEach(function(x){x.card.classList.toggle('sel',x.zone===zone);});
     if(tag)tag.textContent=t.L[zone]||'';
-    if(S)S.highlight(zone);
+    if(S){ if(IS_MOBILE)S.focus(zone); else S.highlight(zone); }
   }
 
   function holoMat(THREE,strong,colorHex){
