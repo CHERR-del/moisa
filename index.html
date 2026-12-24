@@ -955,6 +955,8 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
   };
   var SVC={engine:['engine'],vidange:['oilfilter'],battery:['battery','alternator','starter'],wheels:['wheelF','wheelR'],geometry:['axlef','wheelF'],brakes:['brakes','mastercyl'],ac:['ac','radiator','coolingfan','expansiontank'],belt:['belt','clutch'],full:[]};
   var STRUCT=['dashboard','seat','console'];
+  var UNDERHOOD=['engine','airfilter','oilfilter','sparkplugs','belt','battery','alternator','radiator','ac','coolingfan','expansiontank','starter','mastercyl','steeringrack'];
+  var ALWAYS=STRUCT.concat(UNDERHOOD);
   var MINIKEY={engine:'engine',vidange:'exhaust',battery:'battery',belt:'gearbox',brakes:'brakes',wheels:'wheel',geometry:'suspension',ac:'ac'};
   var KEY2ZONE={engine:'engine',airfilter:'engine',oilfilter:'vidange',sparkplugs:'engine',exhaust:'vidange',battery:'battery',alternator:'battery',wheel:'wheels',wheelF:'geometry',wheelR:'wheels',suspension:'geometry',steeringrack:'geometry',brakes:'brakes',ac:'ac',radiator:'ac',belt:'belt',gearbox:'belt',clutch:'belt',driveshaft:'belt',axle:'geometry',axlef:'geometry',ctrlarm:'geometry',cvaxle:'belt',coolingfan:'ac',mastercyl:'brakes',starter:'battery',expansiontank:'ac',steeringcolumn:'geometry'};
   var FOCUS={engine:[0.6,1.02,1.0,[0,0.5,0.5]],battery:[0.95,1.02,0.95,[0.4,0.55,0.45]],belt:[0.5,1.05,0.85,[0,0.5,0.7]],
@@ -1091,7 +1093,7 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
     function recolorKey(key){ var mode,hex; if(curZone==='achat'){mode='glow';hex=0xF47B20;} else {var strong=!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0);mode=strong;hex=strong?0xF47B20:0x5fd3d0;} (loaded[key]||[]).forEach(function(o){colorPart(o,hex,mode);}); }
     function applyWheelVis(zone){ if(loaded['wheel'])loaded['wheel'].forEach(function(o){o.visible=true;}); }
     function keyInAnySvc(k){ for(var z in SVC){ if((SVC[z]||[]).indexOf(k)>=0) return true; } return false; }
-    function applyVisibility(zone){ Object.keys(loaded).forEach(function(key){ if(key==='wheel'||key==='wheelF'||key==='wheelR'||key==='body'||STRUCT.indexOf(key)>=0)return; var vis=(zone==='achat')||!!(zone&&(SVC[zone]||[]).indexOf(key)>=0); (loaded[key]||[]).forEach(function(o){o.visible=vis;}); }); }
+    function applyVisibility(zone){ Object.keys(loaded).forEach(function(key){ if(key==='wheel'||key==='wheelF'||key==='wheelR'||key==='body'||ALWAYS.indexOf(key)>=0)return; var vis=(zone==='achat')||!!(zone&&(SVC[zone]||[]).indexOf(key)>=0); (loaded[key]||[]).forEach(function(o){o.visible=vis;}); }); }
     function loadPart(key){
       var cfg=P[key]; if(!cfg||loaded[key])return; loaded[key]=[];
       loader.load((window.CAR_ASSETS_BASE||'')+cfg.f, function(g){
@@ -1121,11 +1123,11 @@ window.CAR_BODY_URL = window.CAR_BODY_URL || "body-suv.glb";
           CAR.add(piv); loaded[key].push(piv);
         }
         recolorKey(key); applyWheelVis(curZone);
-        if(key!=='wheel'){var _v=(STRUCT.indexOf(key)>=0)||(curZone==='achat')||!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0);(loaded[key]||[]).forEach(function(o){o.visible=_v;});}
+        if(key!=='wheel'){var _v=(ALWAYS.indexOf(key)>=0)||(curZone==='achat')||!!(curZone&&(SVC[curZone]||[]).indexOf(key)>=0);(loaded[key]||[]).forEach(function(o){o.visible=_v;});}
         if(miniReady && key===miniWantKey){ buildMini(g, cfg); }
       }, undefined, function(e){console.warn('part',key,e);});
     }
-    function loadAll(){ Object.keys(P).forEach(function(k){ if(P[k].wheels)return; if(!keyInAnySvc(k)&&STRUCT.indexOf(k)<0)return; loadPart(k); }); }
+    function loadAll(){ Object.keys(P).forEach(function(k){ if(P[k].wheels)return; if(!keyInAnySvc(k)&&ALWAYS.indexOf(k)<0)return; loadPart(k); }); }
     function buildExtra(){ /* portes réelles dans la carrosserie — plus de tracé procédural */ }
 
     // ---- MINI textured preview renderer ----
